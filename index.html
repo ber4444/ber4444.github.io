@@ -21,6 +21,9 @@
     .badges { display: flex; flex-wrap: wrap; align-items: center; margin: 0 -10px; }
     .badges a { display: block; margin: 10px; line-height: 0; }
     .badges img { display: block; height: 40px; width: auto; }
+    .about { display: flex; gap: 1.25rem; align-items: center; margin-top: 2rem; }
+    .about img { border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+    @media (max-width: 30rem) { .about { flex-direction: column; align-items: flex-start; } }
     footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
@@ -30,7 +33,10 @@
     <p class="tagline">Kotlin Multiplatform and on-device AI, for Android and iOS</p>
   </header>
 
-  <p>I'm a Principal Android Architect with 16+ years of building Android apps. I spent the last 7 years in regulated banking. Most recently I built the Jenius Bank Android app at SMBC from zero to launch, as technical lead for two Android pods, and before that I was a mobile platform tech lead at American Express. Before banking I worked at startups, most recently <a href="https://loopme.ai/chartboost/">Chartboost</a>, a mobile ad tech startup with a successful exit.</p>
+  <section class="about">
+    <img src="images/gabor.jpg" alt="Gabor Berenyi" width="160" height="234">
+    <p>I'm a Principal Android Architect with 16+ years of building Android apps. I spent the last 7 years in regulated banking. Most recently I built the Jenius Bank Android app at SMBC from zero to launch, as technical lead for two Android pods, and before that I was a mobile platform tech lead at American Express. Before banking I worked at startups, most recently <a href="https://loopme.ai/chartboost/">Chartboost</a>, a mobile ad tech startup with a successful exit.</p>
+  </section>
 
   <!-- TODO before publishing: add a "What colleagues say" section with one or two short LinkedIn recommendations from former Jenius or American Express colleagues, each with their name and title. -->
 
