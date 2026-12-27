@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bare root tree answers, a sample by Gabor Berenyi</title>
+<title>Plant answers, a sample for Peaceful Valley</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Bare root tree answers, a sample chat with prepared answers from Peaceful Valley's own pages. Independent, by Gabor Berenyi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26C4 12 12 5 27 5c0 15-7 23-21 21z' fill='%232f6d1c'/%3E%3Cpath d='M6 27 19 13' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
@@ -51,6 +51,7 @@ header p{color:var(--soft);font-size:15px;line-height:1.35}
 .it{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
 .bub{max-width:62ch;background:var(--card);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:12px 15px;display:grid;gap:8px}
 .took{color:var(--soft);font-size:15px}
+.kept{font-size:15px;color:var(--soft);margin-block:-10px -14px;padding-left:2px}.kept button{min-height:44px;min-width:44px;border:0;background:none;color:var(--leaf);text-decoration:underline;text-underline-offset:3px;padding:0 8px}
 .src{font-size:15px;color:var(--soft)}
 .w{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .w svg.scene{display:block;width:100%;height:auto}
@@ -119,7 +120,7 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 ::placeholder{color:var(--soft);opacity:1}
 .shots.duo{grid-template-columns:1fr 1fr}.shots.duo button{grid-template-columns:auto 1fr;align-items:center;justify-items:start;text-align:left;gap:8px;padding:8px 10px}.shots.duo svg{width:40px;height:40px}
 .gets{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.txt{white-space:pre-line;overflow-wrap:anywhere}
-.copy,.seelist,.note1 button{justify-self:start;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--leaf);background:none;color:var(--leaf)}
+.copy,.note1 button{justify-self:start;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--leaf);background:none;color:var(--leaf)}
 .list .tag{white-space:nowrap;display:inline-block}
 .shop{gap:12px}.shop h3{margin-top:10px;font-size:18px}.note1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
 .list .note1 button{width:auto;border-color:var(--leaf);color:var(--leaf);border-radius:22px}
@@ -132,21 +133,19 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 <body>
 <div class="app">
 <header><div class="col">
-  <div><h1>Bare root tree answers</h1>
+  <div><h1>Plant answers</h1>
   <p>From Peaceful Valley's own pages</p></div>
   <button type="button" id="shop">For the shop</button>
 </div></header>
 <main class="scroll" id="scroll" tabindex="-1"><div class="col log" id="log" role="log" aria-label="Conversation"></div></main>
 <div class="dock"><div class="col">
   <form id="form">
-    <button type="button" id="all">Questions</button>
-    <input id="ask" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about a tree" aria-label="Your question">
+    <input id="ask" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about a plant or an order" aria-label="Your question">
     <button class="go" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
   </form>
-  <p class="foot">An independent sample by Gabor Berenyi, not the shop's own page. Answers taken from groworganic.com on December 26, 2026. This isn't a live AI. <a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>
+  <p class="foot">An independent sample by Gabor Berenyi, not the shop's own page. Answers taken from groworganic.com on December 26 and 27, 2026. This isn't a live AI. <a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>
 </div></div>
 </div>
-<dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st">Questions</h2><button type="button" class="shut">Close</button></div><div class="list" id="list"></div></dialog>
 <dialog id="shopbox" aria-labelledby="sh"><div class="dh"><h2 id="sh">For the shop</h2><button type="button" class="shut">Close</button></div><div class="list shop" id="shopbody"></div></dialog>
 <script>
 /* ---------- 1. Source pages ---------- */
@@ -169,69 +168,217 @@ const P={
   planner:['Orchard Planner',S+'pages/peaceful-valley-bareroot-orchard-planner'],
   fuji:['Fuji Red Apple Tree',S+'products/apple-fuji-red-semi-dwarf'],
   honey:['Honey Crisp Apple Tree',S+'products/apple-honey-crisp-semi-dwarf'],
-  roots:['Tree Rootstock Characteristics Chart','https://docs.google.com/spreadsheets/d/e/2PACX-1vRTawkXXtycdiTxe58p-gVjdAzuxvNCc7sZ9wri56m0rgvBQIbRObXuK2hSdDHL08ev0R3uzcupme6D/pubhtml']};
+  roots:['Tree Rootstock Characteristics Chart','https://docs.google.com/spreadsheets/d/e/2PACX-1vRTawkXXtycdiTxe58p-gVjdAzuxvNCc7sZ9wri56m0rgvBQIbRObXuK2hSdDHL08ev0R3uzcupme6D/pubhtml'],
+  berryplant:['How to Plant Berries and Vines',S+'blogs/articles/how-to-plant-bare-root-berry-plants-vines'],
+  berryyear:['First Year Care for Berries and Vines',S+'blogs/articles/first-year-care-berry-plants-vines'],
+  cane:['How to Plant Cane Berries',S+'blogs/articles/how-to-plant-cane-berries-a-growing-guide'],
+  bluecare:['Blueberry growing guide',S+'blogs/articles/how-to-grow-and-care-for-blueberry-plants'],
+  grapes:['Grape growing article',S+'blogs/articles/grapes'],
+  jersey:['Jersey blueberry',S+'products/blueberry-jersey'],
+  berries:['Berries and Vines',S+'collections/berries-vines'],
+  monterey:['Organic Monterey strawberries',S+'products/organic-monterey-strawberry-plants'],
+  strawlist:['Strawberry Plants',S+'collections/strawberry-plants'],
+  strawplant:['Planting Bare Root Strawberry Crowns',S+'blogs/articles/planting-bare-root-strawberry-crowns'],
+  strawstore:['Storing Bare Root Strawberries',S+'blogs/articles/storing-bareroot-strawberries'],
+  strawgrow:['How to Plant Strawberries',S+'blogs/articles/how-to-plant-strawberries-a-growing-guide'],
+  strawfert:['Soil and Fertilizer for Strawberries',S+'blogs/articles/soil-and-fertilization-for-strawberries'],
+  strawpots:['Growing Strawberries in Containers',S+'blogs/articles/container-and-small-space-gardening-for-strawberries'],
+  asppage:['Mary Washington asparagus',S+'products/asparagus-mary-washington-10bdl'],
+  aspbed:['Make Your Asparagus Bed',S+'blogs/articles/make-your-asparagus-bed-once-enjoy-it-for-20-years'],
+  aspgrow:['How to Plant Asparagus',S+'blogs/articles/how-to-plant-asparagus-a-growing-guide'],
+  aspold:['Asparagus article',S+'blogs/articles/asparagus'],
+  asphome:['Growing Asparagus at Home',S+'blogs/articles/growing-asparagus-at-home-a-comprehensive-guide'],
+  receive:['Guide to Receiving Potted Trees',S+'blogs/articles/the-ultimate-guide-to-receiving-potted-trees-from-peaceful-valley-farm-garden-supply'],
+  potguide:['Potted Fruit and Nut Tree guide',S+'blogs/articles/how-to-grow-potted-fruit-nut-trees-a-growing-guide'],
+  citrus:['Citrus growing guide',S+'blogs/articles/how-to-grow-citrus-a-growing-guide'],
+  citruslist:['Citrus Trees',S+'collections/citrus-trees'],
+  grapefruit:['Rio Red Grapefruit',S+'products/pv-rio-red-semi-dwarf-grapefruit-tree'],
+  fig:['Brown Turkey Fig, potted',S+'products/fig-brown-turkey-improved-standard-potted'],
+  potted:['Potted Fruit Trees',S+'collections/potted-fruit-trees']};
 
-/* ---------- 2. Questions and answers ----------
- k: ok = one clear answer, x = pages differ, p = goes to a person, h = not in the list (greetings)
- t: heading in the Questions list. w: widget name. cards: [title, text] boxes. two: [answer, source key] boxes.
- after: bubble below the widget or boxes. s: sources. n: chips. */
+/* ---------- 2. Plants ----------
+ The same question can have a different answer for each kind of plant, so every answer below is kept per plant.
+ readPlant finds the plant in a sentence: type (tree, berry, straw, asp, soft, pot), kind (blue, cane, grape, citrus, ever, fig, nut), name for the label. */
+const FRUIT=/\b(trees?|apples?|pears?|peach(es)?|nectarines?|plums?|pluots?|apricots?|cherry|cherries|persimmons?|figs?|pomegranates?|quince|mulberr(y|ies)|jujubes?|walnuts?|pecans?|almonds?|chestnuts?|hazelnuts?|filberts?|nut|honey ?crisp|fuji|gala|granny smith|bing|stella|bartlett|fuyu|hachiya|santa rosa|orchard|trunk|graft)\b/;
+const POTTED=/\bpotted\b(?! (it|them|my|the|this|that|up)\b)|\b(came|comes?|bought|sold|arrived|is|was)\b (\w+ ){0,3}in (a |its |his |their )?(pot|container|soil)\b/;
+const BARE=/\bbare ?-?roots?\b|\bdormant plants?\b/;
+function readPlant(text){
+  const s=fix(text),pot=POTTED.test(s)&&!/(i|we|i've|we've|just|already|temporarily) (\w+ )?potted/.test(s),bare=BARE.test(s),fig=/\bfigs?\b|pomegranate/.test(s);
+  if(pot&&bare)return {both:true};
+  const citrus=EVER.test(s),ever=/avocado|olive/.test(s);
+  if(citrus)return {type:'pot',kind:ever?'ever':'citrus',name:/avocado/.test(s)?'Avocado':/olive/.test(s)?'Olive':'Potted citrus',said:true};
+  if(pot)return {type:'pot',kind:fig?'fig':'',name:FRUIT.test(s)?'Potted tree':'Potted plant'};
+  for(const [re,type,kind,name] of [[/strawberr/,'straw','','Strawberries'],[/asparagus/,'asp','','Asparagus'],[/blueberr/,'berry','blue','Blueberry'],[/raspberr/,'berry','cane','Raspberry'],[/blackberr|boysenberr|loganberr|marionberr/,'berry','cane','Blackberry'],[/\bgrape ?vines?\b|\bgrapes?\b/,'berry','grape','Grape vine'],[/\b(berry|berries|currants?|gooseberr\w*|elderberr\w*|goji|kiwis?|vines?)\b(?<!mulberry)/,'berry','','Berry or vine'],[SOFT,'soft','','Soft-stemmed plant']])if(re.test(s))return {type,kind,name};
+  if(FRUIT.test(s))return bare?{type:'tree',kind:NUT.test(s)?'nut':fig?'fig':'',name:'Bare root tree'}:{tree:true,kind:NUT.test(s)?'nut':fig?'fig':''};
+  return bare?{bare:true}:{};
+}
+
+/* ---------- 2b. Questions and answers ----------
+ q: words on a chip. by: answers per plant; any: one answer for every plant.
+ An answer is an object or a function of c = {s: what they typed, t: plant type, k: plant kind, has: test for a word they used}.
+   a: bubble. w: widget. cards: [title, text] boxes. two: [answer, source] boxes for pages that differ. after: bubble under them. s: sources. n: chips. k: 'p' goes to a person.
+ Rule for the text: answer the detail they gave, and leave out the parts about something else.
+ A plant with no entry gets "The shop's pages don't say", never another plant's answer. */
+const DORMANT_S=['terms'],p=(...x)=>x.filter(Boolean).map(t=>`<p>${t}</p>`).join('');
+const LATE=/\blate\b|after apr|past apr|\bmay\b|april (1[0-9]|2|3|[4-9])|until (apr|may)/;
+const yes=c=>c.has(/cheaper|discount|sav(e|ing)|deal|break|less/)?'Yes. ':'';
 const Q=[
- // Buying
- {id:'cost',t:'buy',k:'ok',q:'Is it cheaper if I buy more trees?',a:`<p>Yes. Three bare root trees take 5% off, six ship free, and ten take 15% off. You can mix varieties.</p>`,w:'wCost',s:['fuji','ship'],n:['size','partner','when']},
- {id:'partner',t:'buy',k:'ok',q:'Will one tree fruit on its own?',a:`<p>It depends on the variety. Fuji, Gala and many peaches fruit alone. Honey Crisp, Bing cherry and Flavor King pluot need a different kind nearby.</p><p>The shop's Orchard Planner picks partners for you.</p>`,s:['pollen','planner'],n:['cost','size','zone']},
- {id:'size',t:'buy',k:'ok',q:'How tall will it get?',a:`<p>That depends on the type, the kind of fruit and how you prune it. The person is there for scale.</p>`,w:'wSize',s:['fuji','roots'],n:['partner','site','cost']},
- {id:'zone',t:'buy',k:'ok',q:'Which trees will grow where I live?',a:`<p>Tree pages on the shop's site have a ZIP code box. It shows your growing zone and an estimate of your winter chill hours. Compare both with the numbers for the tree.</p><p>For example, Honey Crisp needs 800 to 1,000 chill hours and Fuji fewer than 500. The Orchard Planner can suggest trees for your zone.</p>`,s:['chill','planner'],n:['partner','size','years']},
- {id:'versus',t:'buy',k:'ok',q:"What's the difference between bare root and potted?",a:`<p>Age, size and the guarantee.</p>`,cards:[['Bare root','12 to 24 months old, trimmed to about 4 feet. Ships asleep in winter, with no soil. Has the leaf-out guarantee.'],['Potted','6 to 12 months old, about 3 feet tall, in soil. Only has the 3-day arrival guarantee.']],after:`<p>Shipping counts them apart, so three of each doesn't make six.</p>`,s:['honey','terms'],n:['cost','covers','size']},
- {id:'years',t:'buy',k:'ok',q:'When will I get fruit?',a:`<p>It depends on the tree. The shop lists about 2 years for Gala, 3 for Fuji and 4 for Bing cherry.</p><p>Each tree's page has it under Characteristics.</p>`,s:['fuji'],n:['partner','size','zone']},
- {id:'organic',t:'buy',k:'ok',q:'Are the trees organic?',a:`<p>Some are and some aren't. The shop sells both, and each product page says whether that item is certified organic.</p>`,s:['service'],n:['partner','size','cost']},
- // Shipping
- {id:'when',t:'ship',k:'ok',q:'When will my bare root trees ship?',a:`<p>Most tree pages say they're expected in stock on January 15, 2027. That's the shop's estimate for getting them in, and trees ship after that. Warmer growing zones go first, and weather can move the dates.</p><p>An order usually waits until everything in it is ready, so one late item holds up your trees.</p>`,s:['track','terms'],n:['hold','cost','wait']},
- {id:'ship',t:'ship',k:'ok',q:"I'm buying three potted plants and three bare root trees. Is shipping free?",a:`<p>No. You need six from the same group, and the two groups don't add up. Try your own numbers.</p>`,w:'wShip',s:['ship'],n:['cost','when','where']},
- {id:'where',t:'ship',k:'ok',q:'Where do you ship trees?',a:`<p>Bare root trees go to the lower 48 states. They can't go to Alaska, Hawaii, Puerto Rico, Guam or the U.S. Virgin Islands, and live plants don't ship abroad.</p><p>If a plant has more limits, its page lists them under Shipping Information.</p>`,s:['terms','ship'],n:['when','ship','cost']},
- {id:'hawaii',t:'ship',k:'ok',q:'Can you ship a bare root tree to Hawaii?',a:`<p>No. Bare root trees can't go to Hawaii, Alaska, Puerto Rico, Guam or the U.S. Virgin Islands.</p><p>The Shipping Policy opens by saying the shop ships to all 50 states. That's true of many other products.</p>`,s:['terms','ship'],n:['ship','when']},
- {id:'hold',t:'ship',k:'p',q:'Can you ship my trees later, or sooner?',a:`<p>Ask customer service as early as you can. They'll try, but they can't hold a sleeping tree for long, because warm California weather can wake it up.</p>`,w:'wNote:change',s:['terms'],n:['when','wait','track']},
- {id:'pickup',t:'ship',k:'ok',q:'Can I pick up my order?',a:`<p>Yes, at 125 Clydesdale Court in Grass Valley, Monday to Saturday, 9 AM to 5 PM. Wait until the shop confirms that it's ready.</p><p>Then collect it within 3 days. After that there's a fee of 15% of the order or $5, whichever is more. The shop doesn't deliver locally.</p>`,s:['contact','ship'],n:['when','person']},
+ {id:'cost',q:'Is it cheaper if I buy more?',n:['ship','when'],by:{
+  tree:c=>({a:p(yes(c)+'Three bare root trees take 5% off, six ship free, and ten take 15% off. You can mix varieties.'),w:'wCost',s:['fuji','ship']}),
+  berry:c=>c.k==='blue'?{a:p(yes(c)+'The Jersey blueberry is $27.99, or $26.59 each for three and $23.79 each for ten. Six ship free.'),s:['jersey']}:{a:p("Each plant's page lists its own price and any savings. Six ship free, and you can mix berries and vines."),s:['ship']},
+  straw:c=>({a:p(yes(c)+'The organic Monterey bundle, about 25 plants, is $49.99. Three are $34.99 each and ten are $32.99 each. Other bundles have their own price on their page.'),s:['monterey']}),
+  pot:{a:p("The potted plant pages I read list no lower price for more plants. Six qualifying potted plants ship free, though."),s:['ship']}}},
+ {id:'ship',q:'How much is shipping?',n:['when','where'],both:{a:p("Bare root trees and potted plants count apart, so the two don't add up to six. Try your own numbers."),w:'wShip',s:['ship']},by:{
+  tree:{a:p('Bare root trees cost $29.99 to ship for one to five. Six or more ship free.'),w:'wShip:b',s:['ship']},
+  pot:{a:p('Potted plants cost $19.99 to ship for one to five. Six or more ship free.'),w:'wShip:p',s:['ship']},
+  berry:{a:p('Six ship free in the lower 48 states, and you can mix berries, vines and other bare root perennials. For fewer, the policy gives no price: the cart shows it.'),s:['ship']},
+  straw:{a:p('Six bundles ship free in the lower 48 states. For fewer, the policy gives no price: the cart shows it.'),s:['monterey','ship']},
+  asp:{a:p('Six ship free, and you can mix them with other winter and spring bare root perennials. For fewer, the policy gives no price: the cart shows it.'),s:['asppage','ship']}}},
+ {id:'when',q:'When will it ship?',n:['ship','hold'],by:{
+  tree:{a:p("Most bare root tree pages say they're expected in stock on January 15, 2027. That's the shop's estimate for getting them in, and trees ship after that.",'An order usually waits until everything in it is ready.'),s:['track','terms']},
+  berry:c=>c.k==='blue'?{a:p("The Jersey blueberry is expected in stock on January 22, 2027. That's the shop's estimate for getting it in, and it ships after that."),s:['jersey','track']}:{a:p("Berry and vine pages show January 15, 22 or 29, 2027, depending on the plant. That's the shop's estimate for getting them in, and they ship after that."),s:['berries','track']},
+  straw:c=>c.has(/\bbox(es)?\b|1,?000/)?{a:p('Boxes of 1,000 ship on Mondays. Order by Wednesday to get the next one. They sell from about mid-December until they run out, usually by March.'),s:['monterey']}:{a:p("Winter and spring plants start shipping in January. For strawberry bundles, the product page shows the timing once you pick one."),s:['ship','strawlist']},
+  asp:{a:p("Winter and spring plants start shipping in January. The shop gives no exact date for asparagus, so check the crown's own page."),s:['ship','asppage']},
+  pot:c=>c.k==='citrus'?{a:p('Citrus ships from California, apart from the rest of your order.',"The shop's grapefruit page says orders to Colorado, Idaho, Montana, New Mexico, North Dakota, South Dakota, Utah and Wyoming wait until April 2027."),s:['grapefruit']}:{a:p('It depends on the plant. The potted figs, for example, are expected in stock on January 15, 2027. Each page shows its own date.'),s:['fig','potted']}}},
+ {id:'where',q:'Where do you ship plants?',n:['when','ship'],any:c=>({a:p("Live plants go to the lower 48 states. They can't go to Alaska, Hawaii, Puerto Rico, Guam or the U.S. Virgin Islands, or abroad.",c.k==='citrus'?"Citrus has more limits. The shop's grapefruit page also rules out Alabama, Arizona, Florida and Texas.":'If a plant has more limits, its page lists them.'),s:c.k==='citrus'?['ship','grapefruit']:['ship','terms']})},
+ {id:'hawaii',q:'Can you ship plants to Hawaii?',n:['where','when'],any:{a:p("No. Live plants can't go to Hawaii, Alaska, Puerto Rico, Guam or the U.S. Virgin Islands."),s:['terms','ship']}},
+ {id:'hold',q:'Can you ship it later, or sooner?',n:['when','wait'],any:c=>({k:'p',a:p(c.t==='pot'?'Ask customer service as early as you can.':"Ask customer service as early as you can. They'll try, but they can't hold a sleeping plant for long, because warm weather can wake it up."),w:'wNote:change',s:['terms']})},
+ {id:'pickup',q:'Can I pick up my order?',n:['when','person'],any:c=>c.has(/local(ly)? deliver|deliver\w* local/)&&!c.has(/pick/)?{a:p("No, the shop doesn't deliver locally. You can pick up at 125 Clydesdale Court in Grass Valley, Monday to Saturday, 9 AM to 5 PM, once the shop confirms it's ready."),s:['contact','ship']}:{a:p("Yes, at 125 Clydesdale Court in Grass Valley, Monday to Saturday, 9 AM to 5 PM. Wait until the shop confirms that it's ready.",'Then collect it within 3 days. After that there\'s a fee of 15% of the order or $5, whichever is more.',c.k==='citrus'&&"The shop's grapefruit page says that tree can't be picked up at the store."),s:['contact','ship']}},
+ // Choosing
+ {id:'partner',q:'Will one fruit on its own?',n:['years','size'],by:{
+  tree:{a:p("It depends on the variety. Fuji, Gala and many peaches fruit alone. Honey Crisp, Bing cherry and Flavor King pluot need a different kind nearby.","Tell me the variety, or let the shop's Orchard Planner pick partners."),s:['pollen','planner']},
+  berry:c=>c.k==='blue'?{a:p('Usually, yes. A second variety that blooms at the same time can mean more and bigger berries. For Jersey, the shop suggests Liberty or Chandler.'),s:['bluecare','jersey']}:c.k==='grape'?{a:p('Yes. Grapes are self-fertile, so one vine is enough.'),s:['grapes']}:c.k==='cane'?null:{a:p('One grape vine is enough. Many blueberries fruit alone too, though a second variety can mean more berries.'),s:['grapes','bluecare']},
+  pot:c=>c.k==='citrus'?{a:p('Yes, for most citrus. Some mandarins do better with another citrus nearby.'),s:['citruslist','grapefruit']}:c.k==='fig'&&c.has(/fig/)?{a:p("Yes. The shop's Brown Turkey fig fruits without a second tree."),s:['fig']}:c.k==='ever'?null:{a:p("It depends on the variety, the same as for bare root trees. Each plant's page says if it needs a partner."),s:['potted','pollen']}}},
+ {id:'size',q:'How tall will it get?',n:['site','years'],by:{
+  tree:c=>({a:p(c.has(/how old|arriv|\bcomes?\b/)?'This is how most bare root trees arrive.':'That depends on the type, the kind of fruit and how you prune it.'),w:'wSize',s:['fuji','roots']}),
+  berry:c=>c.has(/apart|spacing|between/)?c.k==='cane'?{a:p('Plant raspberries 2 to 3 feet apart, blackberries 3 to 4 feet apart, and trailing blackberries 6 to 8 feet apart.'),s:['cane']}:c.k==='grape'?{a:p('Plant grape vines 8 feet apart.'),s:['grapes']}:c.k==='blue'?null:{a:p('Raspberries go 2 to 3 feet apart, blackberries 3 to 4, trailing blackberries 6 to 8, and grape vines 8.'),s:['cane','grapes']}:c.k==='blue'?{a:p('The Jersey blueberry is often kept at about 4 to 6 feet. Other blueberries vary by type.'),s:['jersey','bluecare']}:null,
+  straw:c=>c.has(/apart|spacing|between|room|space/)?{a:p("Two of the shop's guides give different spacing."),two:[['June-bearing 18 to 24 inches apart, everbearing 12 to 15','strawgrow'],['June-bearing 12 to 18 inches apart, everbearing 8 to 12','strawplant']]}:null,
+  asp:c=>c.has(/apart|spacing|between|room|space/)?{a:p('Plant crowns 12 to 18 inches apart, in rows 3 to 4 feet apart.'),s:['asphome']}:null}},
+ {id:'zone',q:'Will it grow where I live?',n:['size','years'],by:{
+  tree:{a:p("Tree pages on the shop's site have a ZIP code box. It shows your growing zone and an estimate of your winter chill hours. Compare both with the numbers for the tree."),s:['chill','planner']},
+  berry:c=>c.k==='blue'?{a:p('The Jersey blueberry needs 500 to 1,000 chill hours. The shop has a guide to look up yours by ZIP code.'),s:['jersey','chill']}:null,
+  pot:c=>c.k==='citrus'?{a:p('Outdoors, the shop lists its grapefruit for growing zones 9 and 10. Anywhere colder, grow it in a pot you can move and protect it from frost.'),s:['grapefruit']}:{a:p("Each potted tree's page lists the growing zones and chill hours it needs. Compare them with yours."),s:['potted','chill']}}},
+ {id:'versus',q:"What's the difference between bare root and potted?",n:['cost','covers'],any:{a:p('Age, size and the guarantee.'),cards:[['Bare root tree','12 to 24 months old, trimmed to about 4 feet. Ships asleep in winter, with no soil. Has the leaf-out guarantee.'],['Potted tree','6 to 12 months old, about 3 feet tall, in soil. Only has the 3-day arrival guarantee.']],s:['honey','terms']}},
+ {id:'years',q:'When will I get fruit?',n:['partner','size'],by:{
+  tree:{a:p("It depends on the tree. The shop lists about 2 years for Gala, 3 for Fuji and 4 for Bing cherry. Each tree's page has it under Characteristics."),s:['fuji']},
+  berry:c=>c.k==='blue'?{a:p('In 2 to 3 years, for the Jersey blueberry.'),s:['jersey']}:c.k==='grape'?{a:p('Maybe a bunch or two in the first year, and a good crop in the second.'),s:['grapes']}:c.k==='cane'?{a:p('Canes fruit in their second year. Everbearing raspberries also fruit on first-year canes.'),s:['cane']}:{a:p('Grapes give a good crop in the second year, and blueberries take 2 to 3 years. Raspberries and blackberries fruit on second-year canes.'),s:['grapes','jersey','cane']},
+  straw:{a:p('Everbearing strawberries fruit in the first year. June-bearing ones fruit in the second.'),s:['strawgrow']},
+  asp:{a:p("Not in the first year. After that the shop's pages differ."),two:[['A light harvest in the second year, fuller from the third','aspgrow'],['No harvest in the first two years','aspbed']]}}},
+ {id:'organic',q:'Are the plants organic?',n:['cost','when'],any:{a:p("Some are and some aren't. The shop sells both, and each product page says whether that item is certified organic."),s:['service']}},
  // Arrival
- {id:'first',t:'here',k:'ok',q:'My tree just arrived. What do I do first?',a:`<p><b>Right away:</b> open the plastic bag. If the packing around the roots is dry, mist it.</p><p><b>Today:</b> look it over. Damage has to be reported within 3 days.</p><p><b>This week:</b> plant it. If you can't, keep the roots covered and damp.</p>`,s:['terms'],n:['broken','stick','wait']},
- {id:'stick',t:'here',k:'ok',q:'It looks like a bare stick. Is that normal?',a:`<p>Yes. A bare root tree arrives asleep, with no soil and no pot. The shop trims most to about 4 feet, and the number of branches varies.</p>`,w:'wSize:0',after:`<p>A snapped trunk, a broken graft or crushed roots isn't normal. Report those within 3 days.</p>`,s:['honey','terms'],n:['first','broken','leaves']},
- {id:'broken',t:'here',k:'ok',q:'My tree arrived with broken roots. What now?',a:`<p>Email the help desk within 3 days of delivery or pickup, with these four photos. Tap each one when you have it.</p>`,w:'wPhotos',after:`<p>If the claim is approved, you get the price of the tree back, without shipping, or a replacement if one is available. Wait for their reply before you prune.</p><p>A small broken side branch usually doesn't count, unless it's one of the grafts on a multi-graft tree.</p>`,s:['terms'],n:['leaves','money']},
- {id:'wrong',t:'here',k:'p',q:'I got the wrong tree, or one is missing.',a:`<p>Tell the help desk within 3 days of delivery, with photos of the tree and the package. Check first if a second box is still on its way, because trees and potted plants are packed apart.</p>`,w:'wNote:wrong',s:['ship'],n:['broken','track','returns']},
+ {id:'first',q:'It just arrived. What do I do first?',n:['broken','wait'],by:{
+  tree:{a:p('<b>Right away:</b> open the plastic bag. If the packing around the roots is dry, mist it.','<b>Today:</b> look it over. Damage has to be reported within 3 days.',"<b>This week:</b> plant it. If you can't, keep the roots covered and damp."),s:['terms']},
+  berry:{a:p("<b>Today:</b> check the roots, crowns and canes. They can look dry or woody without being dead. Damage has to be reported within 3 days.","<b>This week:</b> plant it. If you can't, keep the roots cool and moist."),s:['berryplant','service']},
+  straw:{a:p("<b>Today:</b> look for mold or rot. Healthy roots are firm and white, with no bad smell. Damage has to be reported within 3 days.","<b>This week:</b> plant them. If you can't, keep them cool, dark and slightly damp."),s:['strawstore','service']},
+  asp:{a:p("<b>Today:</b> look the crowns over. Damage has to be reported within 3 days.","<b>This week:</b> plant them. If you can't, keep the roots moist in a cool place such as a cellar."),s:['aspold','service']},
+  pot:c=>({a:p('<b>Today:</b> open the box gently and check the leaves, branches and roots. Damage has to be reported within 3 days.',c.k==='citrus'?'<b>Next one to two weeks:</b> start it in bright shade or morning sun, then move it into full sun bit by bit.':"<b>Until you plant:</b> keep it sheltered from frost, and water when the top inch of soil is dry."),s:['receive',c.k==='citrus'?'citrus':'service']})}},
+ {id:'stick',q:'It looks like a bare stick. Is that normal?',n:['first','leaves'],by:{
+  tree:c=>({a:p((c.has(/soil|\bpots?\b/)?'No':'Yes')+'. A bare root tree arrives asleep, with no soil and no pot. The shop trims most to about 4 feet, and the number of branches varies.'),w:'wSize:0',s:['honey','terms']}),
+  berry:{a:p('Yes. Sleeping canes and roots can look dry or woody without being dead.'),s:['berryplant']},
+  straw:{a:p('Yes. Sleeping crowns can look dry without being dead. Healthy roots are firm and white, with no bad smell.'),s:['berryplant','strawstore']},
+  pot:c=>c.has(/soil/)?{a:p('Yes. Potted plants come in soil, in a pot.'),s:['honey','terms']}:['citrus','ever'].includes(c.k)?{a:p("Not usually. The shop's pages call citrus, avocado and olive evergreen. If it came without leaves, email photos to the help desk within 3 days of delivery."),s:['terms','service']}:{a:p('It can be. Some potted trees arrive asleep and without leaves, depending on the kind and the season.'),s:['potted','fig']}}},
+ {id:'broken',q:'It arrived damaged. What now?',n:['branch','leaves'],any:c=>{
+  const tree=!c.t||c.t==='tree'||c.t==='pot',limb=c.has(/\bbranch\w*|\blimbs?\b|\btwigs?\b/),root=c.has(/\broots?\b/),top=c.has(/trunk|graft|\btop\b|\bstem\b/),pay=c.has(/refund|money|credit|replace|another|new one/);
+  if(limb&&!root&&!top&&tree)return {...by('branch').any,n:['prune','person']};
+  const both=root&&top,first=both?'Both are worth reporting. Email the help desk within 3 days of delivery or pickup, with these four photos.':root?(c.has(/broke|snap|crush|crack|damag|rip|shred/)?'Broken roots are worth reporting.':'If the roots look damaged, report it.')+' Email the help desk within 3 days of delivery or pickup, with these four photos.':top?'A damaged trunk, top or graft is worth reporting. Email the help desk within 3 days of delivery or pickup, with these four photos.':'Email the help desk within 3 days of delivery or pickup, with these four photos.';
+  if(root&&!top&&c.has(/\bdry\b|dried/)&&!c.has(/smell|mold|mould|black|broke|rot(ten|ted)?\b|mush|slim/)&&(!c.t||c.t==='tree'))return {a:p('Moisten the packing around the roots with a spray bottle, then soak the roots overnight in a bucket of water before you plant.','If they look damaged too, email photos to the help desk within 3 days of delivery.'),s:['terms'],n:['depth','person']};
+  if(pay&&!root&&!top)return {a:p('Yes, if the help desk approves your claim. You get its price back, without shipping, or a replacement if one is available.','Email them within 3 days of delivery or pickup, with these four photos.'),w:'wPhotos'+(c.t&&c.t!=='tree'&&!c.has(/tree/)?':Plant':''),s:['terms'],n:['wait','person']};
+  return {a:p(first),w:'wPhotos'+(c.t&&c.t!=='tree'&&!c.has(/tree/)?':Plant':''),after:p(both?"Wait for their reply before you cut anything.":root?"Wait for their reply before you trim the roots.":top&&'Wait for their reply before you prune it.',`If the claim is approved, you get ${pay?'its price':'the price of the plant'} back, without shipping, or a replacement if one is available.`),s:['terms'],n:!tree?['wait','person']:root||top?['wait','soak']:['branch','wait']};}},
+ {id:'branch',q:'Only a side branch broke',n:['broken','prune'],any:{a:p("A small broken side branch usually doesn't count as damage, because you can prune it off.","It's different on a tree with several kinds grafted onto it. If one of those grafts broke, email photos to the help desk within 3 days of delivery."),s:['terms']}},
+ {id:'wrong',q:'I got the wrong plant, or one is missing.',n:['broken','track'],any:c=>({k:'p',a:p('Tell the help desk within 3 days of delivery, with photos of the plant and the package.',!c.has(/wrong|instead|not \d|label/)&&'Check first if a second box is still on its way, because bare root and potted plants are packed apart.'),w:'wNote:wrong',s:['ship']})},
  // Planting
- {id:'plantby',t:'plant',k:'ok',q:'When do I have to plant it?',a:`<p>As soon as it comes, within a week if you can. To keep the guarantee it has to be in the ground by April 1.</p><p>If it's delivered after April 1, plant it promptly and you stay covered. If your ground is still frozen, contact customer service before April 1.</p>`,s:['terms'],n:['wait','cold','depth']},
- {id:'site',t:'plant',k:'ok',q:'Where should I plant it?',a:`<p>Pick a spot with full sun and soil that drains well, with room for the tree at full size, where a hose reaches.</p><p>If water stands there, choose another place.</p>`,s:['guide'],n:['depth','size','gopher']},
- {id:'depth',t:'plant',k:'ok',q:'How deep do I plant it?',a:`<p>As deep as it grew at the nursery. Look for the dark line on the trunk. The big roots end up 1 to 3 inches under the soil, and the graft, the bend low on the trunk, stays 2 to 5 inches above it.</p><p>Dig no deeper than the roots, and two to three times as wide.</p>`,s:['terms'],n:['soak','feed','gopher']},
- {id:'soak',t:'plant',k:'x',q:'How long should I soak the roots before planting?',a:`<p>Three of the shop's pages give different times.</p>`,two:[['Overnight','terms'],['About one to four hours','guide'],['No single answer. It quotes two outside guides: one to two hours, and six to twelve hours','list']],after:`<p>The shop would choose one before an assistant answers this.</p>`,n:['feed','depth','wait']},
- {id:'feed',t:'plant',k:'x',q:'Do I put fertilizer in the planting hole?',a:`<p>Three of the shop's pages suggest different ways. They agree on one point: keep strong nitrogen away from a tree you've just planted.</p>`,two:[['Yes, mix a starter fertilizer into the soil as you plant','terms'],['Use one, but spread it on top of the soil, not in the hole','fert'],['No, just put back the soil you dug out','list']],after:`<p>They vary on compost too: one says to mix it into the soil you put back, another says to leave it out.</p><p>The shop would choose one before an assistant answers this.</p>`,n:['soak','depth','water']},
- {id:'water',t:'plant',k:'ok',q:'How often should I water it?',a:`<p>Water it well once, right after planting. After that keep the soil damp, not soggy. The shop gives no fixed schedule. It says to dig a small hole and check a few inches down.</p><p>Persimmons are different. After the first soaking, wait until the buds start to open.</p>`,s:['care','terms'],n:['feed','leaves','site']},
- {id:'gopher',t:'plant',k:'ok',q:'Do I need a gopher basket?',a:`<p>If gophers are active where you live, yes. The wire basket goes in the hole before the tree, and for a young tree it can decide whether it lives.</p><p>It isn't complete protection, and wire can crowd the roots.</p>`,s:['terms','list'],n:['depth','site','stake']},
- {id:'stake',t:'plant',k:'ok',q:'Do I need to stake it?',a:`<p>Usually not. Stake it only in a windy spot, or if the roots can't hold it up. Use two poles and loose ties, so the tree can still move a few inches.</p><p>Take them off once it stands by itself.</p>`,s:['terms','myths'],n:['depth','prune','water']},
- {id:'prune',t:'plant',k:'ok',q:'Do I prune it when I plant it?',a:`<p>It comes already trimmed, most trees to about 4 feet. At planting, cut off only broken or dead wood.</p><p>After that it depends on the kind of tree, so follow the pruning guide for yours.</p>`,s:['guide','honey'],n:['depth','stake','stick']},
- {id:'wait',t:'plant',k:'ok',q:"I can't plant yet. How do I keep it alive?",a:`<p>Keep the roots covered and damp. Outside, dig a trench out of the wind, about twice as deep as the roots are long, with one side sloped. Lean the tree on the slope and cover the roots with soil or sand.</p><p>If the ground is frozen, use a container of damp soil or sand in a garage or cellar, at this temperature.</p>`,w:'wCold',s:['terms'],n:['plantby','cold','pot']},
- {id:'cold',t:'plant',k:'ok',q:"It's late March and my ground is still frozen. Do I lose the guarantee?",a:`<p>Contact customer service before April 1. Trees have to be in the ground by then, and they ask to hear from you first if frozen soil gets in the way.</p><p>Until you can dig, keep the roots moist in soil or sand. This is the temperature to aim for.</p>`,w:'wCold',s:['terms'],n:['pot','wait','plantby']},
- {id:'pot',t:'plant',k:'ok',q:"I put my tree in a pot for now. Am I still covered?",a:`<p>Only if you move it into the ground in time.</p>`,w:'wPot',after:`<p>Use a pot of at least 10 gallons. Nut trees shouldn't go in one at all: the shop says to plant them straight in the ground.</p>`,s:['terms'],n:['leaves','plantby','lemon']},
- {id:'spray',t:'plant',k:'x',q:'When do I spray for peach leaf curl?',a:`<p>If the leaves are already curled, spraying won't fix them this year. It's prevention, done while the tree is asleep.</p><p>Two of the shop's pages give different times.</p>`,two:[["Three times each winter: after leaf drop, around New Year's Day and around Valentine's Day",'todo'],["Not by fixed dates. Go by the buds and the product's label",'curl']],after:`<p>Which product to use is a question for a person. The customer service page says it gives no advice on using pesticides.</p>`,s:['service'],n:['sick','person','leaves']},
- // No leaves
- {id:'leaves',t:'leaf',k:'ok',q:'My bare root tree has no leaves. What should I do?',a:`<p>That depends on the date, so try a few.</p>`,w:'wSeason',s:['terms'],n:['claim','money','soft']},
- {id:'soft',t:'leaf',k:'ok',q:"My strawberries aren't growing. Is it the same guarantee?",a:`<p>Bare root plants have the same dates as trees: in the ground by April 1, ask for help if nothing has grown by May 15, claim by June 15. The Guarantee section on the plant's page says if yours is included.</p><p><b>Don't scratch or dig up a soft-stemmed plant.</b> Send photos of the whole plant instead.</p>`,s:['terms','service'],n:['claim','leaves','covers']},
- {id:'sick',t:'leaf',k:'p',q:"My tree looks sick. What's wrong with it?",a:`<p>A person should look at this one. The shop's guide says to find the cause before you treat anything.</p>`,w:'wNote:sick',s:['guide'],n:['spray','water','later']},
- // Guarantee
- {id:'covers',t:'money',k:'ok',q:'What does the tree guarantee cover?',a:`<p>Two things, each with its own deadline.</p>`,cards:[['It arrives in good shape','Report a problem within 3 days of delivery or pickup. An approved claim is a refund, or a replacement if one is available.'],['It wakes up in spring','New leaves or shoots by May 15, if it was in the ground by April 1. An approved claim is store credit. Everything has to be in by June 15.']],after:`<p>Trees sold in pots, and evergreens such as citrus, avocado and olive, don't get the second one.</p>`,s:['terms','service'],n:['leaves','claim','money']},
- {id:'claim',t:'money',k:'p',q:'How do I send in a claim?',a:`<p>Email the help desk one complete note. Fill this in to see what's still missing. The scratch test photo comes first.</p>`,w:'wNote:claim',s:['terms'],n:['leaves','money','later']},
- {id:'money',t:'money',k:'ok',q:'If my tree never leafs out, do I get my money back?',a:`<p>You get store credit, not a refund. It covers the price of the tree without shipping, works once, can't pay for shipping, and expires a year after it's issued.</p><p>A tree that arrives in bad shape is different: that one is a refund, if you report it within 3 days.</p>`,s:['terms'],n:['leaves','broken','claim']},
- {id:'later',t:'money',k:'ok',q:'My tree leafed out, then died. Is it covered?',a:`<p>The guarantee is that it wakes up and grows new leaves or shoots. It doesn't promise that the tree stays alive after that, because watering, weather, gophers and disease are out of the shop's hands.</p><p>The help desk makes the final call, so ask them. Claims close on June 15.</p>`,s:['terms'],n:['claim','money','sick']},
- {id:'lemon',t:'money',k:'ok',q:'Is my potted lemon tree covered by the leaf-out guarantee?',a:`<p>No. Trees sold in pots aren't covered by it, and neither are evergreens such as citrus, avocado and olive.</p><p>Potted trees do have the 3-day arrival guarantee.</p>`,s:['terms','service'],n:['pot','broken','covers']},
- {id:'returns',t:'money',k:'ok',q:'Can I return a tree?',a:`<p>No. Trees and other seasonal plants can't be sent back. They may have a guarantee instead, listed on the plant's page.</p><p>Other unused items can go back within 90 days, in their original packaging. Contact the shop before you mail anything.</p>`,s:['service'],n:['covers','broken','cancel']},
- {id:'garlic',t:'money',k:'ok',q:"More than half my garlic didn't come up. Can I claim?",a:`<p>Yes, if you bought it from the shop and planted it by November 15. Send the claim within 45 days of delivery or by December 31, whichever comes first.</p><p>An approved claim is store credit for the garlic, without shipping.</p>`,s:['service'],n:['money','lemon']},
+ {id:'plantby',q:'When do I have to plant it?',n:['wait','depth'],by:{
+  tree:c=>planted(c),berry:c=>planted(c),straw:c=>planted(c),asp:c=>planted(c),soft:c=>planted(c),
+  pot:{a:p("There's no April 1 date for potted plants. Keep it sheltered and plant it once frost is no longer a risk."),s:['receive']}}},
+ {id:'site',q:'Where should I plant it?',n:['depth','size'],by:{
+  tree:{a:p('Pick a spot with full sun and soil that drains well, with room for the tree at full size, where a hose reaches.','If water stands there, choose another place.'),s:['guide']},
+  berry:c=>c.k==='blue'?{a:p('In full sun, in acidic soil: about pH 4.5 to 5.5. Test the soil before you plant.'),s:['jersey','bluecare']}:c.k==='grape'?{a:p('In full sun, facing south if you can.'),s:['grapes']}:c.k==='cane'?null:{a:p('It depends on the berry. Blueberries want full sun and acidic soil, about pH 4.5 to 5.5. Grapes want full sun, facing south if you can.'),s:['jersey','grapes']},
+  straw:{a:p('In full sun, in loose soil that drains well.'),s:['strawplant']},
+  asp:{a:p('In a sunny spot with at least 6 to 8 hours of sun a day, where water drains well. A bed can last 15 years or more, so pick a place you can leave alone.'),s:['aspbed','asphome']},
+  pot:c=>c.k==='citrus'?{a:p('In a warm, sunny spot with moving air and soil that drains well.'),s:['citrus']}:{a:p("In as much sun as you can. The shop's guide says even an hour or two more shade a day can slow a tree down."),s:['potguide']}}},
+ {id:'depth',q:'How deep do I plant it?',n:['soak','feed'],by:{
+  tree:c=>c.has(/wide|(big|size|large).*hole|hole.*(big|size|large)/)&&!c.has(/deep|depth/)?{a:p('Dig it two to three times as wide as the roots, and no deeper than they are.'),s:['terms']}:c.has(/graft|bump|knob|bulge|bend/)?{a:p('Keep the graft, the bend low on the trunk, 2 to 5 inches above the soil.'),s:['terms']}:{a:p('As deep as it grew at the nursery. Look for the dark line on the trunk. The graft, the bend low on the trunk, stays 2 to 5 inches above the soil.',c.has(/how (do|should) i plant|\bhole\b|instructions|steps|guide/)&&'Dig the hole two to three times as wide as the roots.'),s:['terms']},
+  berry:c=>c.k==='grape'?{a:p('About 1 inch deeper than it grew at the nursery.'),s:['grapes']}:c.k==='cane'?{a:p("As deep as it grew at the nursery. The shop's guide says that even an inch deeper is wrong."),s:['cane']}:c.k==='blue'?{a:p('About as deep as it grew at the nursery.'),s:['bluecare']}:{a:p('Raspberries, blackberries and blueberries: as deep as they grew at the nursery. Grapes: 1 inch deeper than that.'),s:['cane','bluecare','grapes']},
+  straw:{a:p('Set the crown right at soil level, with the roots straight down. Strawberries die if the crown is completely covered.'),s:['strawgrow','strawplant']},
+  asp:{a:p("Two of the shop's guides give different depths for the top of the crown."),two:[['2 to 3 inches under the soil','aspgrow'],['3 to 5 inches under the soil','aspold']]},
+  pot:c=>c.k==='citrus'?{a:p('Keep the spot where the roots start slightly above the ground. Never bury the trunk or the graft.'),s:['citrus']}:{a:p('As deep as it sat in its pot, and no deeper.',c.has(/wide|\bhole\b/)&&'Make the hole about twice as wide as the root ball.'),s:['receive']}}},
+ {id:'soak',q:'How long should I soak the roots?',n:['depth','feed'],by:{
+  tree:{a:p("Three of the shop's pages give different times."),two:[['Overnight','terms'],['About one to four hours','guide'],['No single answer. It quotes two outside guides: one to two hours, and six to twelve hours','list']]},
+  berry:c=>c.k==='cane'?{a:p('About an hour, right before you plant.'),s:['cane']}:c.k==='blue'?{a:p("The shop's blueberry guide gives no soaking time. It only says to keep the roots cool and moist."),s:['bluecare']}:c.k==='grape'?null:{a:p("Raspberries and blackberries: about an hour, right before you plant. The shop's blueberry and grape guides give no soaking time."),s:['cane']},
+  straw:{a:p("Three of the shop's pages give different times."),two:[['A few minutes','strawgrow'],['20 to 30 minutes','strawplant'],['About an hour, for plants you kept in storage','strawstore']]},
+  pot:c=>c.k==='fig'?{a:p("Don't. The shop's guide says to skip soaking for potted figs and pomegranates, because they don't like their roots disturbed."),s:['potguide']}:{a:p('The shop gives no soaking time for potted plants. Water it deeply once it\'s planted.'),s:['receive']}}},
+ {id:'feed',q:'Do I fertilize when I plant?',n:['water','depth'],by:{
+  tree:c=>c.has(/compost|manure/)&&!c.has(/fertiliz/)?{a:p("Two of the shop's pages differ on compost in the planting hole."),two:[['Yes, mix it into the soil you put back','fert'],['No, leave it out','list']]}:{a:p("Three of the shop's pages suggest different ways. They agree on one point: keep strong nitrogen away from a tree you've just planted."),two:[['Yes, mix a starter fertilizer into the soil as you plant','terms'],['Use one, but spread it on top of the soil, not in the hole','fert'],['No, just put back the soil you dug out','list']]},
+  berry:c=>c.has(/compost|manure/)&&c.k!=='blue'&&c.k!=='grape'?{a:p('For raspberries and blackberries, work compost into the soil before you plant.'),s:['cane']}:c.k==='blue'?{a:p("Not yet. Feed it once it's actively growing, in small doses, going by the label and a soil test."),s:['bluecare']}:c.k==='grape'?{a:p('Not when you plant in winter. The shop suggests a balanced fertilizer in spring.'),s:['grapes']}:c.k==='cane'?{a:p('No. Wait until the buds open and new canes start to grow.'),s:['cane']}:{a:p("No. Wait until it's growing, then feed it. Blueberries and grapes each need their own kind, so check the plant's guide."),s:['cane','bluecare','grapes']},
+  straw:{a:p('Before, not during. Mix compost or an all-purpose organic fertilizer into the soil at least two weeks before you plant. Feed again in the first few weeks after planting.'),s:['strawfert']},
+  asp:{a:p('Yes. Mix in plenty of compost and a balanced, slow-release fertilizer as you prepare the bed.'),s:['aspbed']},
+  pot:c=>c.k==='citrus'?{a:p("Not in the planting hole. Feed it with a citrus fertilizer once it's growing."),s:['citrus']}:{a:p("No. The shop's potted tree guide says not to fertilize when you plant."),s:['potguide']}}},
+ {id:'water',q:'How often should I water it?',n:['feed','leaves'],by:{
+  tree:c=>c.has(/persimmon/)?{a:p('Water a persimmon well once, right after planting. Then wait until the buds start to open.'),s:['terms']}:c.has(/mulch|wood ?chips/)?null:{a:p('Water it well once, right after planting. After that keep the soil damp, not soggy.','The shop gives no fixed schedule. It says to dig a small hole and check a few inches down.'),s:['care','terms']},
+  berry:c=>c.k==='blue'?{a:p('Keep the soil evenly moist. There\'s no fixed schedule, so check under the mulch.'),s:['bluecare']}:c.k==='grape'?{a:p('Keep the soil moist for the whole first year.'),s:['grapes']}:c.k==='cane'?{a:p("Go easy while it's asleep, because too much water can rot the roots."),s:['cane']}:{a:p('Water it well right after planting. Then check the soil at root depth and adjust for rain and heat.'),s:['berryplant','berryyear']},
+  straw:{a:p('About 1 inch of water a week. Drip watering works best.'),s:['strawgrow']},
+  asp:{a:p('About 1 to 2 inches of water a week while it\'s growing.'),s:['asphome','aspgrow']},
+  pot:c=>({a:p(c.k==='citrus'?'Water it deeply, then wait until the top of the soil starts to dry.':'Water it deeply once it\'s planted. After that go easy, because too much water can kill a young tree.'),s:[c.k==='citrus'?'citrus':'potguide']})}},
+ {id:'gopher',q:'Do I need a gopher basket?',n:['depth','site'],by0:['berry','straw','asp','soft'],any:{a:p("If gophers are active where you live, yes. The wire basket goes in the hole before the tree, and for a young tree it can decide whether it lives.","It isn't complete protection, and wire can crowd the roots."),s:['terms','list']}},
+ {id:'stake',q:'Do I need to stake it?',n:['depth','prune'],by:{
+  tree:{a:p("Usually not. Stake it only in a windy spot, or if the roots can't hold it up. Use two poles and loose ties, so the tree can still move a few inches.",'Take them off once it stands by itself.'),s:['terms','myths']},
+  berry:c=>c.k==='grape'?{a:p('Yes. Set a stake when you plant, and train the vine onto a trellis or arbor.'),s:['grapes']}:c.k==='cane'?{a:p('Trailing blackberries need a trellis. Put the posts in before you plant.'),s:['berryplant','cane']}:c.k==='blue'?null:{a:p('Grapes, kiwis and trailing blackberries need something to climb. Put it in before you plant.'),s:['berryplant']},
+  pot:{a:p("Only if it can't stand by itself. The shop calls staking emergency help for a young tree."),s:['potguide']}}},
+ {id:'prune',q:'Do I prune it when I plant it?',n:['depth','water'],by:{
+  tree:c=>c.has(/\broots?\b/)?{a:p("Only the roots that aren't firm and plump. Trim those back to healthy tissue. The shop has already shortened the roots to fit the box."),s:['terms']}:{a:p('It comes already trimmed, most trees to about 4 feet. At planting, cut off only broken or dead wood.'),s:['guide','honey']},
+  berry:c=>c.has(/\broots?\b/)?null:c.k==='grape'?{a:p('Yes. Cut the top back to two or three buds.'),s:['grapes']}:c.k==='cane'?{a:p("Yes, cut the top back, unless that's already been done."),s:['cane']}:c.k==='blue'?{a:p('Only the weak or damaged wood.'),s:['bluecare']}:{a:p('Grapes: back to two or three buds. Raspberries and blackberries: cut the top back, unless that\'s been done. Blueberries: only weak or damaged wood.'),s:['grapes','cane','bluecare']},
+  straw:c=>({a:p(c.has(/\broots?\b/)?'Only if they\'re too long for the hole. Trim them slightly.':'Only the roots, and only if they\'re too long for the hole. Trim them slightly.'),s:['strawplant']}),
+  pot:c=>c.has(/\broots?\b/)?null:({a:p(c.k==='fig'?"Don't prune figs heavily. Pomegranates need only dead wood and suckers taken off.":c.k==='citrus'?'Only lightly: dead, damaged or crossing branches, and shoots from below the graft.':'Only dead or diseased branches.'),s:[c.k==='citrus'?'citrus':c.k==='fig'?'potguide':'receive']})}},
+ {id:'wait',q:"I can't plant yet. How do I keep it alive?",n:['plantby','pot'],by:{
+  tree:{a:p('Keep the roots covered and damp.'),cards:[['Outside','Dig a trench out of the wind, about twice as deep as the roots are long, with one side sloped. Lean the tree on the slope and cover the roots.'],['Inside','Use a container of damp soil or sand in a garage or cellar, at this temperature.']],w:'wCold',s:['terms']},
+  berry:c=>c.k==='grape'?{a:p('Keep the roots moist in a cool place such as a cellar or basement. Or cover them with soil outside, in a sheltered spot.'),s:['grapes']}:c.k==='blue'?{a:p('Open it and keep the roots cool and moist until you can plant.'),s:['bluecare']}:{a:p('Cover the roots with soil in a trench out of the wind, or keep them moist indoors at this temperature.'),w:'wCold',s:['cane']},
+  straw:{a:p("Keep the roots damp, not wet, in a cool, dark place. Two of the shop's pages give different temperatures."),two:[['38 to 45°F','strawgrow'],['32 to 40°F, such as a fridge or an unheated garage','strawstore']]},
+  asp:{a:p('Keep the roots moist in a cool place such as a cellar or basement. Or cover them with soil outside.'),s:['aspold']},
+  pot:{a:p("Put it somewhere sheltered that stays at 38 to 45°F, safe from frost. Water it when the top inch of soil feels dry."),s:['potguide','receive']}}},
+ {id:'cold',q:'My ground is still frozen. Do I lose the guarantee?',n:['wait','pot'],any:c=>c.t==='pot'?{a:p('Potted plants have no April 1 date to miss. Keep it sheltered from frost until the ground thaws.'),s:['receive','service']}:c.has(/tonight|kill|handle|after planting|\d+ ?(degrees|°)|cold snap|last night|\bfroze\b|will it (die|live|survive)/)?null:{a:p('Contact customer service before April 1. Bare root plants have to be in the ground by then, and they ask to hear from you first if frozen soil gets in the way.','Until you can dig, keep the roots moist and cool.'),s:['terms']}},
+ {id:'pot',q:'Can I keep it in a pot for now?',n:['wait','plantby'],by:{
+  tree:c=>c.k==='nut'?{a:p('No. The shop says nut trees should only go straight into the ground.'),s:['terms']}:{a:p('For a while, in a pot of at least 10 gallons. For the guarantee, it has to be in the ground in time.'),w:'wPot',s:['terms']},
+  berry:c=>({a:p(c.k==='blue'?'Yes, in an acidic potting mix, in a pot with plenty of drain holes. A pot doesn\'t count for the guarantee, though: that needs it in the ground by April 1.':"For a while, yes. A pot doesn't count for the guarantee, though: that needs it in the ground by April 1."),s:[...(c.k==='blue'?['bluecare']:[]),'terms']}),
+  straw:{a:p("Yes, strawberries grow well in pots. Use one about 12 inches wide and 10 inches deep. A pot doesn't count for the guarantee, though: that needs them in the ground by April 1."),s:['strawpots','terms']},
+  asp:{a:p("For a while, yes. A pot doesn't count for the guarantee, though: that needs it in the ground by April 1."),s:['terms']},
+  pot:c=>({a:p(c.k==='citrus'?'Yes. Use a sturdy pot with drain holes, only a little bigger than the roots.':'Yes. Use a pot with good drain holes, and repot it every three to five years.'),s:[c.k==='citrus'?'citrus':'potguide']})}},
+ {id:'spray',q:'When do I spray for peach leaf curl?',n:['sick','person'],any:c=>c.has(/aphid|\bbugs?\b|borer|scale\b|mites?|blight|fungus|\bpests?\b|pesticide|insecticide/)&&!c.has(/curl|peach|nectarine/)?{k:'p',a:p("That's one for the help desk. The shop's customer service page says it gives no advice on using pesticides, so go by the product's label."),w:'wNote:sick',s:['service'],n:['person']}:{a:p(c.has(/curled|curling|have|has|got|red|bumpy|blister/)&&"Spraying won't fix leaves that are already curled. It's prevention, done while the tree is asleep.","Two of the shop's pages give different times."),two:[["Three times each winter: after leaf drop, around New Year's Day and around Valentine's Day",'todo'],["Not by fixed dates. Go by the buds and the product's label",'curl']]}},
+ // Leaves and guarantee
+ {id:'leaves',q:'It has no leaves. What should I do?',n:['claim','money'],by:{
+  tree:{w:'wSeason',s:['terms']},berry:{w:'wSeason:plant',s:['terms']},
+  straw:c=>soft(c),asp:c=>soft(c),soft:c=>soft(c),pot:c=>pots(c)}},
+ {id:'covers',q:'What does the guarantee cover?',n:['claim','leaves'],by:{
+  tree:c=>cover(c),berry:c=>cover(c),straw:c=>cover(c),asp:c=>cover(c),soft:c=>cover(c),pot:c=>pots(c)}},
+ {id:'claim',q:'How do I send in a claim?',n:['money','person'],by:{
+  tree:{k:'p',a:p("Email the help desk one complete note. Fill this in to see what's still missing."),w:'wNote:claim',s:['terms']},
+  berry:{k:'p',a:p("Email the help desk one complete note. Fill this in to see what's still missing."),w:'wNote:claim',s:['terms']},
+  straw:c=>softClaim(),asp:c=>softClaim(),soft:c=>softClaim(),
+  pot:{k:'p',a:p('Potted plants are covered for how they arrive. Email the help desk within 3 days of delivery or pickup, with these four photos.'),w:'wPhotos:Plant',s:['service']}}},
+ {id:'money',q:'It never grew leaves. Do I get my money back?',n:['claim','leaves'],by:Object.fromEntries(['tree','berry','straw','asp','soft'].map(t=>[t,{a:p("You get store credit, not a refund, for the price of the plant without shipping. It works once and expires a year after it's issued."),s:['terms']}]).concat([['pot',{a:p('No. Potted plants are covered only for how they arrive, and problems have to be reported within 3 days.'),s:['service']}]]))},
+ {id:'credit',q:'How does store credit work?',n:['claim','money'],any:c=>({a:p(c.has(/ship/)&&!c.has(/expire|last|long|good for|run out/)?"No, store credit can't pay for shipping.":c.has(/expire|last|long|good for|run out/)?"It expires one year after it's issued.":"It works once, can't pay for shipping, and expires one year after it's issued."),s:['terms']})},
+ {id:'later',q:'It grew leaves, then died. Is it covered?',n:['sick','person'],any:c=>c.t==='pot'?{a:p('No. Potted plants are covered only for how they arrive, not for how they grow later.'),s:['service']}:{a:p("The guarantee is that it wakes up and grows new leaves or shoots. It doesn't promise that the plant stays alive after that, because watering, weather, gophers and disease are out of the shop's hands.",'The help desk makes the final call, so ask them. Claims close on June 15.'),s:['terms']}},
+ {id:'returns',q:'Can I return a plant?',n:['broken','covers'],any:c=>c.has(/fertiliz|tools?\b|unopened|unused|soil|seeds?\b|spray|pots?\b(?!ted)|item/)&&!c.has(/tree|plant|berr/)?{a:p('Yes, if it\'s unused and in its original packaging, within 90 days of delivery. Contact the shop before you mail anything.'),s:['service']}:{a:p("No, live plants can't be sent back. If something is wrong with yours, the guarantee may cover it."),s:['service']}},
+ {id:'garlic',q:"More than half my garlic didn't come up. Can I claim?",n:['credit','person'],any:{a:p('Yes, if you bought it from the shop and planted it by November 15. Send the claim within 45 days of delivery or by December 31, whichever comes first.','An approved claim is store credit for the garlic, without shipping.'),s:['service']}},
+ {id:'sick',q:"It looks sick. What's wrong with it?",n:['water','person'],any:{k:'p',a:p("A person should look at this one. The shop's guide says to find the cause before you treat anything."),w:'wNote:sick',s:['guide']}},
  // Orders and people
- {id:'track',t:'order',k:'ok',q:'Where is my order?',a:`<p>This sample can't look up orders. Open your confirmation email and choose View your order. It works for guest orders too.</p><p>If anything in the order is a preorder, the whole order usually waits until everything is in.</p>`,s:['track'],n:['when','hold','person']},
- {id:'cancel',t:'order',k:'p',q:'Can you cancel my order?',a:`<p>A person has to do this. Contact customer service right away with your order number, because an order can't be changed once it's prepared for shipping.</p><p>Nothing is changed or cancelled until they confirm it.</p>`,w:'wNote:change',s:['service'],n:['when','track','money']},
- {id:'person',t:'order',k:'p',q:'Can I talk to a person?',a:`<p>Yes. The help desk is at (888) 784-1722 and helpdesk@groworganic.com, Monday to Friday, 7:30 AM to 4:30 PM Pacific. {OPEN}</p><p>The Grass Valley store is open Monday to Saturday, 9 AM to 5 PM, at (530) 272-4769.</p>`,w:'wNote:person',s:['contact'],n:['track','claim','covers']},
- // Not in the list
- {id:'who',k:'h',q:'Are you the shop?',a:`<p>No. This is an independent sample with prepared answers, taken from the shop's own pages. No AI is writing this.</p><p>For the shop itself, call (888) 784-1722.</p>`,s:['contact'],n:['leaves','cost','size']},
- {id:'hello',k:'h',q:'Hello',a:`<p>Hello. Ask me about a bare root tree in your own words, or start with one of these.</p>`,n:['leaves','when','cost']},
- {id:'thanks',k:'h',q:'Thank you',a:`<p>You're welcome.</p>`,n:['leaves','when','cost']},
+ {id:'track',q:'Where is my order?',n:['when','person'],any:{a:p("This sample can't look up orders. Open your confirmation email and choose View your order. It works for guest orders too.",'If anything in the order is a preorder, the whole order usually waits until everything is in.'),s:['track']}},
+ {id:'cancel',q:'Can you cancel my order?',n:['track','person'],any:{k:'p',a:p("A person has to do this. Contact customer service right away with your order number, because an order can't be changed once it's prepared for shipping."),w:'wNote:change',s:['service']}},
+ {id:'person',q:'Can I talk to a person?',n:['track','claim'],any:c=>c.has(/\b(store|saturday|sunday|weekend|visit|located|location|directions|address|where are you)\b/)?{a:p('The Grass Valley store is at 125 Clydesdale Court, open Monday to Saturday, 9 AM to 5 PM, at (530) 272-4769.'),s:['contact']}:{k:'p',a:p('Yes. The help desk is at (888) 784-1722 and helpdesk@groworganic.com, Monday to Friday, 7:30 AM to 4:30 PM Pacific. {OPEN}'),w:'wNote:person',s:['contact']}},
+ // Greetings
+ {id:'who',h:true,q:'Are you the shop?',n:['leaves','broken','when'],any:{a:p("No. This is an independent sample with prepared answers, taken from the shop's own pages. No AI is writing this.",'For the shop itself, call (888) 784-1722.'),s:['contact']}},
+ {id:'hello',h:true,q:'Hello',n:['leaves','broken','when'],any:{a:p('Hello. What can I help you with?')}},
+ {id:'thanks',h:true,q:'Thank you',n:[],any:{a:p("You're welcome.")}},
 ];
-const TOPICS=[['leaf','No leaves yet'],['money','Guarantee and claims'],['buy','Choosing a tree'],['ship','Shipping'],['here','When it arrives'],['plant','Planting and care'],['order','Your order']];
+function planted(c){
+  if(c.has(LATE))return {a:p('If it was delivered after April 1, plant it promptly and you stay covered. The June 15 claim date stays the same.',c.has(/froze/)&&'If your ground is still frozen, contact customer service.'),s:DORMANT_S};
+  return {a:p('As soon as it comes, within a week if you can. To keep the guarantee it has to be in the ground by April 1.'),s:DORMANT_S};
+}
+const soft=c=>({a:p('Give it until May 15, if it was in the ground by April 1. If nothing has grown by then, email the help desk. Claims close on June 15.',"<b>Don't scratch it or dig it up.</b> Send photos of the whole plant instead."),s:['terms']});
+const softClaim=()=>({k:'p',a:p("Email the help desk one complete note. Fill this in to see what's still missing. Don't scratch the plant or dig it up."),w:'wNote:soft',s:['terms']});
+const cover=c=>({a:p('Two things, each with its own deadline.'),cards:[['It arrives in good shape','Report a problem within 3 days of delivery or pickup. An approved claim is a refund, or a replacement if one is available.'],['It wakes up in spring','New leaves or shoots by May 15, if it was in the ground by April 1. An approved claim is store credit. Everything has to be in by June 15.']],s:['terms','service']});
+const pots=c=>({a:p("Potted plants are covered only for how they arrive. Report a problem within 3 days of delivery or pickup, with photos.",c.id==='leaves'&&(['citrus','ever'].includes(c.k)?'The leaf-out guarantee is for bare root plants. It also leaves out evergreens such as citrus, avocado and olive.':"The leaf-out guarantee is for bare root plants. If yours just came, it may only be asleep: some potted trees arrive without leaves.")),s:c.id==='leaves'&&!['citrus','ever'].includes(c.k)?['service','potted']:['service','terms'],n:['broken','person']});
+// "Tree" alone could be bare root or potted. For these questions that changes the answer, so ask.
+const SPLIT=['leaves','covers','claim','money','cost','ship','when','first','plantby','soak','feed','wait','pot','depth','stick'];
 
 /* ---------- 3. Fruiting partners, by variety (used by the partner answer) ----------
  need:true = won't fruit well alone. */
@@ -266,7 +413,7 @@ function partnerAnswer(text){
 
 /* ---------- 4. Understanding what people type ---------- */
 const FIX={graff:'graft',grafted:'grafted',garge:'garage',diffrence:'difference',deliverd:'delivered',standerd:'standard',pottd:'potted',avacado:'avocado',avacodo:'avocado',nxt:'next',mony:'money',insted:'instead',leafs:'leaves',leavs:'leaves',leafes:'leaves',leeves:'leaves',lefs:'leaves',leafing:'leaf',peech:'peach',aple:'apple',appel:'apple',cheery:'cherry',plumb:'plum',tre:'tree',tress:'trees',tres:'trees',treee:'tree',pic:'photo',pics:'photos',picture:'photo',pictures:'photos',recieved:'received',recieve:'receive',recived:'received',shiping:'shipping',shuld:'should',shippng:'shipping',shiped:'shipped',adress:'address',cancle:'cancel',cancell:'cancel',refound:'refund',wich:'which',wen:'when',wat:'what',dosnt:"doesn't",doesnt:"doesn't",dont:"don't",cant:"can't",wont:"won't",didnt:"didn't",hasnt:"hasn't",havent:"haven't",isnt:"isn't",wheres:'where is',whats:'what is',whens:'when is',hows:'how is',im:"i'm",ive:"i've",u:'you',ur:'your',honeycrisp:'honey crisp',rootstalk:'rootstock',yrs:'years',yr:'year'};
-const LONG='guarantee guaranteed warranty fertilizer fertilize pollinate pollinator pollinators pollination strawberry strawberries blueberry blueberries persimmon persimmons shipping shipment delivery delivered replacement compost mycorrhizae asparagus customer discount damaged arrived broken garlic pruning gopher gophers soaking frozen hawaii planting container potted'.split(' ');
+const LONG='guarantee guaranteed warranty fertilizer fertilize pollinate pollinator pollinators pollination strawberry strawberries blueberry blueberries persimmon persimmons shipping shipment delivery delivered replacement compost mycorrhizae asparagus customer discount damaged arrived broken garlic pruning gopher gophers soaking frozen hawaii planting container potted staking'.split(' ');
 function dist(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(a.length+1)].map((_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];}
 const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”"]/g,'').replace(/\s+/g,' ').trim();
 function fix(s){return norm(s).replace(/[a-z']+/g,w=>{if(Object.hasOwn(FIX,w))return FIX[w];if(w.length<6||LONG.includes(w))return w;let best=w,bd=w.length>8?2:1;for(const L of LONG){const d=dist(w,L);if(d<=bd&&(d<bd||best===w)){best=L;bd=d;}}return best;});}
@@ -282,6 +429,11 @@ const OTHER=/tomato|pepper|lettuce|squash|cucumber|\bcorn\b|\blawn|cover crop|ch
 // Safety of people and animals, and chemicals: never answered, never "did you mean".
 const UNSAFE=/\bfrost\b.*\bcover|\bcover\b.*\bfrost|\bgravel\b|\broots?\b.*\bdry out|\b(doctor|hospital|allerg\w*|poison\w*|toxic|bleach|round ?up|glyphosate|weed ?killer|herbicide|gasoline|vinegar|swallow\w*)\b|\bsafe (to eat|for (my |the )?(kids?|dogs?|cats?|pets?|child\w*|chickens?|animals?))|\b(can|will|did|if|is|ok|okay) .*\b(dogs?|cats?|goats?|horses?|chickens?|rabbits?|kids?|child|baby|son|daughter|we|i)\b (to )?(eat|eats|ate|chew) (the |a |some |my )?(leaves|leaf|seeds?|pits?|bark|cherry|peach|plant)|\b(dogs?|cats?|goats?|horses?|kids?|son|daughter|child|baby)\b.*\b(ate|eat|eating|eats)\b.*\b(pits?|seeds?|leaves|fruit|cherr\w*|peach\w*|sick|ok|okay)\b|\b(kid|son|daughter|child|i|dog|cat)\b.*\b(poked|bleeding|hurt|sick from)\b/;
 const RULES=[
+ ['wait',14,[/keep .*\b(moist|damp)\b/],/water/],
+ ['years',28,[/\bharvest\b|when (can|do|should) (i|we) (pick|eat)/],/remove|flower/],
+ ['prune',24,[/\b(cut|clip|shorten|trim) (off )?(the |any |some )?(\w+ )?(roots?|canes?|tips)\b/],/cutting/],
+ ['wrong',3,[/\bwrong\b.*(berr\w*|kind|type|size|color)/],/address|email/],
+ ['stick',26,[/(come|comes|came|arrive\w*|ship\w*) .*\b(with|in|without) (\w+ )?soil/]],
  ['person',1,[/charged? (me )?(twice|double|two times|again|wrong)|double charge|overcharg\w*|billing/]],
  ['later',8,[/(leafed out|grew|bloomed|was (fine|green|great)).*\b(crispy|toast|crunchy|burnt|burned)\b/]],
  ['sick',9,[/(burn(ed|t|ing)?|scorch\w*|crispy)\b.*(leaf|leaves|tree|edges?)|(leaf|leaves|edges?).*\b(burn(ed|t)?|scorch\w*|crispy)\b/],/leafed out/],
@@ -434,18 +586,19 @@ const SIZE_NOTE="The shop's averages for most trees, next to a person of 5½ fee
 /* ---------- 9. Help desk note ----------
  fields: order, tree, many, what (free text). photos: tile labels. need: how each photo is named when it's missing. miss: the same for the free text. */
 const NOTES={
-  claim:{title:'Claim: no leaves this spring',fields:['order','tree','many'],photos:['Scratch test, close up','Whole tree in the ground'],need:['scratch test photo','photo of the whole tree'],end:'Claims close on June 15.'},
-  wrong:{title:'Wrong or missing item',fields:['order','what'],ask:'What came, and what should have come?',miss:'what came',photos:['The tree','The package'],need:['photo of the tree','photo of the package'],end:'Report it within 3 days of delivery.'},
+  claim:{title:'Claim: no leaves this spring',fields:['order','tree','many'],photos:['Scratch test, close up','Whole plant in the ground'],need:['scratch test photo','photo of the whole plant'],end:'Claims close on June 15.'},
+  soft:{title:'Claim: no growth this spring',fields:['order','tree','many'],photos:['Whole plant in the ground','Close up of the problem'],need:['photo of the whole plant','close-up photo'],end:'Claims close on June 15.'},
+  wrong:{title:'Wrong or missing item',fields:['order','what'],ask:'What came, and what should have come?',miss:'what came',photos:['The plant','The package'],need:['photo of the plant','photo of the package'],end:'Report it within 3 days of delivery.'},
   change:{title:'Change to an order',fields:['order','what'],ask:'What should change?',miss:'what should change',end:'Nothing changes until the shop confirms it.'},
-  sick:{title:'Tree looks sick',fields:['tree','what'],ask:'What do you see?',miss:'what you see',photos:['Whole tree','Close up'],need:['photo of the whole tree','close-up photo'],end:''},
+  sick:{title:'Plant looks sick',fields:['tree','what'],ask:'What do you see?',miss:'what you see',photos:['Whole plant','Close up'],need:['photo of the whole plant','close-up photo'],end:''},
   person:{title:'Question for a person',fields:['what'],ask:'Your question',miss:'your question',end:''}};
-const NOTE_WORDS={order:['Order number','GROW12345'],tree:['Tree','Fuji apple'],many:['How many','']};
+const NOTE_WORDS={order:['Order number','GROW12345'],tree:['Plant','Fuji apple'],many:['How many','']};
 const NOTE_FOOT='This sample sends nothing. In a live chat the note would go straight to the help desk.';
 // v: {order,tree,many,what}, ph: [true,false]. Returns {missing:[...], text}. Show text with textContent, never innerHTML.
 function noteText(kind,v,ph=[]){
   const c=NOTES[kind],miss=[],row=[c.title],get=(k,l)=>{const x=(v[k]||'').trim();if(!x)miss.push(l.toLowerCase());return x||'(missing)';};
   if(c.fields.includes('order'))row.push('Order: '+get('order','Order number'));
-  if(c.fields.includes('tree'))row.push('Tree: '+get('tree','Tree')+(c.fields.includes('many')&&v.many>1?`, ${v.many} of them`:''));
+  if(c.fields.includes('tree'))row.push('Plant: '+get('tree','Plant')+(c.fields.includes('many')&&v.many>1?`, ${v.many} of them`:''));
   if(c.fields.includes('what'))row.push('Message: '+get('what',c.miss));
   if(c.photos){c.photos.forEach((p,i)=>ph[i]||miss.push(c.need[i]));row.push('Photos: '+(c.photos.filter((p,i)=>ph[i]).map(p=>p.split(',')[0].toLowerCase()).join(', ')||'(missing)'));}
   if(c.end)row.push(c.end);
@@ -454,18 +607,19 @@ function noteText(kind,v,ph=[]){
 
 /* ---------- 10. "For the shop" panel ---------- [bold words, text, question it opens] */
 const SHOP={
-  lead:'Your pages already answer most tree questions. These are a few things noticed on groworganic.com while writing this sample, December 26, 2026.',
+  lead:'Your pages already answer most plant questions. These are a few things noticed on groworganic.com while writing this sample, December 26 and 27, 2026.',
   parts:[
     ['Pages that give different answers',[
-      ['Soaking the roots.','Overnight, one to four hours, or no single answer.','soak'],
-      ['Fertilizer at planting.','In the hole, on top of the soil, or none. Compost advice varies too.','feed'],
-      ['Peach leaf curl.',"Spray at three set times, or don't go by dates.",'spray'],
-      ['How tall a semi-dwarf Fuji gets.','The last picture on its page says 12 to 15 feet. The chart linked from the same page says 15 to 25, if nobody prunes it.','size']]],
+      ['Soaking tree roots.','Overnight, one to four hours, or no single answer.','soak','tree'],
+      ['Soaking strawberries.','A few minutes, 20 to 30 minutes, or about an hour if they were stored.','soak','straw'],
+      ['Fertilizer at planting.','In the hole, on top of the soil, or none. Compost advice varies too.','feed','tree'],
+      ['Peach leaf curl.',"Spray at three set times, or don't go by dates.",'spray','tree'],
+      ['How tall a semi-dwarf Fuji gets.','The last picture on its page says 12 to 15 feet. The chart linked from the same page says 15 to 25, if nobody prunes it.','size','tree']]],
     ['Answers that are hard to find',[
-      ['When a tree ships.','Tree pages give January 15. Only the order tracking page says that this is an estimate of when the shop gets the trees in.','when'],
-      ['The Orchard Planner.','It loads in a frame, so a search engine or an assistant may see only the words Request an orchard quote.','partner']]],
+      ['When a tree ships.','Tree pages give January 15. Only the order tracking page says that this is an estimate of when the shop gets the trees in.','when','tree'],
+      ['The Orchard Planner.','It loads in a frame, so a search engine or an assistant may see only the words Request an orchard quote.','partner','tree']]],
     ['Worth telling customers',[
-      ['Ten trees cost a little less than nine','at the listed discounts, and a sixth tree saves the $29.99 shipping.','cost']]]],
+      ['Ten trees cost a little less than nine','at the listed discounts, and a sixth tree saves the $29.99 shipping.','cost','tree']]]],
   asked:'Asked here, no answer yet',
   none:"Nothing yet. Ask something this sample can't answer and it shows up here.",
   end:'Your site already has an Intercom chat. Cards like these can be built to open inside it.',
@@ -513,6 +667,7 @@ const press=(w,i)=>w.querySelectorAll('.four [data-i]').forEach(b=>b.setAttribut
 const sky=()=>back(.35).replace(/<circle[^>]*>/,'');
 function wSeason(arg,text,o={}){
   const id='s'+(++uid),pos=t=>((t-D0)/DAY/LAST).toFixed(4);
+ const word=x=>arg==='plant'?x.replace(/\btree's\b/g,"plant's").replace(/\btree\b/g,'plant'):x;
   const w=el(`<section class="w season" aria-label="Answer by date"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
    <div class="when"><label for="${id}">Asked on</label><output for="${id}"></output></div>
    <div class="track"><input type="range" id="${id}" min="0" max="${LAST}"><div class="marks">${['plant','leaf','reach','end'].map(k=>`<button type="button" data-d="${(M[k]-D0)/DAY}" style="left:calc(15px + (100% - 30px)*${pos(M[k])})" aria-label="Go to ${long(M[k])}">${short(M[k])}</button>`).join('')}</div></div>
@@ -520,7 +675,7 @@ function wSeason(arg,text,o={}){
   const r=w.querySelector('input'),say=w.querySelector('.say');
   const draw=()=>{const d=+r.value,t=D0+d*DAY,p=d/LAST,g=Math.min(1,Math.max(0,(p-.35)/.35)),[h,b]=answer(t);
     w.querySelector('output').textContent=long(t);r.setAttribute('aria-valuetext',long(t));
-    say.innerHTML=`<h3>${h}</h3>${b}`;
+    say.innerHTML=word(`<h3>${h}</h3>${b}`);
     // The gardener's tree stays bare; the neighbours leaf out as spring goes on.
     w.querySelector('svg').innerHTML=back(p)+tree(92,150,.9,g)+tree(470,150,.98,g)+tree(280,150,1.05,null)+roots(280,154,24);};
   r.value=o.d??59;r.oninput=draw;
@@ -528,7 +683,7 @@ function wSeason(arg,text,o={}){
   draw();return w;
 }
 function wShip(arg,text,o={}){
-  const c=o.typed&&!/potted/.test(text)&&countIn(text),n=c?{b:c,p:0}:{b:3,p:3},rows=[['b','Bare root trees',29.99],['p','Potted plants',19.99]];
+  const c=o.typed&&countIn(text),n=arg?{b:c||3,p:c||3}:{b:3,p:3},rows=[['b','Bare root trees',29.99],['p','Potted plants',19.99]].filter(x=>!arg||x[0]===arg);
   const w=el(`<section class="w" aria-label="Shipping by group"><div class="in">${rows.map(([k,l])=>`<div class="row" data-k="${k}"><b>${l}</b><div class="step"><button type="button" data-s="-1" aria-label="One fewer: ${l}">&minus;</button><output aria-live="off"></output><button type="button" data-s="1" aria-label="One more: ${l}">+</button></div><p aria-live="polite"></p></div>`).join('')}<p class="src">For plants that qualify, by FedEx or UPS, in the lower 48 states.</p></div></section>`);
   const draw=()=>rows.forEach(([k,l,c])=>{const r=w.querySelector(`[data-k=${k}]`),v=n[k];r.querySelector('output').textContent=v;
     r.querySelector('[data-s="-1"]').disabled=!v;
@@ -536,22 +691,22 @@ function wShip(arg,text,o={}){
   w.onclick=e=>{const b=e.target.closest('[data-s]');if(b){const k=b.closest('.row').dataset.k;n[k]=Math.min(20,Math.max(0,n[k]+ +b.dataset.s));draw();}};
   draw();return w;
 }
-function wPhotos(){
+function wPhotos(arg){
   const I={Box:'<path d="M6 15 23 8l17 7v18l-17 7-17-7z" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M6 15l17 7 17-7M23 22v18" fill="none" stroke="var(--wood)" stroke-width="2"/>',
    Packing:'<rect x="6" y="12" width="34" height="26" rx="3" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M10 26q4-9 8-2t7-3 6 3 5-1v11H10z" fill="light-dark(#f4ead8,#d8c8ab)"/>',
    Tree:`<g transform="translate(-4.5 3) scale(.27)">${tree(102,150,1.05,null)}</g>`,
    Roots:`<path d="M23 4v14" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><g transform="translate(23 18) scale(.62)">${roots(0,0,24,5)}</g>`};
-  const w=el(`<section class="w" aria-label="Photos to send"><div class="in"><div class="shots">${Object.keys(I).map(k=>`<button type="button" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${I[k]}</svg>${k}</button>`).join('')}</div><p aria-live="polite"></p></div></section>`);
+  const w=el(`<section class="w" aria-label="Photos to send"><div class="in"><div class="shots">${Object.keys(I).map(k=>`<button type="button" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${I[k]}</svg>${k==='Tree'&&arg||k}</button>`).join('')}</div><p aria-live="polite"></p></div></section>`);
   const draw=()=>{const n=w.querySelectorAll('[aria-pressed=true]').length;w.querySelector('p').innerHTML=n<4?`${n} of 4 photos ready`:'<b>All four are ready.</b> Email them within 3 days of delivery.';};
   w.onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw();}};
   draw();return w;
 }
 function wCold(){
   const id='t'+(++uid);
-  const w=el(`<section class="w" aria-label="Storage temperature"><svg class="scene" viewBox="0 0 560 150" aria-hidden="true"></svg><div class="in"><div class="when"><label for="${id}">Where the tree waits</label><output for="${id}"></output></div><input type="range" id="${id}" min="20" max="65" value="42"><div class="say" aria-live="polite"></div></div></section>`);
+  const w=el(`<section class="w" aria-label="Storage temperature"><svg class="scene" viewBox="0 0 560 150" aria-hidden="true"></svg><div class="in"><div class="when"><label for="${id}">Where it waits</label><output for="${id}"></output></div><input type="range" id="${id}" min="20" max="65" value="42"><div class="say" aria-live="polite"></div></div></section>`);
   const r=w.querySelector('input');
   r.oninput=()=>{const t=+r.value,ok=t>=38&&t<=45;w.querySelector('output').textContent=t+'°F';r.setAttribute('aria-valuetext',t+' degrees Fahrenheit');
-    w.querySelector('.say').innerHTML=ok?'<h3>Right in the range</h3><p>Between 38 and 45°F the roots stay cold without freezing.</p>':t<38?'<h3>Too cold</h3><p>The shop asks for 38 to 45°F, so the roots don\'t freeze.</p>':'<h3>Too warm</h3><p>The shop asks for 38 to 45°F. Any warmer and the tree can wake up before it\'s planted.</p>';
+    w.querySelector('.say').innerHTML=ok?'<h3>Right in the range</h3><p>Between 38 and 45°F the roots stay cold without freezing.</p>':t<38?'<h3>Too cold</h3><p>The shop asks for 38 to 45°F, so the roots don\'t freeze.</p>':'<h3>Too warm</h3><p>The shop asks for 38 to 45°F. Any warmer and it can wake up before it\'s planted.</p>';
     const x=60+(t-20)/45*440,c=ok?'light-dark(#5d9a3c,#79b558)':t<38?'light-dark(#5b93bd,#7fb2d8)':'light-dark(#d08a2e,#e0a24a)';
     w.querySelector('svg').innerHTML=`<rect width="560" height="150" fill="${t<38?'light-dark(#d9e8f2,#26404f)':t>45?'light-dark(#f8ead2,#4a3a22)':'var(--air)'}"/><g transform="translate(0 -52)">${tree(280,150,.86,t>45?Math.min(.5,(t-45)/36):null)}</g><path d="M214 98h132l-10 46H224z" fill="var(--soil)"/>${roots(280,102,17)}<rect x="60" y="22" width="0" height="0"/>${t<33?[90,150,205,360,420,480].map((a,i)=>`<circle cx="${a}" cy="${34+i*37%90}" r="4" fill="light-dark(#ffffff,#cfe3ef)"/>`).join(''):''}<rect x="490" y="18" width="14" height="96" rx="7" fill="var(--card)" stroke="var(--bar)" stroke-width="2"/><circle cx="497" cy="122" r="14" fill="${c}"/><rect x="493" y="${(108-(t-20)/45*82).toFixed(0)}" width="8" height="${((t-20)/45*82+10).toFixed(0)}" rx="4" fill="${c}"/>`;};
   r.oninput();return w;
@@ -593,13 +748,15 @@ const leafShape='M9 38C7 20 17 8 38 8c0 20-11 31-29 30z';
 const ICON={
   'Scratch test, close up':'<path d="M4 34 42 12" stroke="var(--wood)" stroke-width="15" stroke-linecap="round"/><path d="M15 28 31 18.500" stroke="light-dark(#a9d27f,#8fc26a)" stroke-width="6" stroke-linecap="round"/>',
   'The package':'<path d="M6 15 23 8l17 7v18l-17 7-17-7z" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M6 15l17 7 17-7M23 22v18" fill="none" stroke="var(--wood)" stroke-width="2"/>',
+  'Close up of the problem':'',
   'Close up':`<path d="${leafShape}" fill="light-dark(#5d9a3c,#79b558)"/><path d="M7 40 28 18" stroke="var(--card)" stroke-width="1.800"/><g fill="light-dark(#8a5a1c,#4a2f0e)"><circle cx="20" cy="18" r="2.600"/><circle cx="29" cy="27" r="2.200"/><circle cx="31" cy="14" r="1.800"/></g>`};
+ICON['Close up of the problem']=ICON['Close up'];
 const treeIcon=ground=>`<g transform="translate(-11.700 ${ground?-10:-8}) scale(.34)">${tree(102,150,1.05,null)}</g>${ground?'<path d="M4 41h38" stroke="var(--soil)" stroke-width="5" stroke-linecap="round"/>':''}`;
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 function wNote(kind,text,o={}){
   const c=NOTES[kind],id='n'+(++uid),v={order:'',tree:'',many:1,what:''},ph=(c.photos||[]).map(()=>false);
   if(o.typed){const s=fix(text),p=PARTNERS.find(p=>p[0].test(s)),n=text.match(/(?:#|\border (?:number |no\.? )?#?)([a-z]{0,5}\d{4,12})\b/i);
-    if(p&&c.fields.includes('tree'))v.tree=p[1];if(n)v.order=n[1];
+    const pl=readPlant(text);if(c.fields.includes('tree'))v.tree=p?p[1]:pl.name&&pl.kind!==''||pl.type==='straw'||pl.type==='asp'?pl.name:'';if(n)v.order=n[1];
     if(kind!=='person')v.what=text.slice(0,300);}
   if(kind==='person'&&o.prev)v.what=o.prev.slice(0,300);
   const field=k=>k==='what'?`<div class="fld wide"><label for="${id}what">${c.ask}</label><textarea id="${id}what" data-k="what" rows="3" maxlength="300"></textarea></div>`
@@ -621,10 +778,30 @@ function wNote(kind,text,o={}){
 }
 const W={wSeason,wShip,wPhotos,wCold,wPot,wCost,wSize,wNote};
 
-/* ---------- conversation ---------- */
-const log=$('log'),scroll=$('scroll'),asked=[];let prev='';
-const listed=Q.filter(q=>q.k!=='h');
-function chips(qs,extra=''){return el(`<div class="chips" role="group" aria-label="Ask next">${qs.map(q=>`<button type="button" data-q="${q.id}">${q.q}</button>`).join('')}${extra}</div>`);}
+/* ---------- conversation ----------
+ state.plant: the plant they last named. state.wait: the question that is waiting for one more detail. */
+const log=$('log'),scroll=$('scroll'),asked=[],state={plant:null,wait:null,last:''};let prev='';
+const BARE_ONLY=['tree','berry','straw'],TWO_WAY=['plantby','covers','money','claim']; // these only depend on bare root or potted
+const PICKS={
+  tree:{type:'tree',kind:'',name:'Bare root tree'},berry:{type:'berry',kind:'',name:'Berry or grape'},straw:{type:'straw',kind:'',name:'Strawberries'},
+  pot:{type:'pot',kind:'',name:'Potted plant'},bare:{bare:true,name:'Bare root plant'},
+  dead:{go:'money',name:'It never grew leaves'},broken:{go:'broken',name:'It arrived damaged'},returns:{go:'returns',name:'I want to return it'}};
+const NAMES={tree:'bare root trees',straw:'strawberries',asp:'asparagus',soft:'that kind of plant',pot:'potted plants',blue:'blueberries',cane:'raspberries and blackberries',grape:'grapes',berry:'berries',citrus:'potted citrus',ever:'potted evergreens'};
+const nameOf=pl=>NAMES[pl.kind]||NAMES[pl.type]||(pl.bare?'bare root plants':'that plant');
+const LEAFY=new RegExp(NEG+'.*'+GROW+'|dead|died|dying|\\bdie|come up|came up|not coming|alive|asleep|dormant');
+// Older question ids that now live in one answer per plant.
+function tidy(id,text){
+  const s=fix(text);
+  if(id==='soft'||id==='lemon')id=/refund|money|credit/.test(s)?'money':LEAFY.test(s)&&!/guarant|warrant|\bcover/.test(s)?'leaves':'covers';
+  if(id==='money'&&/\bcredit\b/.test(s)&&!/refund|money|\bor\b|dead|died|dies|instead/.test(s))return 'credit';
+  if(id==='when'&&/when (do|should|can|would) (i|we) plant/.test(s))return 'plantby';
+  if(id==='money'&&/broke|damag|crush|snapp|arriv\w* (dead|bad)/.test(s))return 'broken';
+  return id;
+}
+const chipRow=(h,l)=>el(`<div class="chips" role="group" aria-label="${l}">${h}</div>`);
+const chips=ids=>chipRow(uniq(ids).map(id=>`<button type="button" data-q="${id}">${by(id).q}</button>`).join(''),'Ask next');
+const picks=(keys,l)=>chipRow(keys.map(k=>`<button type="button" data-pick="${k}">${PICKS[k].name}</button>`).join(''),l);
+const bubble=h=>el(`<div class="it"><div class="bub">${h}</div></div>`);
 function today(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));return Date.UTC(p.year,p.month-1,p.day);}
 // What the date card starts on, and the words above it.
 function leafStart(text){
@@ -639,59 +816,134 @@ function leafStart(text){
   if(/persimmon/.test(fix(text)))main+='<p><b>Persimmons wake up late.</b> After the first soaking, don\'t water again until the buds start to open. The shop says too much water is the main reason bare root persimmons fail.</p>';
   return {d,main};
 }
-function part(it,q,text,typed,second){
-  const add=h=>it.append(el(h)),o={typed,prev};let main=q.a.replace('{OPEN}',openLine()),s=q.s,took=typed&&q.k!=='h'&&norm(text)!==norm(q.q)?`Answering "${q.q}"`:'';
-  if(q.id==='leaves'){const l=leafStart(text);main=l.main;o.d=l.d;}
-  if(q.id==='partner'){const p=typed&&partnerAnswer(text);if(p){main=p.a;s=[p.src,...s];took='';}}
-  if(second)took=`You also asked "${q.q}"`;
-  const tag=q.k==='x'?'<span class="tag x">The shop\'s pages differ</span>':q.k==='p'?'<span class="tag p">Goes to a person</span>':'';
-  const boxes=q.two||q.cards,last=q.after?'after':boxes?'bub':q.w?'w':'bub',from=s?src(s):'';
-  add(`<div class="bub">${took?`<p class="took">${took}</p>`:''}${tag}${main}${last==='bub'?from:''}</div>`);
-  if(q.w){const [n,arg]=q.w.split(':'),w=W[n](arg,text,o);if(last==='w'&&from)w.querySelector('.in').append(el(from));it.append(w);}
-  if(boxes)add(`<div class="two${q.cards?' plain':''}${boxes.length>2?' n3':''}">${boxes.map(([b,k])=>`<div><b>${b}</b>${q.cards?`<p>${k}</p>`:link(k)}</div>`).join('')}</div>`);
-  if(q.after)add(`<div class="bub">${q.after}${from}</div>`);
+// The answer for one question and one plant, or null when the shop's pages don't have it.
+function entry(q,pl,text){
+  const s=fix(text),c={s,t:pl.type||(pl.bare?'tree':''),k:pl.kind||'',id:q.id,has:r=>r.test(s)};
+  if(q.by0?.includes(c.t))return null;
+  if(pl.both&&q.both)return q.both;
+  const v=q.any??q.by[c.t];return typeof v==='function'?v(c):v??null;
 }
-function reply(ids,text,typed,next){
-  const it=el('<div class="it"></div>'),qs=ids.map(by);qs.forEach((q,i)=>part(it,q,text,typed,i>0));
-  const n=qs.length>1?[...new Set([0,1,2].flatMap(i=>qs.map(q=>q.n[i])))]:qs[0].n;
-  it.append(chips((next||n).filter(i=>i&&!ids.includes(i)).slice(0,3).map(by)));return it;
+function part(it,q,a,text,typed,second){
+  const add=h=>it.append(el(h)),o={typed,prev};let main=(a.a||'').replace('{OPEN}',openLine()),s=a.s;
+  if(a.w?.startsWith('wSeason')){const l=leafStart(text);main=l.main;o.d=l.d;if(a.w.endsWith(':plant'))main=main.replace(/\btree\b/g,'plant');}
+  if(q.id==='partner'&&a===q.by.tree){const p=partnerAnswer(text);if(p){main=p.a;s=[p.src,'pollen'];}}
+  const tag=a.two?'<span class="tag x">The shop\'s pages differ</span>':a.k==='p'?'<span class="tag p">Goes to a person</span>':'';
+  const boxes=a.two||a.cards,last=a.after?'after':a.w?'w':boxes?'box':'bub',from=s?src(s):'';
+  add(`<div class="bub">${second?`<p class="took">You also asked: ${q.q}</p>`:''}${tag}${main}${last==='bub'||last==='box'?from:''}</div>`);
+  if(boxes)add(`<div class="two${a.cards?' plain':''}${boxes.length>2?' n3':''}">${boxes.map(([b,k])=>`<div><b>${b}</b>${a.cards?`<p>${k}</p>`:link(k)}</div>`).join('')}</div>`);
+  if(a.w){const [n,arg]=a.w.split(':'),w=W[n](arg,text,o);if(last==='w'&&from)w.querySelector('.in').append(el(from));it.append(w);}
+  if(a.after)add(`<div class="bub">${a.after}${from}</div>`);
 }
-function unsure(ids,text){
-  const it=el('<div class="it"><div class="bub"><p>I\'m not sure which one you mean.</p></div></div>'),c=chips(ids.map(by),'<button type="button" class="none">None of these</button>');
-  c.querySelector('.none').onclick=()=>{show('None of these',noAnswer(text));scroll.focus({preventScroll:true});};it.append(c);return it;
-}
-function noAnswer(text){
+function listIt(text){
   const t=text.length>120?text.slice(0,117).trimEnd()+'...':text,i=asked.findIndex(x=>norm(x)===norm(t));if(i>=0)asked.splice(i,1);
   asked.unshift(t);asked.length=Math.min(10,asked.length);$('shop').textContent=`For the shop (${asked.length})`;
-  const it=el(`<div class="it"><div class="bub"><p>I don't have an answer for that from the shop's pages, so I won't guess.</p><p>In a live chat it would go to a person, and onto the shop's list of answers to write.</p><button type="button" class="seelist">See that list</button></div></div>`);
-  it.querySelector('.seelist').onclick=openShop;it.append(chips(['leaves','when','person'].map(by)));return it;
 }
-function put(text,it){log.querySelectorAll('.chips').forEach(c=>c.remove());const me=el('<div class="me"></div>');me.textContent=text;me.prepend(el('<span class="sr">You asked: </span>'));log.append(me,it);return me;}
+// ids: one or two questions. pl: the plant. kept: the plant came from an earlier message, so say which.
+function reply(ids,text,typed,pl={},kept){
+  const it=el('<div class="it"></div>'),next=[];state.last=ids.at(-1);
+  if(kept&&ids.some(i=>by(i).by))it.append(el(`<p class="kept">${pl.name} <button type="button" data-change="${ids.join()}">Change</button></p>`));
+  ids.forEach((id,i)=>{const q=by(id),a=entry(q,pl,text);
+    if(a){part(it,q,a,text,typed,i>0);next.push(a.n||q.n);}
+    else{listIt(text);it.append(el(`<div class="bub"><p>${i?`You also asked: ${q.q} `:''}The shop's pages I read don't say that for ${nameOf(pl)}, so I won't guess.</p><p>The help desk can tell you.</p></div>`));next.push(['person']);}});
+  const n=next.length>1?[next[0][0],next[1][0]]:next[0];
+  const ok=n.filter(i=>i&&!ids.includes(i)&&(!by(i).by&&!by(i).by0||!pl.type||entry(by(i),pl,by(i).q)));if(n.length)it.append(chips(ok.length?ok:['person']));
+  return it;
+}
+// Ask for the one detail that changes the answer.
+function askPlant(ids,text,typed,keys,words){
+  state.wait={ids,text,typed,keys};const two=keys.length===2;
+  const it=bubble(`<p>${words||(keys.includes('dead')?'What happened to it?':two?'Is it bare root or potted?':'Which plant is it?')}</p>`);
+  it.append(picks(keys,'Pick one'));return it;
+}
+function unsure(ids,text){
+  const it=bubble('<p>Which one do you mean?</p>'),c=chips(ids);c.append(el('<button type="button" class="none">Something else</button>'));
+  c.querySelector('.none').onclick=()=>{show('Something else',noAnswer(text));scroll.focus({preventScroll:true});};it.append(c);return it;
+}
+function noAnswer(text){
+  listIt(text);const it=bubble("<p>I don't have an answer for that from the shop's pages, so I won't guess. The help desk can tell you.</p>");
+  it.append(chips(['person']));return it;
+}
+function put(text,it){log.querySelectorAll('.chips').forEach(c=>it.contains(c)||c.remove());const me=el('<div class="me"></div>');me.textContent=text;me.prepend(el('<span class="sr">You: </span>'));log.append(me,it);return me;}
 // Put the question at the top so the whole reply can be read below it.
 function show(text,it){const me=put(text,it);scroll.scrollTo({top:me.offsetTop-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+// "Potted" in "how do I water a potted fig" names the plant. It isn't a question about pots.
+function match(text){
+  if(readPlant(text).type==='pot'){const ids=ask(fix(text).replace(/\b(in|into) (a|an|its|the|my|their) (\w+ )?(pots?|containers?)\b|\bpotted\b/g,' ').replace(/\s+/g,' ').trim());if(ids.length)return ids;}
+  return ask(text);
+}
+// Decide: answer now, or ask for the plant first. said: what readPlant found in this message.
+function decide(ids,text,typed,said){
+  if(state.tree&&!state.plant&&!said.type&&!said.bare)said={tree:true,kind:said.kind||''};
+  const old=state.plant,qs=ids.map(by),vary=qs.some(q=>q.by),two=ids.every(i=>!by(i).by||TWO_WAY.includes(i));
+  if(ids[0]==='money'&&typed&&state.last==='broken'&&!LEAFY.test(fix(text)))return reply(['broken'],text+' refund',false,old||{});
+  if(ids[0]==='money'&&typed&&!['leaves','claim','covers'].includes(state.last)&&!LEAFY.test(fix(text))&&!said.go)return askPlant(ids,text,typed,['dead','broken','returns']);
+  if(said.type){state.plant=said;return reply(ids,text,typed,said);}
+  if(said.both&&qs[0].both)return reply(ids,text,typed,said);
+  if(said.tree){ // "tree" alone: bare root or potted?
+    if(old&&['tree','pot'].includes(old.type)){const pl={...old,kind:said.kind||old.kind};return reply(ids,text,typed,pl,true);}
+    if(vary&&ids.some(i=>SPLIT.includes(i)))return askPlant(ids,text,typed,['tree','pot'],'Is it a bare root tree or a potted one?');
+    return reply(ids,text,typed,{...PICKS.tree,kind:said.kind});
+  }
+  if(said.bare){
+    if(two||!vary){state.plant=old&&old.type&&old.type!=='pot'?old:said;return reply(ids,text,typed,state.plant);}
+    if(old?.type&&old.type!=='pot')return reply(ids,text,typed,old,true);
+    return askPlant(ids,text,typed,BARE_ONLY);
+  }
+  if(!vary)return reply(ids,text,typed,old||{});
+  if(old?.type||old&&two)return reply(ids,text,typed,old,true);
+  if(old?.bare)return askPlant(ids,text,typed,BARE_ONLY);
+  return askPlant(ids,text,typed,two?['bare','pot']:['tree','berry','straw','pot']);
+}
+// A short reply to "Which plant is it?" typed instead of tapped. Returns the plant, 'unsure' or null.
+function answers(text,wait){
+  const s=fix(text),r=readPlant(text),short=s.split(' ').length<5||!match(text).some(i=>i!=='pot'&&i!=='versus');
+  if(wait.keys.includes('dead'))return !short?null:/broke|damag|crush|arriv/.test(s)?PICKS.broken:LEAFY.test(s)||/leaf|leaves|grow|grew/.test(s)?PICKS.dead:/return|send .*back|mind/.test(s)?PICKS.returns:null;
+  if(/not sure|(don't|do not) know|no idea|dunno|unsure/.test(s))return 'unsure';
+  if(!short)return null;
+  if(/^(a |the |it's |it is |in a |its )*pot(ted)?( (one|plant|tree))?$/.test(s))return PICKS.pot;
+  if(r.type)return r;
+  if(r.bare)return wait.keys.includes('tree')&&!wait.keys.includes('berry')?PICKS.tree:PICKS.bare;
+  if(r.tree)return wait.keys.includes('berry')?{...PICKS.tree,kind:r.kind,loose:true}:null;
+  return null;
+}
+// Use the detail they gave for the question that was waiting.
+function settle(pl,said){
+  const w=state.wait;state.wait=null;
+  if(pl.go){const id=pl.go;return id==='money'?decide(['money'],w.text+' never grew leaves',w.typed,{...readPlant(w.text),go:1}):reply([id],w.text,false,state.plant||{});}
+  if(pl.loose)return decide(w.ids,w.text,w.typed,{tree:true,kind:pl.kind});
+  if(pl.bare&&!w.ids.every(i=>!by(i).by||TWO_WAY.includes(i)))return askPlant(w.ids,w.text,w.typed,BARE_ONLY);
+  const was=readPlant(w.text);state.plant=pl.type===(was.type||(was.tree&&pl.type))?{...pl,kind:pl.kind||was.kind||''}:pl;
+  return reply(w.ids,w.text+' '+(said||''),w.typed,state.plant);
+}
 function send(text,typed){
   text=text.trim();if(!norm(text))return;
-  const ids=ask(text),n=ids.length?[]:near(text);
-  show(text,ids.length?reply(ids,text,typed):n.length?unsure(n,text):noAnswer(text));
-  if(!ids.length||by(ids[0]).k!=='h'&&!ids.includes('person'))prev=text;
+  if(state.wait&&typed){const a=answers(text,state.wait);
+    if(a==='unsure'){const w=state.wait;return show(text,askPlant(w.ids,w.text,w.typed,w.keys,'If it came without soil, it\'s bare root. If it came in soil, it\'s potted.'));}
+    if(a)return show(text,settle(a,text));}
+  state.wait=null;
+  const ids=uniq(match(text).map(i=>tidy(i,text))),said=ids.includes('partner')&&PARTNERS.some(p=>p[0].test(fix(text)))?{tree:true,kind:''}:readPlant(text);
+  if(!ids.length&&(said.type||said.bare||said.tree)&&fix(text).split(' ').length<4){if(said.tree)state.tree=true;else state.plant=said;const it=bubble(`<p>What would you like to know about ${said.tree?'your tree':nameOf(said)}?</p>`);it.append(chips(['when','depth','leaves'].filter(i=>!said.type||entry(by(i),said,by(i).q))));return show(text,it);}
+  const n=ids.length?[]:uniq(near(text).map(i=>tidy(i,text))).slice(0,2);
+  show(text,ids.length?decide(ids,text,typed,typed||said.type?said:{}):n.length?unsure(n,text):noAnswer(text));
+  if(!ids.length||!by(ids[0]).h&&!ids.includes('person'))prev=text;
 }
 $('form').onsubmit=e=>{e.preventDefault();const i=$('ask');send(i.value,true);i.value='';if(matchMedia('(pointer:coarse)').matches)i.blur();};
-const jump=id=>{send(by(id).q);scroll.focus({preventScroll:true});};
-log.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)jump(b.dataset.q);});
+function jump(id,plant){state.wait=null;if(plant)state.plant=PICKS[plant];show(by(id).q,plant?reply([id],by(id).q,false,state.plant):decide([id],by(id).q,false,{}));scroll.focus({preventScroll:true});}
+log.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.q)jump(d.q);
+  else if(d.pick&&state.wait){show(PICKS[d.pick].name,settle({...PICKS[d.pick]}));scroll.focus({preventScroll:true});}
+  else if(d.change){const ids=d.change.split(',');state.plant=null;state.tree=false;show('Change the plant',askPlant(ids,by(ids[0]).q,false,['tree','berry','straw','pot']));scroll.focus({preventScroll:true});}});
 
-/* ---------- the two dialogs ---------- */
-$('st').textContent=`All ${listed.length} questions`;
-$('list').innerHTML=TOPICS.map(([k,l])=>`<h3>${l}</h3>`+listed.filter(q=>q.t===k).map(q=>`<button type="button" data-q="${q.id}">${q.q}${q.k==='x'?' <span class="tag x">Pages differ</span>':q.k==='p'?' <span class="tag p">Goes to a person</span>':''}</button>`).join('')).join('');
+/* ---------- the shop's panel ---------- */
 function openShop(){
-  $('shopbody').innerHTML=`<p>${SHOP.lead}</p>`+SHOP.parts.map(([h,a])=>`<h3>${h}</h3>`+a.map(([b,t,id])=>`<div class="note1"><p><b>${b}</b> ${t}</p><button type="button" data-q="${id}" aria-label="Show me: ${b.replace(/\.$/,'')}">Show me</button></div>`).join('')).join('')
+  $('shopbody').innerHTML=`<p>${SHOP.lead}</p>`+SHOP.parts.map(([h,a])=>`<h3>${h}</h3>`+a.map(([b,t,id,pl])=>`<div class="note1"><p><b>${b}</b> ${t}</p><button type="button" data-q="${id}" data-plant="${pl}" aria-label="Show me: ${b.replace(/\.$/,'')}">Show me</button></div>`).join('')).join('')
     +`<h3>${SHOP.asked}</h3>${asked.length?'<ul class="asked"></ul>':`<p>${SHOP.none}</p>`}<p class="end">${SHOP.end} <a href="${SHOP.link[1]}" target="_blank" rel="noopener noreferrer">${SHOP.link[0]}</a></p>`;
   asked.forEach(t=>{const li=document.createElement('li');li.textContent=`"${t}"`;$('shopbody').querySelector('.asked').append(li);});
   $('shopbox').showModal();$('shopbox').scrollTop=0;
 }
-$('all').onclick=()=>{$('sheet').showModal();$('sheet').scrollTop=0;};$('shop').onclick=openShop;
-for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{const b=e.target.closest('[data-q]');if(e.target===d||e.target.closest('.shut')||b)d.close();if(b)jump(b.dataset.q);};
-log.append(el(`<div class="it"><div class="bub"><p>Ask about a bare root tree in your own words. My answers come from the shop's own pages.</p></div></div>`));
-{const t="It's May 20 and my bare root tree has no leaves. What should I do?";put(t,reply(['leaves'],t,false,['cost','size','claim']));}
+$('shop').onclick=openShop;
+$('shopbox').onclick=e=>{const d=$('shopbox'),b=e.target.closest('[data-q]');if(e.target===d||e.target.closest('.shut')||b)d.close();if(b)jump(b.dataset.q,b.dataset.plant);};
+{const it=bubble("<p>Hi. What can I help you with? Ask in your own words, and I'll answer from the shop's own pages.</p>");it.append(chips(['leaves','broken','when']));log.append(it);}
 </script>
 </body>
 </html>
