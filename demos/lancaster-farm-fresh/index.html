@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Farm box app for co-op members</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f5f1,#151815);
+  --card:light-dark(#ffffff,#20251f);
+  --ink:light-dark(#20261f,#e9eee6);
+  --soft:light-dark(#566053,#a6b1a2);
+  --line:light-dark(#d9dfd4,#363e34);
+  --beet:light-dark(#8a2450,#f19cbd);
+  --onbeet:light-dark(#ffffff,#3a0b20);
+  --beetbg:light-dark(#fae7ee,#44202f);
+  --kale:light-dark(#2f6a3c,#8fcf9a);
+  --kalebg:light-dark(#e2f0e3,#21381f);
+  --carrot:light-dark(#a34a08,#f5ad72);
+  --carrotbg:light-dark(#fdeadb,#432a16);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 Roboto,"Google Sans",-apple-system,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--beet);outline-offset:2px}
+.beside{display:none}
+.phone{height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 16px;flex:none}
+.bar h1{font-size:22px;font-weight:600;line-height:1.2}
+.back{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;border-radius:50%}
+main{flex:1;overflow-y:auto;padding:4px 16px 24px;display:grid;gap:14px;align-content:start;grid-auto-rows:max-content}
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+nav button{display:grid;justify-items:center;gap:2px;min-height:52px;font-size:13px;color:var(--soft)}
+nav svg{display:block;width:56px;height:30px;padding:3px 0;border-radius:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--ink);font-weight:600}
+nav [aria-current] svg{background:var(--beetbg);color:var(--beet)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h2,.sec{font-size:17px;font-weight:600}
+.sec{padding:6px 2px 0}
+.soft{color:var(--soft)}
+.next{padding:0;overflow:hidden}
+.rail{position:relative}
+.rail ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:inherit}
+.rail ul::-webkit-scrollbar{display:none}
+.rail li{flex:0 0 100%;min-width:0;scroll-snap-align:start;position:relative}
+.rail img{display:block;width:100%;height:auto;aspect-ratio:8/7;object-fit:cover;background:var(--line)}
+.rail span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.rail b{display:block;font-size:17px}
+.arr{position:absolute;top:50%;left:8px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(255,255,255,.92);color:#20261f;font-size:24px;line-height:1;text-align:center}
+.arr.r{left:auto;right:8px}
+.card>.rail{margin-top:12px;border-radius:12px;overflow:hidden}.card>.rail img{aspect-ratio:4/3}
+.next>.rail{margin:0;border-radius:0}
+.next>div:not(.rail){padding:14px 16px 16px}
+.next h2{font-size:24px;line-height:1.2;margin:2px 0 4px}
+.dead{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dead .card{padding:14px;border-radius:16px}
+.dead b{display:block;font-size:17px;line-height:1.25;margin:4px 0 2px}
+.dead .open{background:var(--carrotbg);border-color:transparent}
+.dead .open b{color:var(--carrot)}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:26px;background:var(--beet);color:var(--onbeet);font-weight:600;padding:8px 20px;text-align:center}
+.go:disabled{opacity:.45;cursor:default}
+.plain{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);font-weight:600;color:var(--beet);white-space:nowrap}
+.line{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);min-height:56px}
+.line:first-of-type{border-top:0}
+.line>div{flex:1;min-width:0}
+.pill{font-size:14px;font-weight:600;border-radius:12px;padding:3px 10px;white-space:nowrap}
+.held{background:var(--beetbg);color:var(--beet)}.on{background:var(--kalebg);color:var(--kale)}
+.cal{padding:12px}
+.mon{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:17px;padding-left:8px}
+.mon button{width:44px;height:44px;border-radius:50%;text-align:center;font-size:22px;color:var(--beet)}
+.mon button:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.grid i{font-style:normal;font-size:14px;color:var(--soft);padding:4px 0}
+.day{height:44px;position:relative;text-align:center;border-radius:0}
+.day:disabled{color:var(--soft);opacity:.5;cursor:default}
+.day.in{background:var(--beetbg)}
+.day.a{border-radius:22px 0 0 22px}.day.z{border-radius:0 22px 22px 0}.day.a.z{border-radius:22px}
+.day.a,.day.z{background:var(--beet);color:var(--onbeet);font-weight:600}
+.day.pick::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--kale)}
+.day.a::after,.day.z::after{background:currentColor!important}
+.key{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 8px 0}
+.key::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kale)}
+.tog{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.tog:first-of-type{border-top:0}
+.tog span{flex:1}.tog small{display:block;font-size:14px;color:var(--soft)}
+.tog input{appearance:none;-webkit-appearance:none;margin:0;width:52px;height:32px;border-radius:16px;border:2px solid var(--soft);position:relative;flex:none;cursor:pointer;transition:background .15s}
+.tog input::after{content:"";position:absolute;left:5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--soft);transition:transform .15s}
+.tog input:checked{background:var(--beet);border-color:var(--beet)}
+.tog input:checked::after{background:var(--onbeet);transform:translateX(20px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.size{border:1.5px solid var(--line);border-radius:14px;padding:12px;min-height:72px}
+.size[aria-pressed=true]{border-color:var(--beet);background:var(--beetbg)}
+.size b{display:block}
+.size small{font-size:14px;color:var(--soft)}
+.warn{background:var(--carrotbg);border-color:transparent}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts .plain{background:var(--card)}
+.acts [aria-pressed=true]{background:var(--beet);color:var(--onbeet);border-color:var(--beet)}
+.big{font-size:26px;line-height:1.2;font-weight:600}
+.done{display:grid;gap:10px;padding:22px 18px;background:var(--kalebg);border-color:transparent}
+.card h3{font-size:16px;margin:16px 0 0}
+.card h3+.veg{margin-top:8px}
+.veg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.veg li{padding:7px 13px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.fake{background:var(--carrotbg);border-radius:14px;padding:12px 16px}
+.fake b{color:var(--carrot)}
+.place{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.place>div{flex:1}.place b{display:block}
+.place .far{white-space:nowrap;font-weight:600}
+.place:first-of-type{border-top:0}
+select{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;width:100%;margin-top:6px}
+.go.alt{background:none;color:var(--beet);border:1.5px solid var(--line)}
+.about{font-size:15px;color:var(--soft);display:grid;gap:8px;padding:4px 2px}
+.push{position:absolute;left:10px;right:10px;top:10px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.28);display:grid;gap:2px;width:auto}
+.push[hidden]{display:none}
+.push small{color:var(--soft);font-size:14px}
+.next .shot{display:block;width:100%;position:relative}
+.next .shot svg{display:block;width:100%;height:clamp(110px,19vh,170px);background:light-dark(#e9dcc3,#3a3325)}
+.next .shot span{position:absolute;right:10px;bottom:10px;padding:5px 12px;border-radius:14px;background:rgba(0,0,0,.72);color:#fff;font-size:14px;font-weight:600}
+.wk{padding:12px 0;border-top:1px solid var(--line)}
+.wk .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wk .acts{margin-top:8px}
+.wk .top .plain{padding:0 14px;font-size:15px}
+#gal img{aspect-ratio:1;height:auto;cursor:zoom-in}
+#gal .big1{display:block;width:100%}
+.hero{padding:0;overflow:hidden}.hero svg{display:block;width:100%;height:150px;background:light-dark(#e9dcc3,#3a3325)}.hero p{padding:10px 16px 14px}
+.gal{padding:0;overflow:hidden}.gal>.rail{margin:0;border-radius:0}.gal>.rail img{aspect-ratio:1}
+.strip2{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:thin}
+.strip2 button{flex:none;width:60px;height:60px;border-radius:12px;overflow:hidden;border:3px solid transparent}
+.strip2 img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.strip2 [aria-current=true]{border-color:var(--beet)}
+.gal .soft{padding:0 16px 14px;font-size:15px}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#map{position:absolute;inset:0;background:var(--line);isolation:isolate}
+#map[hidden]{display:none}
+main.sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;height:var(--sheet,46%);flex:none;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -4px 22px rgba(0,0,0,.25);padding:0 16px 20px;gap:12px;overscroll-behavior:contain}
+.grab{position:sticky;top:0;z-index:2;height:44px;margin:0 -16px -12px;width:calc(100% + 32px);background:var(--bg);display:grid;place-items:center;touch-action:none;cursor:grab;border-radius:22px 22px 0 0}
+.grab::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--soft);opacity:.55}
+.grab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.now h2{font-size:22px;line-height:1.2}
+.pl{display:flex;width:100%;align-items:center;gap:12px;min-height:60px;padding:10px 0;border-top:1px solid var(--line)}
+.pl>span:first-child{flex:1}.pl b{display:block}.pl .far{font-weight:600;white-space:nowrap}
+.pin{width:44px;height:44px;display:grid;place-items:center;position:relative;cursor:pointer}
+.pin i{width:20px;height:20px;border-radius:50%;background:var(--card);border:5px solid var(--beet);box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.pin.sel i{width:30px;height:30px;border-width:9px}
+.pin.mine i{background:var(--beet)}
+.pin b{position:absolute;top:40px;white-space:nowrap;font-size:14px;padding:3px 10px;border-radius:12px;background:var(--beet);color:var(--onbeet);display:none}
+.pin.sel b{display:block}.pin.sel{z-index:3}
+.you{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.25),0 1px 5px rgba(0,0,0,.45);z-index:2}
+.gps{position:absolute;left:10px;top:10px;right:64px;z-index:1;justify-self:start;font-size:14px;line-height:1.3;padding:6px 12px;border-radius:14px;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.3);width:fit-content}
+.me2{position:absolute;right:10px;top:10px;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.3);display:grid;place-items:center;color:var(--beet)}
+.nomap{margin:0;padding:14px 20px;text-align:center}
+#map .maplibregl-ctrl-bottom-left,#map .maplibregl-ctrl-bottom-right{bottom:var(--sheet,46%)}
+@media (prefers-color-scheme:dark){#map canvas{filter:brightness(1.9)}}#map .maplibregl-ctrl-attrib{font-size:12px;color:#222}#map .maplibregl-ctrl-attrib a{color:#222}
+.bar h1{flex:1}
+.bell{width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;border-radius:50%;flex:none}
+.strip{flex:none;font-size:14px;line-height:20px;text-align:center;padding:5px 8px;background:var(--carrotbg)}
+.clock{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;padding:2px 12px;background:var(--carrotbg)}
+.clock[hidden]{display:none}
+.clock button{min-height:44px;font-weight:600;color:var(--beet);text-decoration:underline;white-space:nowrap}
+nav button{white-space:nowrap}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--beet)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px 0 2px;flex:none}
+details[open]>summary::before{transform:rotate(45deg)}
+.week{padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+.week label{font-weight:600;display:block}
+.notes{display:grid;gap:8px;margin-top:12px}
+.keep{font-size:15px;color:var(--soft);margin-top:14px}
+.keep+.veg{margin-top:8px}
+.steps{padding-left:22px;display:grid;gap:8px;margin:10px 0}
+.card a,.about a{color:var(--beet);font-weight:600}
+.link{display:inline-flex;align-items:center;min-height:44px}
+.gap{margin-top:10px}
+.wide{width:100%}
+textarea{font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;width:100%;display:block;resize:vertical;field-sizing:content;min-height:14lh}
+.nb{white-space:nowrap}
+p,li{text-wrap:pretty}
+.card>.sec{padding:0}
+@media (prefers-reduced-motion:no-preference){.push{animation:drop .28s ease-out}@keyframes drop{from{transform:translateY(-120%)}}}
+@media (prefers-reduced-motion:reduce){.tog input,.tog input::after{transition:none}}
+@media (min-width:760px){
+  body{display:grid;grid-template-columns:minmax(0,400px) 400px;gap:72px;justify-content:center;align-items:start;min-height:100vh;height:auto;padding:24px;background:light-dark(#e3e9de,#0e110e)}
+  .phone{position:sticky;top:24px;width:400px;height:min(820px,calc(100vh - 48px));border-radius:44px;border:10px solid light-dark(#20261f,#3a4138)}
+  .beside{display:grid;gap:18px}
+  .beside>h2{font-size:30px;line-height:1.15;font-weight:600;text-wrap:balance}
+  .beside ol{padding-left:22px;display:grid;gap:8px}
+  .beside .acts .plain:not([aria-pressed=true]){background:light-dark(#fff,#20251f)}
+  .phone .about,.phoneonly,.strip{display:none}
+  .clock{padding:2px 28px}
+  .push{border-radius:24px}
+}
+</style>
+</head>
+<body>
+<aside class="beside">
+  <h2>Going away? Sort every box in one step.</h2>
+  <p>A sample member app for Lancaster Farm Fresh <span class="nb">Co-op</span>, made by Gabor Berenyi. It isn't the co-op's app and isn't connected to it.</p>
+  <ol>
+    <li id="step1"></li>
+    <li>Tap <b>Send a friend</b> for a ready message with the place and hours.</li>
+    <li>Open <b>Next pickup</b> for the map, tap any place on it, and pick up there instead.</li>
+    <li>Open <b>My boxes</b> for what's in season and what each thing costs a week.</li>
+  </ol>
+  <p class="fake"><b>GPS is fake in this demo.</b> It always says you're at Penn Square in Lancaster. Your real location is never asked for.</p>
+  <div id="momentsWide"></div>
+  <details><summary>Where the facts come from</summary><div class="about" id="aboutWide"></div></details>
+</aside>
+<div class="phone">
+  <p class="strip" id="strip">Sample by Gabor Berenyi, not the co-op's app</p>
+  <div class="clock" id="clock" hidden></div>
+  <button type="button" class="push" id="push" data-act="hidePush" hidden aria-live="polite"></button>
+  <header class="bar" id="bar"></header>
+  <div class="stage"><div id="map" hidden></div><main id="main"></main></div>
+  <nav aria-label="Sections" id="nav"></nav>
+</div>
+<script>
+/* ---- The co-op's published rules. All dates are Eastern, kept as UTC so arithmetic is safe. ---- */
+const DAY=864e5,HOUR=36e5;
+// Season prices from the co-op's 2027 winter shop pages, spread over its 15 weekly deliveries.
+const WEEKS=15,LIMIT=2;
+const SHARES=[{id:'veg',name:'Medium produce box',season:545.99,one:'Medium produce box',a:'a Medium produce box',two:'two Medium produce boxes'},{id:'bread',name:'Bread',season:131.25,one:'loaf of bread',a:'a loaf of bread',two:'two loaves of bread'},{id:'egg',name:'Eggs',season:129.99,one:'dozen eggs',a:'a dozen eggs',two:'two dozen eggs'}];
+// Winter 2027 pickup places near Lancaster, with the weekday and hours the co-op lists. Many are private homes, so each point here is only
+// roughly the middle of the town or neighborhood. d: 2 is Tuesday, 4 is Thursday. at: a business or public place, named as such.
+const PLACES=[
+  ['Hempfield',40.055,-76.35,4,15,19,"the co-op's warehouse on Running Pump Road"],['Lancaster, Abbeyville',40.03,-76.34,4,14,18],['Lancaster, School Lane Hills',40.035,-76.335,2,14,18,'',1],['Pocket Books, Lancaster',40.04,-76.325,4,13,19,'the Pocket Books shop in Lancaster'],
+  ['Lancaster, North Mary St',40.04,-76.315,2,14,20],['Lancaster, East Orange',40.04,-76.295,2,13,20],['LGH Suburban Outpatient Pavilion',40.065,-76.345,2,15,17,'the LGH Suburban Outpatient Pavilion'],['Lancaster, Glen Moore Circle',40.07,-76.32,4,13,19],
+  ['Willow Street Pike, West Lampeter',39.985,-76.275,2,13,18],['Lancaster, Bloomingdale',40.08,-76.30,4,11,19],['East Petersburg, Lemon St',40.10,-76.355,2,12,20],['Lititz, Kent Gardens',40.12,-76.30,2,13,18],['Oregon Dairy',40.11,-76.255,2,12.5,20,'Oregon Dairy'],
+  ['Lititz',40.155,-76.31,2,11.5,18],['Mount Joy',40.11,-76.50,4,15,21],['Wrightsville, Dark Hollow Biodynamic',39.96,-76.54,4,12,20,'the Dark Hollow Biodynamic farm in Wrightsville'],['Marietta, First National Coworking',40.055,-76.55,4,15,18,'First National Coworking in Marietta'],
+  ['Ephrata Strength and Conditioning',40.175,-76.20,2,14,19,'Ephrata Strength and Conditioning'],['Peach Bottom, Harmony Ridge',39.80,-76.25,2,14.5,18],['Elizabethtown Library',40.15,-76.60,4,15,19,'the Elizabethtown library'],['Mount Gretna, MG Mercantile',40.245,-76.47,4,11.5,17.5,'MG Mercantile in Mount Gretna'],
+  ['York, Brookwood Dr',39.93,-76.71,4,14,18],['Lebanon, Chestnut Street Community Center',40.34,-76.425,2,15,20,'the Chestnut Street Community Center in Lebanon']
+].map(([name,lat,lon,d,open,close,at='',noEggs=0])=>({name,lat,lon,d,open,close,at,noEggs}));
+// The demo never asks the browser where you are. HERE, Penn Square in Lancaster, stands in for the phone's GPS.
+const HERE=[40.038,-76.306];
+const miles=(a,b,c,d)=>Math.hypot((a-c)*69.05,(b-d)*69.17*Math.cos((a+c)/2*Math.PI/180));
+const away=p=>miles(...HERE,p.lat,p.lon);
+const about=p=>{const m=Math.round(away(p));return m<1?'under a mile':`about ${m} mile${m===1?'':'s'}`;};
+const clock=h=>{const m=Math.round(h%1*60),x=Math.floor(h);return `${(x+11)%12+1}${m?':'+String(m).padStart(2,'0'):''}`;};
+const half=h=>h<12?'AM':'PM';
+const hours=p=>`${clock(p.open)}${half(p.open)!==half(p.close)?' '+half(p.open):''} to ${clock(p.close)} ${half(p.close)}`;
+const ABOUT=`<p>Places, days, hours, prices and rules are from Lancaster Farm Fresh Co-op's public pages, read December 27, 2026. Prices a week are the season price divided by 15 weeks, which is my sum.</p><p>It shows 23 pickup places near Lancaster. The co-op's winter map has 174, from Virginia to New York.</p><p>My guesses: a new pickup place needs the same two weeks' notice as a skip, and the reminder times.</p><p>The member is made up. Distances are straight lines to each area, not to the door. The map is from OpenFreeMap, with OpenStreetMap data.</p><p>An independent sample by Gabor Berenyi, not the co-op's own app.</p><p><a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>`;
+// Once the winter season is nearly over the sample stays on February 1, so it always has pickups to show.
+const LATE=Date.UTC(2027,3,1),SAMPLE=Date.UTC(2027,1,1,10);
+function realNow(){
+  if(globalThis.sampleNow){const t=Date.parse(globalThis.sampleNow+'Z');return t>LATE?SAMPLE:t;}
+  const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);
+  const t=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);
+  return t>LATE?SAMPLE:t;
+}
+const now=()=>S.clock??realNow(); // S.clock is set by the "See another moment" buttons
+const midnight=t=>Math.floor(t/DAY)*DAY;
+const key=t=>new Date(t).toISOString().slice(0,10),at=k=>Date.parse(k+'T00:00Z');
+const fmt=(t,o)=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',...o}).format(t);
+const long=t=>fmt(t,{weekday:'long',month:'long',day:'numeric'}),short=t=>fmt(t,{weekday:'short',month:'short',day:'numeric'}),wday=t=>fmt(t,{weekday:'long'});
+// Winter 2027: 15 weeks, from the week of January 11 to the week of April 18. The weekday is the pickup place's own.
+const FIRST=Date.UTC(2027,0,11),END=Date.UTC(2027,3,24);
+const monday=t=>midnight(t)-((new Date(t).getUTCDay()+6)%7)*DAY;
+const isPickup=t=>t>=FIRST&&t<=END&&new Date(t).getUTCDay()===spotOn(t).d;
+function pickups(from,to){const out=[];for(let t=midnight(from);t<=to;t+=DAY)if(isPickup(t))out.push(t);return out;}
+// Two weeks' notice: the last day to ask is the same weekday two weeks before.
+const holdDay=t=>t-14*DAY,holdCut=t=>holdDay(t)+DAY;
+const canHold=t=>now()<holdCut(t);
+const closes=t=>t+spotOn(t).close*HOUR;
+// First week that still has two weeks' notice: a new place starts then.
+const newWeek=()=>monday(pickups(now(),END).find(canHold)??END);
+const upcoming=n=>pickups(now(),END).filter(t=>closes(t)>now()).slice(0,n);
+function left(ms){const m=Math.max(1,Math.round(ms/6e4)),h=Math.floor(m/60),d=Math.floor(h/24);
+  return d>=2?`${d} days left`:h>=2?`${h} hours left`:h===1?(m%60?`1 hour ${m%60} min left`:'1 hour left'):`${m} min left`;}
+const day=t=>fmt(t,{month:'short',day:'numeric'});
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const many=(n,w)=>`${n} ${w}${n===1?'':(w.endsWith('x')?'es':'s')}`;
+const money=n=>'$'+n.toFixed(2);
+
+/* ---- State ----
+   holds: boxes not coming that week. late: 'friend' or 'donate' for a week. moved: boxes from one week added to another (that first week is in holds too). */
+let S={tab:'home',sub:null,holds:{},late:{},moved:{},rem:{list:true,hold:true,day:true},trip:null,month:null,spot:'Hempfield',oldSpot:null,spotFrom:null,pick:null,weeks:4,open:{},msg:null,clock:null,moment:'now'};
+const low=x=>x.charAt(0).toLowerCase()+x.slice(1),cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const place=n=>PLACES.find(p=>p.name===n)??PLACES[0];
+const spot=()=>place(S.spot);
+const spotOn=t=>place(S.spotFrom&&t<at(S.spotFrom)?S.oldSpot:S.spot);
+const heldOn=t=>SHARES.filter(s=>S.holds[key(t)]?.[s.id]);
+const gone=t=>heldOn(t).length===SHARES.length||S.late[key(t)]==='donate';
+const extraOn=t=>Object.entries(S.moved).find(([,m])=>m.to===key(t)); // [first week, {to, ids}]
+function hold(t,id,on){const k=key(t);S.holds[k]={...S.holds[k],[id]:on};if(!Object.values(S.holds[k]).some(Boolean))delete S.holds[k];}
+// What comes on a day: [thing, how many].
+function coming(t){
+  const h=heldOn(t),x=extraOn(t),out=[];
+  if(h.length<SHARES.length)for(const s of SHARES)if(!h.includes(s))out.push([s,x&&x[1].ids.includes(s.id)?2:1]);
+  return out;
+}
+const word=(s,n,t,a)=>n===2?s.two:a?s.a:s.one;
+const what=(t,a)=>list(coming(t).map(([s,n])=>word(s,n,t,a)));
+const cost=s=>s.season/WEEKS,total=()=>SHARES.reduce((n,s)=>n+cost(s),0);
+// The next box that really comes, passing over weeks that are skipped, moved or donated.
+function nextUp(){const next=upcoming(30),n=next.find(t=>!gone(t))??next[0];return{next,n,before:next.filter(t=>t<n&&gone(t))};}
+const laterSpot=()=>S.spotFrom&&upcoming(1)[0]<at(S.spotFrom)?`<p>${S.spot} starts ${short(pickups(at(S.spotFrom),END)[0])}. Until then it's ${S.oldSpot}.</p>`:'';
+
+/* ---- A trip: one choice for each week ---- */
+const tripPickups=()=>S.trip?.a&&S.trip.z?pickups(at(S.trip.a),at(S.trip.z)).filter(t=>closes(t)>now()&&(canHold(t)||heldOn(t).length<SHARES.length)):[];
+const saved=k=>S.moved[k]?'two:'+S.moved[k].to:S.late[k]?S.late[k]:S.holds[k]?'skip':null;
+const inTrip=t=>t>=at(S.trip.a)&&t<=at(S.trip.z);
+const raw=k=>S.trip.plan[k]??saved(k);
+function twoOn(t,rows){ // later weeks that can bring the missed box as well: the two nearest
+  const k=key(t),mine=raw(k),taken=rows.filter(x=>x!==t).map(x=>raw(key(x)));
+  const fits=pickups(t+DAY,END).filter(p=>{const x=extraOn(p),q=key(p);return !inTrip(p)&&canHold(p)&&!S.holds[q]&&!S.late[q]&&(!x||x[0]===k)&&!taken.includes('two:'+q);});
+  const own=fits.find(p=>mine==='two:'+key(p));
+  return own&&fits.indexOf(own)>1?[fits[0],own]:fits.slice(0,2);
+}
+// Two skips a season. Skips already saved outside this trip count first, then what was picked here, then the earliest weeks.
+const isSkip=p=>p==='skip'||!!p?.startsWith('two:');
+const outside=rows=>Object.keys(S.holds).filter(k=>!rows.some(t=>key(t)===k)).length;
+function plans(rows){
+  const got=rows.map(t=>{const p=raw(key(t));return p?.startsWith('two:')&&!twoOn(t,rows).some(x=>p==='two:'+key(x))?'skip':p;});
+  let left=LIMIT-outside(rows)-got.filter(isSkip).length;
+  return got.map(p=>p??(left-->0?'skip':'friend'));
+}
+const skipsLeft=()=>LIMIT-Object.keys(S.holds).length;
+
+/* ---- Screens ---- */
+const ART=`<svg viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a crate of winter vegetables, bread and eggs"><g fill="#5f8f4e"><path d="M120 150C70 120 78 60 120 42c10 30 26 22 30 4 34 14 42 74 4 104z"/><path d="M548 146c-40-26-30-78 4-92 8 22 20 20 26 2 34 16 32 68 2 90z" fill="#47793c"/><path d="M300 120c-18-34-8-70 8-84 4 26 14 26 22 6 18 22 12 58-8 80z"/></g><g fill="none" stroke="#47793c" stroke-width="7" stroke-linecap="round"><path d="M398 118C392 84 372 64 356 58M404 116c2-34 0-56 8-74M410 118c10-32 28-46 44-50"/></g><circle cx="136" cy="162" r="52" fill="#8a2450"/><path d="M96 146c22-16 54-18 80-2" stroke="#b4517a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="226" cy="158" rx="50" ry="58" fill="#d9a04a"/><path d="M226 102v110M204 106c-12 34-12 70 0 100M248 106c12 34 12 70 0 100" stroke="#b67c2b" stroke-width="5" fill="none"/><circle cx="314" cy="164" r="50" fill="#e9e4ee"/><path d="M270 150c24-22 64-24 88-2" stroke="#a884b8" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#e07b2a"><path d="M366 122c12-14 34-12 42 2l12 100h-34z"/><path d="M408 116c14-12 36-8 42 6l-2 104h-34z" fill="#ec8f3f"/></g><path d="M470 214c-6-60 20-104 56-104s60 40 56 104z" fill="#b9763a"/><path d="M494 160l34-24M500 188l52-40M530 200l38-32" stroke="#f0d6a8" stroke-width="7" stroke-linecap="round"/><g><ellipse cx="612" cy="180" rx="25" ry="32" fill="#e8c7a0"/><ellipse cx="646" cy="188" rx="23" ry="30" fill="#f3e3cc"/></g><g fill="#a5753f"><rect x="62" y="196" width="604" height="36" rx="5"/><rect x="62" y="240" width="604" height="36" rx="5" fill="#97683a"/></g><g fill="#7d542c"><rect x="74" y="188" width="30" height="96" rx="4"/><rect x="624" y="188" width="30" height="96" rx="4"/></g></svg>`;
+// The vegetables the co-op names on its 2027 winter produce page. Each week's list comes by email 2 to 3 days before pickup.
+const WINTER=['Arugula','Beets','Cabbage','Carrots','Celeriac','Chard','Collards','Jerusalem artichokes','Kale','Lettuce and young greens','Mushrooms','Onions','Parsnips','Potatoes','Radicchio','Radishes','Rutabagas','Spinach','Sweet potatoes','Turnips','Winter squash'];
+const WORDS='<p class="soft">On the co-op\'s website, a box is called a share, and skipping one is called a hold.</p>';
+const btn=(cls,id,act,text,v='',extra='')=>`<button type="button" class="${cls}" id="${id}" data-act="${act}" data-v="${v}" ${extra}>${text}</button>`;
+const fold=(id,title,body)=>`<details id="${id}" ${S.open[id]?'open':''}><summary>${title}</summary>${body}</details>`;
+const steps=t=>{const p=spotOn(t);return `<ol class="steps"><li>Check off your name on the sign-in sheet.</li><li>Take only what's next to your name: ${what(t,true)}. The bread is in the box marked Bread Share, and the eggs are in the cooler.</li><li>Take the box home, or empty it into your bags and leave the box flat.</li></ol><p class="soft">${p.at?'Come':"It's someone's home, so come"} only between ${hours(p).replace(' to ',' and ')}.</p><p class="soft gap">Something missing? Tell your host and the co-op. Please don't take a box of another size.</p>`;};
+const MOMENTS=[['now','Now'],['last','Last day to skip'],['day','Pickup day'],['missed','Just missed it']];
+const moments=x=>`<h2 class="sec">${x==='m'?'Demo: see another moment':'See another moment'}</h2><div class="acts gap">${MOMENTS.map(([v,l])=>btn('plain',x+v,'moment',l,v,`aria-pressed="${S.moment===v}"`)).join('')}</div>`;
+function missed(){
+  const t=pickups(midnight(now())-DAY,now()).find(t=>closes(t)<=now()&&!gone(t)&&S.late[key(t)]!=='friend');
+  return t===undefined?'':`<section class="card warn" id="missed"><h2>Missed ${midnight(now())===t?"today's":wday(t)+"'s"} pickup?</h2><p>Ask your host right away. Some keep boxes until the next day.</p><p class="gap">If not, your host decides who gets it. The co-op doesn't refund a missed box.</p></section>`;
+}
+function home(){
+  const {next,n,before}=nextUp(),k=key(n),p=spotOn(n),friend=S.late[k]==='friend',today=midnight(now())===n,ask=next.find(t=>canHold(t)&&!S.holds[key(t)]&&!S.late[key(t)]),sl=skipsLeft();
+  const did=t=>`${day(t)} ${S.moved[key(t)]?'moved':S.late[key(t)]==='donate'?'donated':'skipped'}`;
+  const past=before.length>4?[...before.slice(0,3).map(did),`${before.length-3} more weeks`]:before.map(did);
+  return `${missed()}<section class="card next"><button type="button" class="shot" id="peek" data-act="tab" data-v="shares">${ART}<span>What's in season</span></button><div><span class="soft">${gone(n)?'You skipped this one':today?'Pickup is today':'Your next pickup'}</span><h2>${long(n)}</h2><p><b>${p.name}</b>, ${hours(p)}</p><p>${cap(about(p))} from you</p>${laterSpot()}${now()<FIRST?'<p>The winter season starts the week of January 11.</p>':''}<p class="soft">${cap(what(n,true))}</p>${past.length?`<p class="soft">Before that: ${list(past)}.</p>`:''}${friend?`<p><b>A friend is picking it up</b></p><div class="acts">${btn('plain','mine','mine',"Never mind, I'll go",k)}</div>`:''}</div></section>
+  ${canHold(n)?btn('go','away','trip',"I'm going away"):''}${gone(n)?'':btn(canHold(n)?'go alt':'go','friend','friend',friend?'Message for your friend':'Send a friend',k)}
+  ${today&&!friend&&!gone(n)?`<section class="card" id="steps"><h2>At the pickup place</h2>${steps(n)}</section>`:''}
+  ${weeks(n)}
+  <h2 class="sec">Your skips</h2>
+  <div class="dead"><div class="card ${sl?'':'open'}"><span class="soft">Left this season</span><b>${sl} of ${LIMIT}</b><span class="soft">The co-op's limit</span></div>${ask?`<div class="card ${holdCut(ask)-now()<DAY*2?'open':''}"><span class="soft">Next one closes</span><b>${short(holdDay(ask))}</b><span class="soft">${left(holdCut(ask)-now())}, <span class="nb">for ${day(ask)}</span></span></div>`:''}</div>
+  <section class="card phoneonly">${moments('m')}</section>
+  <div class="about">${ABOUT}</div>`;
+}
+function calendar(){
+  const m=at(S.month),y=new Date(m).getUTCFullYear(),mo=new Date(m).getUTCMonth(),days=new Date(Date.UTC(y,mo+1,0)).getUTCDate(),first=new Date(m).getUTCDay(),today=midnight(now());
+  const {a,z}=S.trip;let c='';for(let i=0;i<first;i++)c+='<span></span>';
+  for(let i=1;i<=days;i++){const t=Date.UTC(y,mo,i),k=key(t),cls=['day'];if(isPickup(t))cls.push('pick');if(a===k)cls.push('a');if((z??a)===k)cls.push('z');if(a&&z&&k>a&&k<z)cls.push('in');
+    c+=`<button type="button" class="${cls.join(' ')}" id="d${k}" data-act="day" data-v="${k}" ${t<today?'disabled':''} aria-label="${long(t)}${isPickup(t)?', pickup day':''}"${a===k||z===k?' aria-pressed="true"':''}>${i}</button>`;}
+  const start=key(Date.UTC(new Date(today).getUTCFullYear(),new Date(today).getUTCMonth(),1));
+  return `<div class="card cal"><div class="mon"><span>${fmt(m,{month:'long',year:'numeric'})}</span><span><button type="button" id="mp" data-act="month" data-v="-1" aria-label="Earlier month" ${S.month<=start?'disabled':''}>‹</button><button type="button" id="mn" data-act="month" data-v="1" aria-label="Later month">›</button></span></div>
+  <div class="grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<i>${x}</i>`).join('')}${c}</div><p class="key soft">Pickup day</p></div>`;
+}
+const sorted=n=>n===1?'':n===2?'both weeks':`all ${n} weeks`;
+function tripState(){
+  const ps=tripPickups(),ok=ps.filter(canHold),late=ps.filter(t=>!canHold(t)),on=SHARES,off=[];
+  const pl=plans(ok),rows=ok.map((t,i)=>[t,pl[i]]),boxed=rows.filter(([,p])=>p==='skip'||p.startsWith('two:')),ids=on.map(s=>s.id);
+  const same=([t,p])=>p===saved(key(t))&&(p==='friend'||p==='donate'||ids.length===heldOn(t).length&&ids.every(i=>S.holds[key(t)]?.[i]));
+  const chosen=late.every(t=>raw(key(t))==='friend'||raw(key(t))==='donate');
+  const changed=rows.some(r=>!same(r))||late.some(t=>raw(key(t))!==saved(key(t)));
+  return{ps,ok,late,on,off,rows,boxed,ids,chosen,changed,empty:!!boxed.length&&!on.length};
+}
+function trip(){
+  const T=S.trip,{a,z}=T;
+  if(T.done)return doneScreen(T.done);
+  const head=T.one?`<div class="acts" style="margin-top:0">${btn('plain','more','more','Pick more days')}</div>`:`<p>${!a?'Tap your first day away.':!z?'Now tap your last day away.':`Away ${short(at(a))} to ${short(at(z))}.`}</p>${calendar()}`;
+  if(!z)return head;
+  if(!pickups(at(a),at(z)).some(t=>closes(t)>now()))return head+`<section class="card" id="choices"><h2>No pickups on those days</h2><p class="soft">You won't miss a box, so there's nothing to skip.</p></section>`;
+  const {ps,ok,late,on,off,rows,boxed,chosen,changed,empty}=tripState();
+  if(!ps.length)return head+`<section class="card" id="choices"><h2>Already skipped</h2><p class="soft">There's nothing left to choose for those days.</p></section>`;
+  let out=head+'<div id="choices" style="display:grid;gap:14px">';
+  for(const t of late){const k=key(t);out+=`<section class="card warn"><h2>${short(t)} is less than two weeks away</h2><p>The co-op can't promise a skip on such short notice, so choose who gets this box.</p><div class="acts">${[['friend','A friend picks it up'],['donate','Ask the host to donate it']].map(([v,l])=>btn('plain','l'+v+k,'late',l,k+'|'+v,`aria-pressed="${raw(k)===v}"`)).join('')}</div></section>`;}
+  if(ok.length){
+    const n=ok.length,out0=outside(ok),used=out0+boxed.length,uses=v=>rows.some(([,p])=>p.startsWith(v)),extra=rows.filter(([t,p])=>extraOn(t)&&isSkip(p));
+    const notes=[...extra.map(([t])=>`${short(t)} was going to bring extra boxes from ${day(at(extraOn(t)[0]))}. Those get skipped too.`),used>=LIMIT&&n+out0>LIMIT&&`The co-op allows ${LIMIT} skips a season, so the other weeks go to a friend or get donated. To skip a different week, change one of these first.`,uses('skip')&&`Store credit for a week is about ${money(total())}, and it expires 6 months after it's issued.`,uses('donate')&&"Your host is the one who can donate the box, so this sends them a note.",uses('friend')&&"You'll get a message to send your friend."].filter(Boolean);
+    out+=`<section class="card"><h2>${late.length?`${n} more pickup${n===1?'':'s'}`:many(n,'pickup')} while you're away</h2><p class="soft">${n===1?'Here are your choices':'Choose for each week'}. You have ${LIMIT-out0} of ${LIMIT} skips to use.</p>
+    ${rows.map(([t,p])=>{const k=key(t),free=isSkip(p)||used<LIMIT,opt=[...(free?[['skip','Skip it for store credit'],...twoOn(t,ok).map(x=>['two:'+key(x),`Get two of each on ${day(x)}`])]:[]),['friend','A friend picks it up'],['donate','Ask the host to donate it']];return `<div class="week"><label for="w${k}">${short(t)}</label><select id="w${k}" data-act="plan" data-v="${k}">${opt.map(([v,l])=>`<option value="${v}"${v===p?' selected':''}>${l}</option>`).join('')}</select></div>`;}).join('')}
+    ${notes.length?`<div class="notes soft">${notes.map(x=>`<p>${x}</p>`).join('')}</div>`:''}</section>`;}
+  const except=off.length?', except '+list(off.map(s=>low(s.name))):'';
+  const text=empty?'Choose a box to skip':chosen&&!changed?'Already saved':ok.length&&rows.every(([,p])=>p==='skip')?`Skip ${many(ok.length,'pickup')}${except}`:ps.length===1?'Save this week':`Save ${sorted(ps.length)}`;
+  return out+`${btn('go','hold','hold',text,'',chosen&&changed&&!empty?'':'disabled')}${!chosen?'<p class="soft">First choose who gets the box that\'s too late to skip.</p>':''}</div>`;
+}
+function doneScreen(d){
+  const all=d.weeks.every(w=>w.p==='skip')&&!d.late,friend=d.weeks.find(w=>w.p==='friend'),n=d.weeks.length,skipped=d.weeks.filter(w=>w.p==='skip').length;
+  const except=d.off.length?', except '+list(d.off.map(low)):'';
+  const line=({k,p})=>`${day(at(k))}: ${p==='skip'?'skipped for store credit':p==='friend'?'a friend picks it up':p==='donate'?'your host donates it':`two of each on ${day(at(p.slice(4)))} instead${except}`}`;
+  return `<section class="card done"><p class="big">${all?`Done. ${many(skipped,'pickup')} skipped${except}.`:`Done. ${n===1?day(at(d.weeks[0].k))+' is':cap(sorted(n))+' are'} sorted.`}</p>${all?`<p>${list(d.weeks.map(w=>day(at(w.k))))}.</p>`:d.weeks.map(w=>`<p>${line(w)}</p>`).join('')}${skipped?`<p>That's about ${money(skipped*total())} in store credit. It expires 6 months after it's issued.</p>`:''}<p>${skipsLeft()} of ${LIMIT} skips left this season.</p></section>
+    ${friend?btn('go','tell','friend','Message for your friend',friend.k):''}
+    ${btn(friend?'go alt':'go','see','tab','See my pickups','home')}
+    ${btn('plain wide','undo','undo','Undo')}
+    ${d.open.length?`<section class="card warn"><h2>Note for the co-op</h2><p>Nobody had to call or email. The two weeks' notice and the ${LIMIT} skips a season were checked before the member could save.</p></section>`:''}`;
+}
+// Each week on Home, to skip or undo. The box in the top card is left out once it can't be changed.
+function weeks(n){
+  const all=upcoming(30).filter(t=>t!==n||canHold(t)||heldOn(t).length||extraOn(t)),shown=all.slice(0,S.weeks),p=spotOn(n);
+  return `<section class="card" id="coming"><h2>Your next weeks</h2>${shown.map(t=>{
+    const h=heldOn(t),k=key(t),open=canHold(t),m=S.moved[k],x=extraOn(t),who=S.late[k];
+    const pill=m?h.length===3?`Moved to ${day(at(m.to))}`:`${h.length} of 3 moved`:h.length===3?'Skipped':h.length?`${h.length} of 3 skipped`:who==='friend'?'Friend picks up':who?'Donated':x?x[1].ids.length===3?'Two of each':'Extra boxes':'Coming';
+    const line=h.length&&h.length<3?`Coming: ${what(t)}`:x?cap(what(t)):'';
+    const back=h.length?open&&(!m||canHold(at(m.to)))&&btn('plain','p'+k,'back2','Get these back',k):who?btn('plain','p'+k,'mine',"Never mind, I'll go",k):x?open&&canHold(at(x[0]))&&btn('plain','p'+k,'back2',`Move them back to ${day(at(x[0]))}`,x[0]):btn('plain','p'+k,'cant',"Can't make it",k,`aria-label="Can't make it on ${short(t)}"`);
+    const tell=who==='friend'?btn('plain','f'+k,'friend','Message for your friend',k):'';
+    return `<div class="wk" id="c${k}">${pill==='Coming'?`<div class="top"><div><b>${short(t)}</b>${spotOn(t)===p?'':`<p>${spotOn(t).name}, ${hours(spotOn(t))}</p>`}<p class="soft">${open?`Skip by ${day(holdDay(t))}`:'Too late to skip'}</p></div>${back}</div></div>`
+      :`<div class="top"><b>${short(t)}</b><span class="pill ${h.length||who==='donate'?'held':'on'}">${pill}</span></div>${line?`<p>${line}</p>`:''}${spotOn(t)===p?'':`<p>${spotOn(t).name}, ${hours(spotOn(t))}</p>`}<p class="soft">${open?`Change it until ${short(holdDay(t))}`:'Too late to skip this one'}</p>${tell||back?`<div class="acts">${tell}${back||''}</div>`:''}</div>`}`;}).join('')}
+    <div class="acts">${all.length>shown.length&&S.weeks<16?btn('plain','more4','weeks','Show more weeks'):''}${canHold(n)?'':btn('plain','away','trip','Going away for longer')}</div></section>`;
+}
+/* ---- Next pickup: the map, with this sheet over it ---- */
+const picked=()=>place(S.pick??spotOn(nextUp().n).name);
+function sheet(){
+  const {n}=nextUp(),mine=spotOn(n),p=picked(),own=p===mine,same=PLACES.filter(q=>q.lat===p.lat&&q.lon===p.lon&&q!==p),near=PLACES.filter(q=>q!==p).sort((a,b)=>away(a)-away(b)),set=S.spot===p.name;
+  return `<button type="button" class="grab" id="grab" aria-expanded="${!!S.tall}"><span>${S.tall?'Show more of the map':'Show more of the list'}</span></button>
+  <section class="now"><span class="soft">${own?'Your next pickup':`Another place, on ${DAYS[p.d]}`}</span><h2>${own?long(n):p.name}</h2><p>${own?`<b>${p.name}</b>, `:''}${hours(p)}</p><p>${cap(about(p))} from you, in a straight line</p>${laterSpot()}<p class="soft">The map shows the area. The co-op sends you the address.</p>
+  ${own?`${S.spot!==p.name?`<div class="acts">${btn('plain','take','spot','Stay with '+p.name,p.name)}</div>`:''}<div class="gap">${fold('there','What to do there',steps(n))}</div>`:`<div class="acts">${set?'':btn('go','take','spot',`Pick up here from ${short(pickups(newWeek(),END).map(t=>monday(t)+(p.d-1)*DAY)[0])}`,p.name)}</div>${set?'':`<p class="soft gap">${p.noEggs?"This place doesn't take eggs. ":''}${S.moves?'You already moved once this season, so this one costs $25.':'Your first move of the season is free. After that each one costs $25.'}</p>`}`}
+  ${same.length?`<p class="soft gap">Also in this area: ${list(same.map(q=>q.name.replace(/^.*, /,'')))}.</p>`:''}</section>
+  <section><h2 class="sec">Other places, nearest first</h2>${near.map(q=>`<button type="button" class="pl" id="go${q.name.replace(/\W/g,'')}" data-act="pick" data-v="${q.name}"><span><b>${q.name}</b><span class="soft">${q===mine?'Your place, ':''}${DAYS[q.d]}, ${hours(q)}</span></span><span class="far">${about(q)}</span></button>`).join('')}</section>`;
+}
+function message(t){
+  const p=spotOn(t);
+  return `Could you pick up my farm box on ${long(t)}? It's at ${p.at||`the ${p.name} pickup place`}, any time from ${hours(p)}.${p.at?'':" I'll send you the address."}
+
+Check off my name on the sign-in sheet. Please take only what's listed for me: ${what(t,true)}. The bread is in the box marked Bread Share, and the eggs are in the cooler.
+
+${p.at?'':"It's someone's home, so please "}${p.at?'Please ':''}keep to those hours. If you leave the box there, flatten it. Thank you!`;
+}
+function friendScreen(){
+  const k=S.msg.k,ks=[...new Set([k,...upcoming(30).map(key).filter(x=>S.late[x]==='friend')])].sort();
+  return `${ks.length>1?`<div><label for="fw"><b>Which week?</b></label><select id="fw" data-act="week">${ks.map(x=>`<option value="${x}"${x===k?' selected':''}>${long(at(x))}</option>`).join('')}</select></div>`:''}
+  <div><label for="msg"><b>Your message</b></label><textarea id="msg" rows="14" class="gap">${S.msg.text}</textarea></div>
+  <div>${btn('go','copy','copy','Copy message')}<p class="soft gap" id="copied" aria-live="polite">${S.late[k]==='friend'?'This week is marked as picked up by a friend.':'This also marks the week as picked up by a friend.'}</p></div>
+  <p class="soft">The street address isn't in the message, because many places are private homes.</p>`;
+}
+function boxes(){
+  return `<section class="card hero">${ART}<p class="soft">A drawing, where photos of real boxes would go.</p></section>
+  <section class="card" id="list"><h2>What a winter box can bring</h2><p class="soft">6 to 8 of these each week in a Medium box. The co-op emails the week's list 2 to 3 days before pickup, and it would show here too.</p><ul class="veg">${WINTER.map(i=>`<li>${i}</li>`).join('')}</ul></section>
+  <section class="card" id="week"><h2>Your week: about ${money(total())}</h2>${SHARES.map(s=>`<div class="line"><div><b>${s.name}</b><p class="soft">${money(s.season)} for the season</p></div><span>${money(cost(s))}</span></div>`).join('')}<p class="soft">Winter 2027 runs 15 weeks and is already paid for.</p></section>${WORDS}`;
+}
+const DAYS={2:'Tuesdays',4:'Thursdays'};
+const PUSH={
+  list:()=>["This week's box list is out",'See what comes on '+wday(nextUp().n)+'.','shares'],
+  hold:()=>{const t=upcoming(20).find(canHold);return[`Away on ${short(t)}?`,`${short(holdDay(t))} is the last day to skip it.`,'trip'];},
+  day:()=>{const p=spotOn(nextUp().n);return['Pickup closes in two hours',`${p.name}, until ${clock(p.close)} ${half(p.close)}.`,'pickups'];}};
+function reminders(){
+  const r=(k,t,s)=>`<label class="tog"><span>${t}<small>${s}</small></span><input type="checkbox" role="switch" id="r${k}" data-act="rem" data-v="${k}" ${S.rem[k]?'checked':''}></label>`;
+  return `<section class="card">${r('list','When a new box list is out','2 to 3 days before pickup')}${r('hold',"Before it's too late to skip",'Two days before the notice runs out')}${r('day','On pickup day','Two hours before your place closes')}</section>
+  <h2 class="sec">See one</h2><div class="acts" style="margin-top:0">${[['list','New list'],['hold','Last day to skip'],['day','Pickup day']].map(([k,l])=>btn('plain','v'+k,'push',l,k)).join('')}</div>
+  <p class="soft">Reminders stay quiet for weeks you skip.</p>`;
+}
+const TABS={home:['Home','<path d="M4 11l8-7 8 7v9H4z"/>',home,'Your farm box'],pickups:['Next pickup','<path d="M12 21c-4-5-7-8-7-12a7 7 0 0114 0c0 4-3 7-7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/>',sheet,'Next pickup'],shares:['My boxes','<path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6"/>',boxes,'My boxes']};
+const SUBS={friend:['Send a friend',friendScreen],reminders:['Reminders',reminders]};
+const $=id=>document.getElementById(id);
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const icon=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+function draw(top){
+  const f=document.activeElement?.id,m=$('main'),y=m.scrollTop,T=S.trip,sub=SUBS[S.sub];
+  m.querySelectorAll('details[id]').forEach(d=>S.open[d.id]=d.open);
+  $('bar').innerHTML=T||sub?`<button type="button" class="back" id="back" data-act="back" aria-label="Back">${icon('<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button><h1>${sub?sub[0]:T.done?'You can go':T.one?short(at(T.a)):"I'm going away"}</h1>`:`<h1>${TABS[S.tab][3]}</h1><button type="button" class="bell" id="bell" data-act="reminders" aria-label="Reminders">${icon('<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>')}</button>`;
+  const fixed=!S.clock&&realNow()===SAMPLE;$('clock').hidden=!S.clock&&!fixed;$('clock').innerHTML=fixed?`<span>Demo time: ${short(SAMPLE)}</span>`:S.clock?`<span>Demo time: ${short(S.clock)}, ${fmt(S.clock,{hour:'numeric',...(S.clock%HOUR?{minute:'2-digit'}:{})})}</span>${btn('','unclock','moment','Back to now','now')}`:'';
+  $('momentsWide').innerHTML=moments('w');
+  // Inside two weeks the coming box can't be skipped, so step 1 points at later weeks.
+  $('step1').innerHTML=canHold(nextUp().n)?"Tap <b>I'm going away</b>, pick your dates, and choose what happens each week.":"It's too late to skip this box. Scroll down to <b>Your next weeks</b> to skip a later one.";
+  const mapOn=!sub&&!T&&S.tab==='pickups';m.classList.toggle('sheet',mapOn);m.innerHTML=sub?sub[1]():T?trip():TABS[S.tab][2]();
+  $('map').hidden=!mapOn;if(mapOn)showMap();
+  $('nav').innerHTML=Object.entries(TABS).map(([k,[l,p]])=>`<button type="button" id="t${k}" data-act="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}</button>`).join('');
+  m.scrollTop=top?0:y;if(f&&f!=='push')$(f)?.focus({preventScroll:true});
+}
+// One step of browser history stands for "an inner screen is open", so the phone's Back button closes it.
+let leaving=false; // true until the browser has finished our own step back
+const enter=()=>{if(!leaving&&!history.state?.in)history.pushState({in:1},'');};
+const shut=()=>{S.trip=null;S.sub=null;S.msg=null;};
+const leave=()=>{shut();if(!leaving&&history.state?.in){leaving=true;history.back();}};
+addEventListener('popstate',()=>{const inner=S.trip||S.sub;if(leaving){leaving=false;if(inner)enter();}else if(inner){shut();draw(true);}});
+function newTrip(a,z,one){const t=new Date(a?at(a):now());S.sub=null;S.open.some=false;S.trip={a,z,one,plan:{},skip:{}};S.month=key(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1));enter();draw(true);}
+const toChoices=()=>{const m=$('main'),c=$('choices');if(c)m.scrollTo({top:m.scrollTop+c.getBoundingClientRect().top-m.getBoundingClientRect().top-4,behavior:smooth()});};
+/* ---- The map. Loaded only when this tab opens. Tiles: OpenFreeMap (free for public pages, no key). ---- */
+let map,mapState='',pins=[];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const tall=()=>{$('main').style.setProperty('--sheet',S.tall||mapState==='off'?'88%':'46%');$('map').style.setProperty('--sheet','46%');};
+const load=(t,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(t),o);e.onload=ok;e.onerror=no;document.head.append(e);});
+function noMap(){if(mapState==='on')return;mapState='off';$('map').innerHTML='<p class="nomap">The map didn\'t load. Every place is in the list below.</p>';S.tall=true;tall();if(S.tab==='pickups')draw();}
+async function showMap(){
+  tall();
+  if(mapState){if(mapState==='on'){map.resize();paintPins();}return;}
+  mapState='loading';const box=$('map');
+  box.innerHTML=`<div id="mapbox" style="position:absolute;inset:0"></div><p class="gps">Demo GPS: Penn Square, not your real location</p><button type="button" class="me2" id="recenter" data-act="recenter" aria-label="Back to my pickup place">${icon('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')}</button>`;
+  const wait=setTimeout(noMap,12000);
+  try{
+    await Promise.all([load('link',{rel:'stylesheet',href:'map/maplibre-gl.css'}),load('script',{src:'map/maplibre-gl.js'})]);
+    map=new maplibregl.Map({container:'mapbox',style:'https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron'),center:[-76.32,40.05],zoom:10,minZoom:6.500,maxZoom:14,maxBounds:[[-78.1,39.1],[-74.6,41.1]],dragRotate:false,pitchWithRotate:false,attributionControl:false});
+    map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-left');
+    map.on('style.load',()=>{clearTimeout(wait);mapState='on';areas();});
+    map.on('error',e=>{console.warn('Map:',e.error?.message);if(mapState!=='on'){clearTimeout(wait);noMap();}});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle('https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron'),{diff:false}));
+    const you=document.createElement('div');you.className='you';you.setAttribute('role','img');you.setAttribute('aria-label','You, at the pretend location');new maplibregl.Marker({element:you}).setLngLat([HERE[1],HERE[0]]).addTo(map);
+    const seen=new Map;PLACES.forEach(p=>{const k=p.lat+','+p.lon;seen.has(k)?seen.get(k).push(p):seen.set(k,[p]);});
+    pins=[...seen.values()].map(ps=>{const e=document.createElement('div');e.className='pin';e.innerHTML='<i></i><b></b>';e.tabIndex=0;e.setAttribute('role','button');
+      const go=()=>act.pick(ps[0].name);e.onclick=x=>{x.stopPropagation();go();};e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();go();}};
+      return{ps,e,m:new maplibregl.Marker({element:e}).setLngLat([ps[0].lon,ps[0].lat]).addTo(map)};});
+    paintPins();focusMap(true);
+  }catch(e){console.warn('Map:',e?.message??e?.type);clearTimeout(wait);noMap();}
+}
+// A soft circle about half a mile wide each way: many places are private homes.
+function areas(){
+  const ring=p=>Array.from({length:33},(_,i)=>{const a=i/32*2*Math.PI;return[p.lon+Math.cos(a)*.6/69.17/Math.cos(p.lat*Math.PI/180),p.lat+Math.sin(a)*.6/69.05];});
+  const col=dark()?'#f29bbd':'#8a2450';
+  map.addSource('areas',{type:'geojson',data:{type:'FeatureCollection',features:PLACES.map(p=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[ring(p)]}}))}});
+  map.addLayer({id:'areas',type:'fill',source:'areas',paint:{'fill-color':col,'fill-opacity':.13}});
+  map.addSource('line',{type:'geojson',data:lineTo()});
+  map.addLayer({id:'line',type:'line',source:'line',paint:{'line-color':col,'line-width':3,'line-dasharray':[1.500,1.500]}});
+}
+const lineTo=()=>{const p=picked();return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[HERE[1],HERE[0]],[p.lon,p.lat]]}};};
+function paintPins(){
+  const p=picked(),mine=spotOn(nextUp().n);
+  for(const {ps,e} of pins){const on=ps.includes(p);e.classList.toggle('sel',on);e.classList.toggle('mine',ps.includes(mine));e.setAttribute('aria-label',list(ps.map(q=>q.name)));e.querySelector('b').textContent=on?p.name:'';}
+  map?.getSource('line')?.setData(lineTo());
+}
+// Your own place: show the nearest few around it. Any other place: show you and that place.
+function focusMap(first){
+  if(!map)return;const p=picked(),h=$('map').clientHeight,own=p===spotOn(nextUp().n);paintPins();
+  const pts=[HERE,[p.lat,p.lon],...(own?PLACES.filter(q=>away(q)<5).map(q=>[q.lat,q.lon]):[])],la=pts.map(x=>x[0]),lo=pts.map(x=>x[1]);
+  map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:84,left:own?44:92,right:own?44:92,bottom:h*.46+58},maxZoom:12,animate:!first&&smooth()==='smooth',duration:900});
+}
+// Drag the handle, or tap it.
+let drag=null;
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#grab')){drag={y:e.clientY,h:$('main').offsetHeight,moved:false};e.target.closest('#grab').setPointerCapture(e.pointerId);}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const d=drag.y-e.clientY;if(Math.abs(d)>4)drag.moved=true;if(drag.moved)$('main').style.setProperty('--sheet',Math.min($('map').clientHeight*.88,Math.max(140,drag.h+d))+'px');});
+const drop=()=>{if(!drag)return;if(drag.moved){S.tall=$('main').offsetHeight>$('map').clientHeight*(drag.h>$('map').clientHeight*.7?.78:.56);tall();$('grab').setAttribute('aria-expanded',S.tall);}drag=drag.moved?{skip:true}:null;if(drag)setTimeout(()=>drag=null);};
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+document.addEventListener('click',e=>{if(e.target.closest('#grab')&&!drag?.skip){S.tall=!S.tall;tall();draw();}});
+let timer,copyTimer;
+const act={
+  pick(v){S.pick=v||null;S.tall=false;tall();draw(true);focusMap();},
+  weeks(){S.weeks+=4;draw();},
+  recenter(){act.pick('');},
+  reminders(){S.sub='reminders';enter();draw(true);},
+  friend(k){S.trip=null;S.sub='friend';S.msg={k,text:message(at(k))};enter();draw(true);},
+  week(k){S.msg={k,text:message(at(k))};draw();},
+  copy(){
+    const k=S.msg.k,b=$('copy'),n=$('copied');S.late[k]='friend';
+    const good=()=>{b.textContent='Copied';n.textContent='This week is marked as picked up by a friend.';clearTimeout(copyTimer);copyTimer=setTimeout(()=>{if(b.isConnected)b.textContent='Copy message';},2000);};
+    const bad=()=>{$('msg')?.focus();$('msg')?.select();n.textContent='Select and copy the message. The week is marked as picked up by a friend.';};
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(S.msg.text).then(good,bad);else bad();
+  },
+  mine(k){delete S.late[k];draw();},
+  spot(v){ // a new place can mean a new weekday, so saved weeks move to that weekday of the same week
+    const f=S.spotFrom??key(newWeek()),cur=place(S.spotFrom?S.oldSpot:S.spot).name;S.moves=(S.moves??0)+(cur===v?-1:S.spotFrom?0:1);S.spot=v;S.oldSpot=cur;S.spotFrom=cur===v?null:f;
+    const mv=k=>k<f?k:key(monday(at(k))+(place(v).d-1)*DAY),re=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[mv(k),x?.to?{...x,to:mv(x.to)}:x]));
+    S.holds=re(S.holds);S.late=re(S.late);S.moved=re(S.moved);S.pick=null;leave();draw(true);focusMap();},
+  tab(v){S.tab=v;S.pick=null;leave();draw(true);},
+  trip(){newTrip(null,null);},
+  cant(k){newTrip(k,k,true);},
+  more(){S.trip.one=false;draw(true);},
+  back(){leave();draw(true);},
+  month(v){const m=new Date(at(S.month));S.month=key(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+ +v,1));draw();},
+  day(v){const T=S.trip;if(!T.a||T.z||v<T.a)S.trip={a:v,z:null,plan:{},skip:{}};else{T.z=v;draw();toChoices();return;}draw();},
+  skip(v){S.trip.skip[v]=!S.trip.skip[v];draw();},
+  plan(v,k){S.trip.plan[k]=v;draw();},
+  late(v){const [k,w]=v.split('|');S.trip.plan[k]=w;draw();},
+  hold(){
+    const {ps,ok,late,on,off,rows,ids}=tripState(),before=JSON.stringify([S.holds,S.late,S.moved]),plan=Object.fromEntries([...rows.map(([t,p])=>[key(t),p]),...late.map(t=>[key(t),raw(key(t))])]);
+    for(const [t,p] of rows){const k=key(t),box=p==='skip'||p.startsWith('two:');
+      delete S.holds[k];delete S.late[k];delete S.moved[k];
+      if(box){const x=extraOn(t);if(x)delete S.moved[x[0]];}} // extra boxes on a skipped day are skipped too
+    for(const [t,p] of rows){const k=key(t);
+      if(p==='friend'||p==='donate')S.late[k]=p;else ids.forEach(i=>hold(t,i,true));
+      if(p.startsWith('two:'))S.moved[k]={to:p.slice(4),ids};}
+    for(const t of late)S.late[key(t)]=plan[key(t)];
+    S.trip.done={before,late:late.length,off:rows.some(([,p])=>p==='skip'||p.startsWith('two:'))?off.map(s=>s.name):[],weeks:ps.map(t=>({k:key(t),p:plan[key(t)]})),open:rows.map(([t,p])=>({k:key(t),p}))};draw(true);
+  },
+  undo(){[S.holds,S.late,S.moved]=JSON.parse(S.trip.done.before);delete S.trip.done;draw(true);toChoices();},
+  back2(k){delete S.holds[k];delete S.moved[k];draw();},
+  rem(v){S.rem[v]=!S.rem[v];draw();},
+  moment(v){
+    const real=realNow(),all=pickups(real,real+60*DAY),fine=t=>!gone(t)&&S.late[key(t)]!=='friend';let c=null;
+    if(v==='last')c=holdDay(pickups(real,END).find(t=>holdDay(t)+10*HOUR>real))+10*HOUR;
+    if(v==='day'||v==='missed'){const u=all.filter(t=>t+(spotOn(t).open+1)*HOUR>real),t=u.find(fine)??u[0];c=v==='day'?t+(spotOn(t).open+1)*HOUR:closes(t)+HOUR/4;}
+    S.clock=c;S.moment=v;S.tab='home';leave();draw(true);
+  },
+  push(v){const [a,b,go]=PUSH[v](),p=$('push');p.hidden=true;p.innerHTML=`<small>Your farm box</small><b>${a}</b><span>${b}</span>`;p.dataset.go=go;void p.offsetWidth;p.hidden=false;clearTimeout(timer);timer=setTimeout(()=>p.hidden=true,6000);},
+  hidePush(){const g=$('push').dataset.go;$('push').hidden=true;g==='trip'?act.trip():act.tab(g);}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b&&!b.disabled)act[b.dataset.act](b.dataset.v);});
+document.addEventListener('change',e=>{const i=e.target.closest('input[data-act],select[data-act]');if(i)i.tagName==='SELECT'?act[i.dataset.act](i.value,i.dataset.v):act[i.dataset.act](i.dataset.v);});
+document.addEventListener('input',e=>{if(e.target.id==='msg')S.msg.text=e.target.value;});
+$('aboutWide').innerHTML=ABOUT;draw(true);
+setInterval(()=>{if(!S.trip&&!S.sub&&S.tab==='home')draw();},60000);
+</script>
+</body>
+</html>
