@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Plant answers, a sample for One Green World</title>
+<meta name="description" content="A sample by Gabor Berenyi: answers for one customer's own plant, state and dates.">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f1f4f5,#14181a);
+  --card:light-dark(#ffffff,#1e2427);
+  --ink:light-dark(#26201b,#ece8e4);
+  --soft:light-dark(#5d5a55,#aeb2b0);
+  --line:light-dark(#d6dcdd,#363f42);
+  --bar:light-dark(#c3cccd,#4a5559);
+  --leaf:light-dark(#2f6d1c,#96d07c);
+  --onleaf:light-dark(#ffffff,#13240b);
+  --amber:light-dark(#7d5300,#f0c15d);
+  --amberbg:light-dark(#fbefcf,#3b2f12);
+  --sky:light-dark(#2b5a7a,#97c6e4);
+  --skybg:light-dark(#e1edf4,#1c313e);
+  --wood:light-dark(#6b4a33,#a5815f);
+  --soil:light-dark(#7a5a41,#4a3628);
+  --air:light-dark(#dbe8ee,#3b5566);
+  --grass:light-dark(#86a85f,#4d6b38);
+  --root:light-dark(#d9b48c,#c39a72);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--leaf)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.col{width:100%;max-width:700px;margin:0 auto;padding-inline:14px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .col{padding-block:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#shop{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--bar);background:none;white-space:nowrap}
+h1{font-size:21px;line-height:1.25;font-weight:600}
+header p{color:var(--soft);font-size:15px;line-height:1.35}
+.scroll{flex:1;min-height:0;overflow-y:auto;position:relative}
+.log{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-block:18px 22px;align-content:start}
+.me{justify-self:end;max-width:86%;background:var(--leaf);color:var(--onleaf);border-radius:18px 18px 4px 18px;padding:10px 15px;overflow-wrap:anywhere;margin-top:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
+.bub{max-width:62ch;background:var(--card);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:12px 15px;display:grid;gap:8px}
+.took{color:var(--soft);font-size:15px}
+.kept{font-size:15px;color:var(--soft);margin-block:-10px -14px;padding-left:2px}.kept button{min-height:44px;min-width:44px;border:0;background:none;color:var(--leaf);text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+.src{font-size:15px;color:var(--soft)}
+.w{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.w svg.scene{display:block;width:100%;height:auto}
+.in{padding:14px 16px 16px;display:grid;gap:12px}
+.when{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.when output,.big{font-size:24px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.track{position:relative;padding-bottom:46px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;display:block;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--bar)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--bar)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--card);border:4px solid var(--leaf)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--leaf)}
+.marks button{position:absolute;top:36px;transform:translateX(-50%);min-width:44px;min-height:44px;padding:8px 0 0;border:0;background:none;font-size:15px;line-height:1.2;white-space:nowrap}
+.marks button::before{content:"";position:absolute;left:50%;top:0;width:2px;height:9px;background:var(--soft)}
+.say{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;align-content:start}
+.say h3{font-size:19px;line-height:1.3;font-weight:600}
+.season .say{min-height:178px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:46px;border:0;background:none}
+.seg [aria-pressed=true]{background:var(--leaf);color:var(--onleaf);font-weight:600}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.row+.row{border-top:1px solid var(--line);padding-top:12px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:22px;line-height:1}
+.step output{min-width:34px;text-align:center;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.row p{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shots button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:1.5px solid var(--line);border-radius:12px;background:none;font-size:15px;line-height:1.2}
+.shots svg{width:46px;height:46px}
+.shots [aria-pressed=true]{border-color:var(--leaf);box-shadow:inset 0 0 0 1.5px var(--leaf);font-weight:600}
+.two{width:100%;display:grid;gap:10px}
+.two div{background:var(--amberbg);border-radius:14px;padding:12px 15px}
+.two b{display:block}
+.tag{justify-self:start;font-size:15px;font-weight:600;border-radius:10px;padding:2px 10px}
+.x{background:var(--amberbg);color:var(--amber)}.p{background:var(--skybg);color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.list button{min-height:44px;text-align:left;padding:9px 15px;border-radius:22px;border:1.5px solid var(--leaf);background:none;color:var(--leaf);line-height:1.3}
+.dock{background:var(--card);border-top:1px solid var(--line)}
+.dock .col{padding-block:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+form{display:flex;gap:8px}
+form input{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:24px;border:1.5px solid var(--bar);background:var(--bg)}
+form button{flex:none;height:48px;border-radius:24px;border:1.5px solid var(--bar);background:none;padding:0 14px}
+form .go{width:48px;padding:0;background:var(--leaf);border-color:var(--leaf);color:var(--onleaf);display:grid;place-items:center}
+.foot{color:var(--soft);font-size:14px;line-height:1.35}
+dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0;width:min(620px,calc(100vw - 24px));max-height:min(720px,86dvh)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dh{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:19px;font-weight:600}
+.dh button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:none}
+.list{padding:14px 16px 18px;display:grid;gap:8px}
+.list h3{font-size:16px;font-weight:600;margin-top:8px}
+.list button{border-radius:14px;border-color:var(--line);color:var(--ink);width:100%}
+.src a,.two a{overflow-wrap:anywhere}
+.two.n3 div:last-child{grid-column:1/-1}
+.chips button,.say h3{text-wrap:balance}
+.two.plain div{background:var(--card);border:1px solid var(--line)}
+.seg.four{grid-template-columns:repeat(4,1fr)}.seg.four button{font-size:15px;padding:0 2px;white-space:nowrap}
+.w svg.scene.full{max-height:none!important}
+.track.t2{padding-bottom:52px}.marks button.m2{padding-top:10px}
+.grp{display:grid;gap:6px}
+.cal{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px}
+.flds{display:grid;gap:12px}.fld{display:grid;gap:4px;align-content:start;min-width:0}
+.fld.many{grid-template-columns:1fr auto;align-items:center}
+.fld label,.fld b{font-weight:600}
+.fld input,.fld textarea{width:100%;min-height:46px;padding:9px 13px;border:1.5px solid var(--bar);border-radius:12px;background:var(--bg);display:block;resize:vertical}
+::placeholder{color:var(--soft);opacity:1}
+.shots.duo{grid-template-columns:1fr 1fr}.shots.duo button{grid-template-columns:auto 1fr;align-items:center;justify-items:start;text-align:left;gap:8px;padding:8px 10px}.shots.duo svg{width:40px;height:40px}
+.gets{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.txt{white-space:pre-line;overflow-wrap:anywhere}
+.copy,.note1 button{justify-self:start;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--leaf);background:none;color:var(--leaf)}
+.list .tag{white-space:nowrap;display:inline-block}
+.shop{gap:12px}.shop h3{margin-top:10px;font-size:18px}.note1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.list .note1 button{width:auto;border-color:var(--leaf);color:var(--leaf);border-radius:22px}
+.asked li{overflow-wrap:anywhere;padding:4px 0}.end{border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:374px){.seg.four{grid-template-columns:1fr 1fr}}
+@media (min-width:560px){.scroll{scrollbar-gutter:stable both-edges}.w svg.scene{max-height:200px}.two{grid-template-columns:1fr 1fr}.season .say{min-height:150px}.flds{grid-template-columns:1fr 1fr}.fld.wide{grid-column:1/-1}}
+@media (prefers-reduced-motion:no-preference){.it,.me{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+select,input[type=date]{width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--bar);border-radius:12px;background:var(--bg);color:inherit;font:inherit}
+form.ord{display:grid;gap:14px}
+.ord button.main{height:auto;min-height:48px;background:var(--leaf);color:var(--onleaf);border-color:var(--leaf);padding:0 22px;border-radius:24px}
+.ord .seg button{height:auto;min-height:46px;border-radius:0;padding:4px 8px}.half{margin-top:6px}
+.seg[hidden],.err[hidden],.say[hidden]{display:none}.err{color:var(--amber)}
+.ord :disabled{opacity:.75}
+.dts{display:grid;gap:14px}.dt{display:grid;grid-template-columns:minmax(0,9.2em) minmax(0,1fr);gap:4px 16px;align-items:baseline}
+.dt+.dt{border-top:1px solid var(--line);padding-top:14px}.dt h3{font-size:17px;line-height:1.35;font-weight:600}.dt p{color:var(--soft)}.dt .big{font-size:22px;color:var(--leaf)}
+.dt.bad .big,.dt.warn .big{color:var(--amber)}
+.in:not(.ord)>.fld{border-top:1px solid var(--line);padding-top:14px}.kept{margin-block:0 -6px}
+.w h3{font-size:19px;line-height:1.3;font-weight:600}.w .dt h3{font-size:17px}
+@media (max-width:520px){.dt{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:560px){.in.ord{grid-template-columns:1fr 1fr}.ord .copy,.ord .err,.ord .fld:nth-of-type(3){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="col">
+  <div><h1>Plant answers</h1>
+  <p>From One Green World's pages</p></div>
+  <button type="button" id="shop">For the nursery</button>
+</div></header>
+<main class="scroll" id="scroll" tabindex="-1"><div class="col log" id="log" role="log" aria-label="Conversation"></div></main>
+<div class="dock"><div class="col">
+  <form id="form">
+    <input id="ask" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about a plant or an order" aria-label="Your question">
+    <button class="go" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+  </form>
+  <p class="foot">An independent sample by Gabor Berenyi, not the nursery's own page. Answers from onegreenworld.com, December 27, 2026. Not a live AI. <a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">More by Gabor</a></p>
+</div></div>
+</div>
+<dialog id="shopbox" aria-labelledby="sh"><div class="dh"><h2 id="sh">For the nursery</h2><button type="button" class="shut">Close</button></div><div class="list shop" id="shopbody"></div></dialog>
+<script>
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i),log=$('log'),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild;};
+const MON='January February March April May June July August September October November December'.split(' ');
+const d0=t=>new Date(t.getFullYear(),t.getMonth(),t.getDate()),today=d0(new Date());
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const months=(d,n)=>{const r=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),last));return r;};
+const fmt=(d,y)=>`${MON[d.getMonth()]} ${d.getDate()}`+(y||d.getFullYear()!==today.getFullYear()&&Math.abs(d-today)>330*864e5?`, ${d.getFullYear()}`:'');
+const money=v=>'$'+(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'');
+const left=d=>{const n=Math.round((d-today)/864e5);return n<0?'That day has passed.':n===0?"That's today.":n===1?"That's tomorrow.":n<=60?`That's ${n} days from now.`:'';};
+const STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'Washington, DC',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+/* id: [name in the list, "a ..." in a sentence, drawing, words people type] */
+const PLANTS={apple:['Apple','apple tree','tree',/apples?\b/],pear:['Pear','pear tree','tree',/pears?\b/],peach:['Peach or nectarine','peach or nectarine','tree',/peach\w*|nectarines?/],plum:['Plum','plum tree','tree',/plums?|pluots?/],cherry:['Cherry','cherry tree','tree',/cherr(y|ies)/],persimmon:['Persimmon','persimmon','tree',/persimmons?/],mulberry:['Mulberry','mulberry','tree',/mulberr\w+/],jujube:['Jujube','jujube','tree',/jujubes?/],fig:['Fig','fig','tree',/figs?\b/],pawpaw:['Pawpaw','pawpaw','tree',/paw ?paws?/],nut:['Nut tree','nut tree','tree',/\b(wal|chest|hazel|heart|butter)?nuts?\b|pecans?|almonds?|hickor\w+|filberts?/],citrus:['Citrus','citrus tree','tree',/citrus|lemons?|limes?\b|oranges?|yuzu|mandarins?|kumquats?|grapefruits?/],blue:['Blueberry','blueberry bush','bush',/blueberr\w+/],currant:['Currant or gooseberry','currant or gooseberry','bush',/currants?|gooseberr\w+|ribes/],cane:['Raspberry or blackberry','raspberry or blackberry','cane',/raspberr\w+|blackberr\w+|marionberr\w+|\bcanes?\b/],grape:['Grape','grape vine','grape',/grapes?\b|grapevines?/],kiwi:['Kiwi','kiwi vine','grape',/kiwis?|kiwiberr\w+/],straw:['Strawberry','strawberry plant','straw',/strawberr\w+/],other:['Another plant','plant','sprout',/$^/]};
+const c={st:'',half:'',plant:'',kind:'',got:null};
+Object.defineProperties(c,Object.getOwnPropertyDescriptors({get state(){return STATES[this.st]},get name(){return PLANTS[this.plant||'other'][1]},get an(){return /^[aeiou]/.test(this.name)?'an '+this.name:'a '+this.name},get in(){return (this.half?N.halves[this.st][this.half-1][1]+' ':'')+(this.state||'')},is(...k){return k.includes(this.plant)}}));
+const art=()=>{const a=PLANTS[c.plant||'other'][2];return c.kind==='pot'&&!['cane','grape','straw'].includes(a)?'pot':a;};
+const src=(...k)=>`<p class="src">From ${k.map(i=>`<a href="${P[i][1]}" target="_blank" rel="noopener noreferrer">${P[i][0]}</a>`).join(' and ')}</p>`;
+const p=(...a)=>a.filter(Boolean).map(x=>`<p>${x}</p>`).join('');
+
+
+/* ---------- drawing ---------- */
+function branch(x,y,a,l,w,o){const X=x+Math.cos(a)*l,Z=y+Math.sin(a)*l;o.push([x,y,X,Z,w]);if(l>15){branch(X,Z,a-.42,l*.7,w*.66,o);branch(X,Z,a+.36,l*.74,w*.66,o);}else o.tips.push([X,Z]);return o;}
+function tree(x,y,s,green){
+  const o=branch(x,y,-Math.PI/2+(green==null?-.02:.03),36*s,6*s,Object.assign([],{tips:[]}));
+  return `<g stroke="var(--wood)" stroke-linecap="round">${o.map(([a,b,c,d,w])=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke-width="${Math.max(1.2,w).toFixed(1)}"/>`).join('')}</g>`+(green>0?`<g fill="light-dark(#5d9a3c,#79b558)">${o.tips.map(([a,b],i)=>`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${(green*(8+i%4*1.6)*s).toFixed(1)}" opacity=".85"/>`).join('')}</g>`:'');
+}
+function root(x,y,a,l,w){const X=x+Math.cos(a)*l,Z=y+Math.sin(a)*l;return `<path d="M${x} ${y}Q${((x+X)/2).toFixed(1)} ${((y+Z)/2+5).toFixed(1)} ${X.toFixed(1)} ${Z.toFixed(1)}" stroke-width="${w.toFixed(1)}"/>`+(l>16?root(+X.toFixed(1),+Z.toFixed(1),a+.3,l*.55,w*.6)+root(+X.toFixed(1),+Z.toFixed(1),a-.25,l*.6,w*.6):'');}
+const roots=(x,y,l,w=3.4)=>`<g stroke="var(--root)" fill="none" stroke-linecap="round">${[.35,.95,1.55,2.15,2.75].map(a=>root(x,y,a,l,w)).join('')}</g>`;
+/* ---------- a drawing for each kind of plant ----------
+ pl: the plant from readPlant. green: null = asleep, 0 to 1 = leafing out. The foot of the plant is at (x,y). */
+const n1=v=>v.toFixed(1);
+const LEAFC='light-dark(#5d9a3c,#79b558)';
+const line=(d,w,c='var(--wood)')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${n1(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const leafAt=(x,y,a,l,k=.5)=>`<path d="M0 0Q${n1(l*.5)} ${n1(-l*k)} ${n1(l)} 0Q${n1(l*.5)} ${n1(l*k)} 0 0z" transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(a)})"/>`;
+const dots=(a,r,c)=>`<g fill="${c}">${a.map(([x,y])=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}"/>`).join('')}</g>`;
+function plant(kind,x,y,s,green){
+  const g=green||0,at=h=>`<g transform="translate(${n1(x)} ${n1(y)}) scale(${s})">${h}</g>`,Q=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*t*(1-t)*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*t*(1-t)*b[1]+t*t*c[1]];
+  if(kind==='tree')return s<.5?at(`<g transform="scale(.952)">${tree(0,0,1.05,green)}</g>`):tree(x,y,s,green); // small ones are scaled down, so they keep their twigs
+  if(kind==='bush'){ // blueberry: many upright stems from the ground
+    let st='',lv='',b=[];[-34,-23,-11,1,12,24,35].forEach((dx,i)=>{const h=[56,72,84,90,82,70,54][i],A=[dx*.16,0],B=[dx*.3,-h*.55],C=[dx,-h];st+=line(`M${A}Q${B} ${C}`,3.4);
+      [.5,.68,.85].forEach((t,j)=>{const p=Q(A,B,C,t),d=(i+j)%2?1:-1,q=[p[0]+d*(13-j*2),p[1]-13];st+=line(`M${p.map(n1)}L${q.map(n1)}`,1.8);if(g){lv+=leafAt(...q,d>0?-40:-140,17*g,.42)+leafAt(...q,d>0?15:165,15*g,.42)+leafAt(...p,d>0?-150:-30,15*g,.42);if(g>.95&&j<2)b.push([q[0]-3*d,q[1]+5],[q[0]+3*d,q[1]+7]);}});
+      if(g)lv+=leafAt(...C,-90,17*g,.42)+leafAt(...C,-35,15*g,.42)+leafAt(...C,-145,15*g,.42);});
+    return at(st+`<g fill="${LEAFC}">${lv}</g>`+dots(b,3.3,'light-dark(#46589c,#8fa0e0)'));
+  }
+  if(kind==='cane'){ // raspberry and blackberry: tall canes that arch over
+    let st='',lv='',b=[];[-46,-28,-10,10,29,47].forEach((dx,i)=>{const h=[92,112,122,120,108,90][i],A=[dx*.22,0],B=[dx*.4,-h*1.12],C=[dx*1.12,-h*.82];st+=line(`M${A}Q${B} ${C}`,3);
+      [.22,.36,.5,.64,.78,.92].forEach((t,j)=>{const p=Q(A,B,C,t),d=(i+j)%2?1:-1;if(!g)st+=line(`M${p.map(n1)}l${d*4} -4`,1.8);else{lv+=leafAt(...p,d>0?-25:-155,19*g,.4)+leafAt(...p,d>0?20:160,16*g,.4);if(g>.95&&j>3)b.push([p[0]+d*3,p[1]+8]);}});});
+    return at(st+`<g fill="${LEAFC}">${lv}</g>`+dots(b,3.6,'light-dark(#b3304a,#e0607a)'));
+  }
+  if(kind==='grape'){ // a vine on two wires
+    let st=line('M-64 2V-86M64 2V-86',3.4,'var(--soft)')+line('M-64 -52H64M-64 -82H64',1.4,'var(--soft)')+line('M0 0Q-4 -26 1 -50',6.5)+line('M1 -50Q-24 -58 -54 -52M1 -50Q26 -58 54 -52',4),lv='';
+    [-50,-36,-22,-8,8,22,36,50].forEach((dx,i)=>{const h=[24,31,27,33,30,34,26,29][i],q=[dx+(i%2?4:-4),-54-h];st+=line(`M${dx} -54Q${dx+(i%2?-5:5)} ${n1(-54-h*.5)} ${q}`,2);if(g)[[q[0],q[1]],[dx,-54-h*.45],[dx+4,-56],[dx-5,-44]].forEach(([a,b],j)=>{lv+=`<circle cx="${n1(a)}" cy="${n1(b)}" r="${n1((8.5-j*.6)*g)}" opacity=".88"/>`;});});
+    return at(st+`<g fill="${LEAFC}">${lv}</g>`);
+  }
+  if(kind==='straw'){ // a low crown
+    const st=[-62,-38,-14,12,36,60].map((a,i)=>{const r=a*Math.PI/180,h=[34,42,48,48,42,34][i],q=[Math.sin(r)*h,-Math.cos(r)*h];return line(`M0 -3Q${n1(q[0]*.3)} ${n1(q[1]*.8)} ${q.map(n1)}`,2,'light-dark(#7da05c,#8fbf6d)')+`<g fill="${LEAFC}">${[-55,0,55].map(d=>leafAt(...q,a-90+d,17,.6)).join('')}</g>`;}).join('');
+    return at(st+`<ellipse cy="-3" rx="7" ry="6" fill="var(--wood)"/>`+[[-22,-8],[20,-6]].map(([a,b])=>`<path d="M${a} ${b}q-8 -9 0 -9t0 9z" transform="translate(${a} ${b}) scale(1.5) translate(${-a} ${-b})" fill="light-dark(#c8313d,#ee6a70)"/>`).join(''));
+  }
+  if(kind==='asp')return at([[-20,46],[-9,62],[3,72],[14,56],[24,40]].map(([dx,h])=>line(`M${n1(dx*.8)} 0L${dx} ${-h}`,7,LEAFC)+line(`M${dx-2} ${-h*.45}l4 -5M${dx-2} ${-h*.7}l4 -5`,1.6,'var(--wood)')).join(''));
+  if(kind==='soft')return at(`<g fill="${LEAFC}">`+[-70,-48,-26,-6,14,34,54,72].map((a,i)=>leafAt(0,0,a-90,[38,48,54,60,58,52,46,36][i],.2)).join('')+'</g>');
+  if(kind==='pot')return at(`<g transform="translate(0 -44)">${line('M0 0Q3 -22 0 -46M0 -24L-15 -40M0 -30L15 -48',3.4)}<g fill="${LEAFC}">${[[0,-58,15],[-17,-46,12],[17,-55,12],[-7,-68,10],[10,-70,10]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" opacity=".9"/>`).join('')}</g></g><path d="M-22 -40h44l-6 40h-32z" fill="light-dark(#b5613c,#a05a3a)"/><rect x="-26" y="-46" width="52" height="10" rx="3" fill="light-dark(#c8734b,#b56a47)"/>`);
+  return at(line('M0 0Q-2 -20 0 -38',3.4,LEAFC)+`<g fill="${LEAFC}">${leafAt(0,-36,-35,30,.55)+leafAt(0,-30,-150,27,.55)}</g>`); // no plant named yet: a seedling
+}
+const TALL={tree:98,bush:103,cane:104,grape:88,straw:60,asp:73,soft:60,pot:126,sprout:57};
+const plantIcon=(kind,ground)=>{const k=(ground?33:37)/TALL[kind]*({grape:.86,straw:.8}[kind]||1);return plant(kind,23,ground?38:42,+k.toFixed(3),['tree','bush','cane','grape'].includes(kind)?null:1)+(ground?'<path d="M4 41h38" stroke="var(--soil)" stroke-width="5" stroke-linecap="round"/>':'');};
+const back=(p,ground)=>`<rect width="560" height="210" fill="var(--air)"/><circle cx="${(60+p*472).toFixed(0)}" cy="${(80-Math.sin(p*Math.PI)*18).toFixed(0)}" r="19" fill="light-dark(#f5c84c,#d9b04a)"/><path d="M0 128q90-34 190-12t200-6 170 10v40H0z" fill="light-dark(#b9cdb0,#2c4030)"/><rect y="150" width="560" height="60" fill="var(--soil)"/><rect y="148" width="560" height="7" fill="${ground||'var(--grass)'}"/>`;
+
+
+/* ---------- the nursery ---------- */
+const S='https://onegreenworld.com/';
+const P={guar:['Our Plant Guarantee',S+'one-green-world-guarantee/'],ship:['Shipping Information',S+'shipping-information/'],faq:['Frequently Asked Questions',S+'frequently-asked-questions/'],care:['Planting and Care Guide',S+'planting-and-care-guide/'],contact:['Contact Us',S+'contact/']};
+const HV=[['West of the Cascades','western',/west/],['East of the Cascades','eastern',/east/]];
+const REG=[[['CA','AZ','HI'],'December to January'],[['TX','AR','LA','MS','AL','GA','SC','NC','FL'],'November to January'],[['ID','NV','UT','NM'],'February to March'],[['KS','OK','MO','IL','IN','KY','TN','OH','WV','VA','PA','MD','DE','NJ'],'March'],[['NY','CT','RI','MA','NH','VT','ME','MT','WY','CO','ND','SD','NE','MN','IA','WI','MI','AK'],'April']];
+const win=c=>c.st==='OR'||c.st==='WA'?(c.half===1?'November to January':'February to March'):(REG.find(r=>r[0].includes(c.st))||[0,''])[1];
+const WEST=['WA','OR','CA','NV','ID','UT','AZ','NM','MT','WY','CO'],MILD=['FL','LA','MS','AL','GA','SC','HI'];
+const jul=c=>{const d=c.got||today,y=d.getFullYear();return new Date(d<=new Date(y,6,1)?y:y+1,6,1);};
+const N={
+  short:'One Green World',photos:'Add clear photos of the whole plant and of the problem. They need photos before they can approve anything.',where:'Send it to info@onegreenworld.com. This sample sends nothing.',
+  reach:'One Green World answers email at info@onegreenworld.com, and messages on their contact page usually within 24 hours.',
+  kinds:[['bare','Bare root','bare root'],['pot','In a pot','potted',/\bpot(ted|s)?\b|container/]],halves:{OR:HV,WA:HV},
+  dates(c){const w=win(c),r=[];
+    if(c.is('persimmon')&&c.st==='CA')r.push(['No',"Persimmons can't ship to California",'The state restricts persimmon trees from outside.','bad']);
+    if(c.is('currant'))r.push(['Check first','Some states restrict currants and gooseberries',`Ask about ${c.state} before you order.`,'bad']);
+    if(c.is('citrus'))r.push(['Check first','Several states restrict citrus',`Ask about ${c.state} before you order. In cold weather it needs air shipping or a spring preorder.`,'bad']);
+    if(!c.got)r.push([w,`Preorders ship to ${c.in}`,c.kind==='pot'?'Not a preorder? New orders were going out in about 1 to 3 weeks on December 27.':'Weather can move this.']);
+    r.push([c.got?fmt(plus(c.got,10)):'10 days',c.got?'Last day to report damage or anything missing':'To check the box after it comes',`Send photos of anything damaged or missing.${c.got?' '+left(plus(c.got,10)):''}`]);
+    r.push([fmt(jul(c)),'Last day to write if it never leafs out',c.kind==='pot'?`This is for plants that came without leaves. ${left(jul(c))}`:`Bare root plants are covered through the first spring after planting. ${left(jul(c))}`]);
+    if(!MILD.includes(c.st))r.push(['Zone 6','Or colder? Pick spring shipping',"Plants sent there in fall or winter aren't covered."]);
+    return r;},
+  scratch:(g,c)=>g?["It's alive. Keep going",'Water it as usual and keep an eye on it.',`Still no growth? Email them details and a photo by ${fmt(jul(c))}.`]:["It's no longer alive",`Email details and photos by ${fmt(jul(c))}. If it only just came, write within 10 days of delivery.`],
+  shop:{lead:'Your pages already hold these answers. This sample puts each one in front of the customer who needs it. A few things I noticed on onegreenworld.com on December 27, 2026:',
+    found:[['Winter shipping to cold states.','The shipping page leaves both fall and winter out of the guarantee for Zone 6 and colder. The guarantee page names only fall.','dates',{plant:'apple',kind:'bare',st:'OH'}],['A brown scratch test.','The care guide says to write within 10 days. The guarantee page says by July 1.','leaves',{plant:'pear',kind:'bare',st:'NY'}],['Your phone always goes to voicemail.','A page like this can answer the common questions at any hour, and leave your team the hard ones.','contact']],
+    end:"In a full version, the answers would follow your live pages, in your own look, and anything it can't answer would go to your team."}
+};
+const Q={
+  dates:{q:'Show my dates',need:['plant','kind','st'],a:c=>({w:'dates',a:'',n:c.got?['leaves','water']:['allowed','box','leaves']})},
+  leaves:{q:'It has no leaves. Is it dead?',need:['plant','kind'],a:c=>({a:p("Don't give up on it yet. Dormant plants often look dead. Scrape a small spot of outer bark on the main stem and look underneath."),w:'scratch',s:['guar'],n:['get','water']})},
+  damaged:{q:'It came damaged. What now?',a:c=>({a:p(`Write within 10 days of delivery${c.got?`, so by ${fmt(plus(c.got,10))}`:''}, with clear photos.`,'Yellow leaves, crimped leaves or a few dropped ones are usually just stress from the trip.'),w:'note',s:['guar'],n:['get','box']})},
+  get:{q:'What do I get if it died?',a:()=>({a:p("One replacement, if they approve your claim and have the plant. If they're out of it, you get store credit for the plant's price.","Shipping isn't part of either one."),s:['guar'],n:['leaves','contact']})},
+  ship:{q:'When will it ship?',need:['st'],a:c=>({a:p(`Preorders to ${c.in} ship in ${win(c)}. One preorder plant holds the whole order until then.`,'No preorder plants in it? New orders were going out in about 1 to 3 weeks on December 27.',`Ground delivery takes about ${WEST.includes(c.st)?'2 to 5':'5 to 7'} days.`),s:['ship'],n:['cost','hold','allowed']})},
+  cost:{q:'What does shipping cost?',a:()=>({a:p('Ground shipping starts at about $20 to $25, depending on your state. Taller and heavier plants add to it, and checkout shows the exact price.'),s:['ship'],n:['ship','allowed']})},
+  allowed:{q:'Can it ship to my state?',need:['plant','st'],a:c=>({a:c.is('persimmon')&&c.st==='CA'?p("No. California restricts persimmon trees from outside the state."):c.is('currant')?p(`Ask before you order. Some states restrict currants and gooseberries because they can carry a pine tree disease. Their page doesn't list the states, so I can't say for ${c.state}.`):c.is('citrus')?p(`Ask before you order. Several states restrict citrus, and I couldn't see the list for ${c.state}.`):p(`I found no limit on ${c.is('other')?'most plants':c.an} for ${c.state}. Their questions page names persimmons, citrus, currants and gooseberries.`,"They can't ship to a P.O. box."),s:['faq'],n:['ship','contact']})},
+  box:{q:'My box is here. What first?',need:['kind'],a:c=>({a:c.kind==='pot'?p('Take off the wrapping. If the pot feels light and the soil is dry, water it well.','Let it recover before you put it in strong sun.'):p('Open the bag today. If the roots are dry, add some water to it.','Keep the roots cool, shaded and moist until you plant.'),s:['care','faq'],n:['wait','plant','damaged']})},
+  wait:{q:"What if I can't plant yet?",need:['kind'],a:c=>({a:c.kind==='pot'?p("It can stay in its pot until you're ready, as long as the soil doesn't dry out."):p('Put the roots in a pot or box of sawdust or loose potting soil, in a cool garage or shelter.','Keep it out of a warm house, which can wake it too early.'),s:['care'],n:['plant','water']})},
+  plant:{q:'How do I plant it?',need:['plant','kind'],a:c=>({a:`<ol>${[c.kind==='bare'?'If the roots are dry, soak them in water for 2 to 4 hours.':c.is('pawpaw')?"Slide it out of the pot, and don't disturb the roots.":'Loosen the root ball and tease out some roots.','Dig a hole as deep as the roots and 2 to 3 times as wide.','Set it so the flare at the bottom of the trunk is level with the soil or above it. If it was grafted, keep that joint 2 to 5 inches above the soil.',c.is('blue')?'Fill in with the same soil. Blueberries may also need peat moss.':'Fill in with the same soil you dug out, and nothing else.','Press it down, water it well, and mulch an inch or two away from the trunk.'].map(x=>`<li>${x}</li>`).join('')}</ol>`,s:['care'],n:['water','feed','prune']})},
+  soak:{q:'Should I soak the roots?',need:['kind'],a:c=>({a:c.kind==='pot'?p('No need for a plant in a pot. Just water it well.'):p('Yes, for 2 to 4 hours in a bucket of water before planting, if the roots need it.'),s:['care'],n:['plant','feed']})},
+  water:{q:'How much water does it need?',need:['kind'],a:c=>({a:p('About 3 to 5 gallons a week, counting rain, and more when it\'s hot. One deep watering beats many light ones.',c.kind==='pot'?'A plant from a pot may need its first water after a few days, right around the root ball.':"Keep the soil moist but not soaked. Too much water kills more plants than too little."),s:['care'],n:['feed','prune']})},
+  feed:{q:'Should I feed it now?',need:['kind'],a:c=>({a:c.kind==='pot'?p('Yes, now and then, with a balanced organic fertilizer.'):p('Not yet. The roots need to settle first. A little compost spread on top of the soil is fine.'),s:['care'],n:['water','prune']})},
+  prune:{q:'Should I prune it?',need:['kind'],a:c=>({a:c.kind==='pot'?p('Only cut off broken or damaged branches. It can keep its flowers and fruit.'):p('No, it was pruned before it shipped. Only cut off broken or damaged branches.','In the first year, take off flowers and fruit so it can grow roots instead.'),s:['care'],n:['water','feed']})},
+  cancel:{q:'Can I change or cancel my order?',a:()=>({a:p("Yes, until it ships. If it's already packed, a $20 fee may apply."),s:['guar'],n:['hold','contact']})},
+  hold:{q:"Can they hold it while I'm away?",a:()=>({a:p("Usually, yes. Write before it ships and give the date you'll be home."),s:['faq'],n:['ship','contact']})},
+  pickup:{q:'Can I pick it up?',a:()=>({a:p('Yes, in Portland, from 10 AM to 5 PM every day. Wait for the email that says your order is ready.','Then you have 45 days, but bare root plants must go before May 1.'),s:['ship'],n:['contact']})},
+  stock:{q:"It's sold out. Can I get one?",a:()=>({a:p("Join the waitlist on that plant's page, and they'll email you when it's back. It doesn't hold one for you, so order quickly."),s:['faq'],n:['ship','allowed']})},
+  contact:{q:'How do I reach a person?',a:()=>({a:p('Email info@onegreenworld.com, or use their contact page and expect an answer within about 24 hours.','You can also call 1-877-353-4028. It always goes to voicemail, and they call back.','Give your order number, or your plant and your state.'),s:['contact'],n:['dates','damaged']})}
+};
+
+/* ---------- the conversation ---------- */
+const done=new Set(),asked=[];
+const box=()=>$('scroll');
+function show(n){log.append(n);requestAnimationFrame(()=>{const b=box(),y=n.offsetTop-(n.previousElementSibling&&n.previousElementSibling.classList.contains('me')?n.previousElementSibling.offsetHeight+30:14);b.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});}
+const me=t=>{log.querySelectorAll('.chips').forEach(x=>x.remove());const n=el('<p class="me"></p>');n.textContent=t;show(n);};
+const chips=ids=>{const n=el('<div class="chips" role="group" aria-label="Ask next"></div>');ids.forEach(i=>{const b=el(`<button type="button">${Q[i].q}</button>`);b.onclick=()=>{me(Q[i].q);answer(i);};n.append(b);});return n;};
+const NEED={st:'which state it goes to',plant:'what you ordered',kind:"how it's sold"};
+function known(){const a=[];if(c.plant&&c.plant!=='other'||c.kind)a.push(`${c.kind?N.kinds.find(k=>k[0]===c.kind)[2]+' ':''}${c.name}`);if(c.st)a.push('to '+c.in);return a.join(', ');}
+function answer(id){
+  const q=Q[id],miss=(q.need||[]).filter(k=>!c[k]||k==='st'&&N.halves[c.st]&&!c.half);
+  if(miss.length){const it=el('<div class="it"></div>');it.append(el(`<div class="bub"><p>Tell me ${miss.map(k=>NEED[k]).join(' and ')}, and I'll answer for your order.</p></div>`),order(miss,'Show my answer',()=>answer(id)));show(it);return;}
+  done.add(id);
+  const r=q.a(c),it=el('<div class="it"></div>'),k=(q.need||q.by)&&known();
+  if(k){const l=el(`<p class="kept">For your ${k}<button type="button">Change</button></p>`);l.lastElementChild.onclick=()=>{const n=el('<div class="it"></div>');n.append(order(['plant','kind','st'],'Show my answer',()=>answer(id)));show(n);};it.append(l);}
+  if(r.a)it.append(el(`<div class="bub">${r.a}${r.s?src(...r.s):''}</div>`));
+  if(r.w)it.append(W[r.w]());
+  const next=(r.n||q.n||[]).concat(['dates','leaves','ship','water','cost']).filter((x,i,a)=>x!==id&&Q[x]&&!done.has(x)&&a.indexOf(x)===i).slice(0,3);
+  if(next.length)it.append(chips(next));
+  show(it);
+}
+
+/* ---------- reading typed words ---------- */
+function read(t){
+  const l=' '+t.toLowerCase().replace(/[’‘]/g,"'")+' ';let hit=false;
+  const st=Object.keys(STATES).sort((a,b)=>STATES[b].length-STATES[a].length).find(k=>k==='DC'?/\bd\.?c\.?\b/.test(l):new RegExp('\\b'+STATES[k].toLowerCase()+'\\b').test(l)||new RegExp('\\b'+k+'\\b').test(t)&&!['IN','OR','ME','OK','HI'].includes(k)||new RegExp(', ?'+k+'\\b').test(t));
+  if(st&&st!==c.st){c.st=st;c.half='';hit=true;}
+  if(c.st&&N.halves[c.st]){const h=N.halves[c.st].findIndex(x=>x[2].test(l));if(h>=0)c.half=h+1;}
+  const f=Object.keys(PLANTS).filter(k=>PLANTS[k][3].test(l.replace(/orange (leaves|spots)|peach of/g,''))).sort((a,b)=>(a==='nut')-(b==='nut'))[0];if(f){c.plant=f;hit=true;}
+  if(/bare ?-?root/.test(l)){c.kind='bare';hit=true;}else if(N.kinds[1][3].test(l)){c.kind=N.kinds[1][0];hit=true;}
+  return hit;
+}
+const NEG="(no|not|never|isn't|aren't|won't|hasn't|haven't|didn't|doesn't|without|still|nothing|none)";
+const RULES=[
+ ['contact',/\b(human|person|someone|somebody|call you|phone|email|talk to|speak|contact|reach|opening hours|open on|your hours)\b/],
+ ['get',/refund|store credit|\bcredit\b|replace\w*|money back|compensat|reimburs/],
+ ['cancel',/cancel|change my order|add to my order|edit my order|wrong address|change (the|my) address/],
+ ['hold',/vacation|away|travel|out of town|hold (my|the|it)|specific (day|date)|later date/],
+ ['pickup',/pick ?-?up|pick it up|visit|come (by|over)|in person/],
+ ['size',/small(er)?\b|tiny|short(er)?\b|size/],
+ ['damaged',/damage|broke|broken|snapped|crush|split|missing|wrong (plant|tree|item|one)|wilt|yellow|frozen|dried out/],
+ ['leaves',new RegExp(NEG+'\\b.*\\b(lea(f|ves|fed)|bud\\w*|grow\\w*|wak\\w*|alive)\\b|\\b(dead|died|dying|dormant|asleep|alive|scratch|leaf(ed)? out|guarantee\\w*|claim|warranty|deadline)\\b')],
+ ['soak',/soak|bucket/],
+ ['wait',/(can't|cannot|not ready to|can i|how long).*(wait|plant (it|them)? ?(yet|now|later)|keep|store|sit)|heel|frozen ground|snow|before planting|too cold/],
+ ['cost',/(how much|cost|price|fee|rate).*(ship|deliver|post)|(ship|deliver)\w* (cost|price|fee|rate|charge)|\$/],
+ ['ship',/^\W*when\b.*(ship|deliver|come|arriv)/],
+ ['allowed',/(can|do|will|allowed|legal|banned|restrict).*(ship|send|deliver|order|grow|have).*\b(to|in)\b|restrict|banned|allowed|legal/],
+ ['ship',/ship|deliver|arriv|when (will|do|does)|come\b|tracking|on its way/],
+ ['feed',/fertili|feed|compost|manure|nutrient/],
+ ['water',/water|dry|irrigat/],
+ ['prune',/prun|cut back|trim|flower|blossom/],
+ ['plant',/plant(ing)?\b|hole|deep|depth|graft|soil|dig/],
+ ['box',/box|open|unpack|arrived|just got|came today/],
+ ['pay',/pay|card|charged|deposit/],
+ ['late',/slow|late/],['stock',/stock|sold out|wait ?list|available/]
+];
+function send(t){
+  me(t);const l=t.toLowerCase().replace(/[’‘]/g,"'");
+  if(/^\W*(hi|hello|hey|thanks?|thank you|ok|okay|great|bye)\b[^?]{0,14}$/.test(l)){const it=el(`<div class="it"><div class="bub"><p>${/than|great|ok|bye/.test(l)?"You're welcome. Good luck with your plants.":'Hi. What would you like to know?'}</p></div></div>`);it.append(chips(['dates','leaves','ship'].filter(x=>!done.has(x)).slice(0,3)));show(it);return;}
+  const hit=read(t),r=RULES.find(([i,x])=>Q[i]&&x.test(l));
+  asked.push(t);
+  if(r)return answer(r[0]);
+  if(hit)return answer('dates');
+  const it=el(`<div class="it"><div class="bub"><p>I don't have that one. ${N.reach}</p>${src('contact')}</div></div>`);it.append(chips(['dates','plant','water'].filter(x=>!done.has(x)).slice(0,3)));show(it);
+}
+
+/* ---------- cards ---------- */
+let uid=0;
+const opt=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`;
+function order(which,go,then){
+  const u='o'+(++uid),ask=k=>which.includes(k);
+  const w=el(`<section class="w" aria-label="Your order"><form class="in ord" novalidate>
+   ${ask('plant')?`<div class="fld"><label for="${u}p">What did you order?</label><select id="${u}p">${opt('','Choose a plant',c.plant)}${Object.keys(PLANTS).filter(k=>!(N.skip||[]).includes(k)).map(k=>opt(k,PLANTS[k][0],c.plant)).join('')}</select></div>`:''}
+   ${ask('kind')?`<div class="fld"><b>How is it sold?</b><div class="seg" role="group" aria-label="How is it sold?">${N.kinds.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${c.kind===k}">${t}</button>`).join('')}</div></div>`:''}
+   ${ask('st')?`<div class="fld"><label for="${u}s">Where will it grow?</label><select id="${u}s">${opt('','Choose a state',c.st)}${Object.entries(STATES).sort((a,b)=>a[1]<b[1]?-1:1).map(([k,t])=>opt(k,t,c.st)).join('')}</select><div class="seg half" role="group" aria-label="Which part?" hidden></div></div>`:''}
+   <p class="err" role="alert" hidden></p><button class="copy main">${go}</button></form></section>`);
+  const f=w.querySelector('form'),ps=w.querySelector('#'+u+'p'),ss=w.querySelector('#'+u+'s'),h=w.querySelector('.half');
+  const v={kind:c.kind,half:c.half};
+  const halves=()=>{const H=ss&&N.halves[ss.value];h.hidden=!H;h.innerHTML=H?H.map((x,i)=>`<button type="button" data-h="${i+1}" aria-pressed="${v.half===i+1}">${x[0]}</button>`).join(''):'';};
+  if(ss){ss.onchange=()=>{v.half='';halves();};halves();}
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-h]');if(!b)return;if(b.dataset.k)v.kind=b.dataset.k;else v.half=+b.dataset.h;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  f.onsubmit=e=>{e.preventDefault();const bad=ps&&!ps.value?'Choose a plant first.':ask('kind')&&!v.kind?`Choose ${N.kinds.map(k=>k[1].toLowerCase()).join(' or ')}.`:ss&&!ss.value?'Choose a state first.':ss&&N.halves[ss.value]&&!v.half?`Choose which part of ${STATES[ss.value]}.`:'',er=w.querySelector('.err');er.hidden=!bad;er.textContent=bad;if(bad)return;
+    if(ps)c.plant=ps.value;if(ask('kind'))c.kind=v.kind;if(ss){c.st=ss.value;c.half=N.halves[c.st]?v.half:'';}
+    log.querySelectorAll('.chips').forEach(x=>x.remove());f.querySelectorAll('select,button').forEach(x=>x.disabled=true);then();};
+  return w;
+}
+const W={
+  dates(){
+    const u='d'+(++uid),w=el(`<section class="w" aria-label="Your dates"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawing of your plant"></svg><div class="in"><div class="dts"></div><div class="fld"><label for="${u}">Has it arrived? Put in the day it came</label><input id="${u}" type="date"></div></div></section>`),i=w.querySelector('input'),a=art(),g=a==='sprout'||a==='pot'||a==='straw'?1:null;
+    w.querySelector('svg').innerHTML=back(.35)+plant(a,110,150,.8,g===null?.35:1)+plant(a,455,150,.8,1)+plant(a,280,150,1.02,g)+(c.kind==='bare'&&a!=='pot'?roots(280,154,20):'');
+    const draw=()=>{w.querySelector('.dts').innerHTML=N.dates(c).map(([big,h,t,tone])=>`<div class="dt${tone?' '+tone:''}"><b class="big">${big}</b><div><h3>${h}</h3>${t?`<p>${t}</p>`:''}</div></div>`).join('');};
+    if(c.got)i.value=`${c.got.getFullYear()}-${String(c.got.getMonth()+1).padStart(2,'0')}-${String(c.got.getDate()).padStart(2,'0')}`;
+    i.onchange=()=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(i.value);c.got=m&&+m[1]>2024&&+m[1]<2035?new Date(+m[1],m[2]-1,+m[3]):null;draw();};
+    draw();return w;
+  },
+  scratch(){
+    const w=el(`<section class="w" aria-label="The scratch test"><svg class="scene" viewBox="0 0 560 170" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A stem with a little bark scraped away"></svg><div class="in"><b>What do you see under the bark?</b><div class="seg" role="group" aria-label="Under the bark"><button type="button" data-g="1" aria-pressed="false">Green and moist</button><button type="button" data-g="0" aria-pressed="false">Brown and dry</button></div><div class="say" hidden aria-live="polite"></div></div></section>`),say=w.querySelector('.say');
+    const pic=g=>`<rect width="560" height="170" fill="var(--air)"/><path d="M-10 118Q150 92 300 98T570 66L570 116Q440 138 300 146T-10 168z" fill="var(--wood)"/>${[[60,128,120],[200,122,90],[390,112,110],[130,146,150],[330,132,170]].map(([x,y,l])=>`<path d="M${x} ${y}q${l/2} -8 ${l} -9" stroke="light-dark(#4f3523,#7e6045)" stroke-width="2" fill="none"/>`).join('')}<path d="M206 104Q222 95 290 96T352 92Q366 104 346 119Q300 130 226 129Q200 118 206 104z" fill="${g==null?'light-dark(#c9b08f,#c9b08f)':g?'light-dark(#7fb63f,#8cc84e)':'light-dark(#8a5a33,#7a4c28)'}" stroke="light-dark(#e6d6bd,#d3bf9f)" stroke-width="4"/><path d="M372 84L452 34l14 8L394 100z" fill="light-dark(#c9d1d4,#9aa7ac)"/><path d="M448 30l22-14q14 6 8 22l-14 10z" fill="light-dark(#a8432f,#c25f49)"/>`;
+    const svg=w.querySelector('svg');svg.innerHTML=pic(null);
+    w.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g==='1';w.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));svg.innerHTML=pic(g);const [h,...t]=N.scratch(g,c);say.hidden=false;say.innerHTML=`<h3>${h}</h3>${p(...t)}${g?'':'<button type="button" class="copy nt">Write my note</button>'}`;const n=say.querySelector('.nt');if(n)n.onclick=()=>{n.remove();const k=W.note();w.after(k);k.querySelector('textarea').focus({preventScroll:true});k.scrollIntoView({block:'nearest',behavior:'smooth'});};});
+    return w;
+  },
+  note(){
+    const u='n'+(++uid),w=el(`<section class="w" aria-label="Your note"><div class="in"><h3>Your note to ${N.short}</h3><p>${N.photos}</p><div class="fld"><label for="${u}">Fill in the blanks, then copy it</label><textarea id="${u}" rows="7"></textarea></div><button type="button" class="copy">Copy the note</button><p class="src">${N.where}</p></div></section>`),t=w.querySelector('textarea');
+    t.value=`Order number: \nPlant: ${c.plant&&c.plant!=='other'?PLANTS[c.plant][0]:''}${c.kind?(c.plant&&c.plant!=='other'?', ':'')+N.kinds.find(k=>k[0]===c.kind)[2]:''}\nArrived: ${c.got?fmt(c.got,1):''}\nGrows in: ${c.state||''}\nWhat's wrong: \nHow I've cared for it: `;
+    const b=w.querySelector('.copy');b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true;}catch{t.select();try{ok=document.execCommand('copy');}catch{}}b.textContent=ok?'Copied':'Select the text to copy it';setTimeout(()=>b.textContent='Copy the note',2500);};
+    return w;
+  },
+  cost(){
+    const u='c'+(++uid),w=el(`<section class="w" aria-label="Shipping cost"><div class="in"><div class="when"><label for="${u}">Your plants cost</label><output class="big" for="${u}"></output></div><input id="${u}" type="range" min="10" max="600" step="5" value="${c.spend||60}"><div class="say" aria-live="polite"></div></div></section>`),r=w.querySelector('input');
+    const draw=()=>{c.spend=+r.value;w.querySelector('output').textContent=money(c.spend);const [h,...t]=N.cost(c.spend,c);r.setAttribute('aria-valuetext',`${money(c.spend)} of plants, ${h}`);w.querySelector('.say').innerHTML=`<h3>${h}</h3>${p(...t)}`;};
+    r.oninput=draw;draw();return w;
+  }
+};
+
+/* ---------- start ---------- */
+$('form').onsubmit=e=>{e.preventDefault();const t=$('ask').value.trim();if(!t)return;$('ask').value='';send(t);};
+$('shop').onclick=()=>{
+  $('shopbody').innerHTML=`<p>${N.shop.lead}</p>`+N.shop.found.map(([b,t,id,pl])=>`<div class="note1"><p><b>${b}</b> ${t}</p><button type="button" data-q="${id}" data-p="${esc(JSON.stringify(pl||{}))}" aria-label="Show me: ${esc(b)}">Show me</button></div>`).join('')+`<h3>Asked on this visit</h3>${asked.length?'<ul class="asked"></ul>':"<p>Nothing yet. What you type shows up here and stays in this page, so nobody else sees it.</p>"}<p class="end">${N.shop.end} <a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>`;
+  asked.forEach(t=>{const li=document.createElement('li');li.textContent=`"${t}"`;$('shopbody').querySelector('.asked').append(li);});
+  $('shopbox').showModal();$('shopbox').scrollTop=0;
+};
+$('shopbox').onclick=e=>{const d=$('shopbox'),b=e.target.closest('[data-q]');if(e.target===d||e.target.closest('.shut')||b)d.close();if(b){Object.assign(c,{half:'',got:null},JSON.parse(b.dataset.p));if(c.gotOn){const [y,m,x]=c.gotOn;c.got=new Date(y,m-1,x);delete c.gotOn;}me(Q[b.dataset.q].q);answer(b.dataset.q);}};
+{const it=el(`<div class="it"><div class="bub"><p>Hi. Tell me about your order, and I'll show you the dates that matter for it. Or ask me anything below.</p></div></div>`);it.append(order(['plant','kind','st'],'Show my dates',()=>answer('dates')),chips(['leaves','damaged','ship']));log.append(it);}
+
+</script>
+</body>
+</html>
