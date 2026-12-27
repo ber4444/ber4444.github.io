@@ -167,7 +167,7 @@ p,li{text-wrap:pretty}
   <h2>Going away? Sort every box in one step.</h2>
   <p>A sample member app for Mountain Bounty Farm, made by Gabor Berenyi. It isn't the farm's app and isn't connected to it.</p>
   <ol>
-    <li>Tap <b>I'm going away</b>, pick your dates, and choose what happens each week.</li>
+    <li id="step1"></li>
     <li>Tap <b>Send a friend</b> for a ready message with the place and hours.</li>
     <li>Open <b>What's inside</b> for the farm's December 16 list and where to keep each thing.</li>
     <li>Tap <b>Other places</b> to see every pickup place, nearest first.</li>
@@ -331,11 +331,12 @@ function home(){
   const did=t=>`${day(t)} ${S.moved[key(t)]?'moved':S.late[key(t)]==='donate'?'donated':'skipped'}`;
   const past=before.length>4?[...before.slice(0,3).map(did),`${before.length-3} more weeks`]:before.map(did);
   return `${missed()}<section class="card next">${rail('hero','What a box looks like',show.map(s=>{const b=boxFor(s.id,n);return{src:b.src,cap:`<b>${s.name}</b> ${b.cap}`,alt:`${b.cap}${s.id==='bread'?'':': '+list(b.items).toLowerCase()}`};}))}<div><span class="soft">${gone(n)?'You skipped this one':today?'Pickup is today':'Your next pickup'}</span><h2>${long(n)}</h2><p><b>${p.name}</b>, ${hours(p)}</p>${S.from==='gate'?`<p>${cap(about(p))} from you</p>`:''}${isBreak(now())?'<p>Winter break through January 3.</p>':''}<p class="soft">${cap(what(n))}</p>${past.length?`<p class="soft">Before that: ${list(past)}.</p>`:''}${friend?`<p><b>A friend is picking it up</b></p><div class="acts">${btn('plain','mine','mine',"Never mind, I'll go",k)}</div>`:''}</div></section>
-  ${btn('go','away','trip',"I'm going away")}${gone(n)?'':btn('go alt','friend','friend',friend?'Message for your friend':'Send a friend',k)}
+  ${canHold(n)?btn('go','away','trip',"I'm going away"):''}${gone(n)?'':btn(canHold(n)?'go alt':'go','friend','friend',friend?'Message for your friend':'Send a friend',k)}
   ${today&&!friend&&!gone(n)?`<section class="card" id="steps"><h2>At the pickup place</h2>${steps(n)}</section>`:''}
   <section class="card"><h2>Where to pick up</h2><p>${p.name}, ${about(p)} from ${fromWhere()}</p>${S.from==='gate'?FAKE:''}${laterSpot()}<div class="acts">${btn('plain','other','places','Other places')}</div></section>
   <h2 class="sec">Last chance to change</h2>
   <div class="dead">${cut(next[0],'Box size',sizeCut)}${cut(next[0],'Skip a week',holdCut)}</div>
+  ${canHold(n)?'':`<div class="acts">${btn('plain','away','trip','Skip a later week')}</div>`}
   <section class="card"><h2>The December 16 box</h2><p>${PEEK[size]}</p><div class="acts">${btn('plain','peek','tab',"See what's inside",'inside')}</div></section>
   <section class="card phoneonly">${moments('m')}</section>
   <div class="about">${ABOUT}</div>`;
@@ -475,6 +476,8 @@ function draw(top){
   $('bar').innerHTML=T||sub?`<button type="button" class="back" id="back" data-act="back" aria-label="Back">${icon('<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button><h1>${sub?sub[0]:T.done?'You can go':T.one?short(at(T.a)):"I'm going away"}</h1>`:`<h1>${TABS[S.tab][3]}</h1><button type="button" class="bell" id="bell" data-act="reminders" aria-label="Reminders">${icon('<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>')}</button>`;
   $('clock').hidden=!S.clock;$('clock').innerHTML=S.clock?`<span>Demo time: ${short(S.clock)}, ${fmt(S.clock,{hour:'numeric',...(S.clock%HOUR?{minute:'2-digit'}:{})})}</span>${btn('','unclock','moment','Back to now','now')}`:'';
   $('momentsWide').innerHTML=moments('w');
+  // After Saturday at 5 PM the coming box can't be skipped, so step 1 points at later weeks.
+  $('step1').innerHTML=canHold(nextUp().n)?"Tap <b>I'm going away</b>, pick your dates, and choose what happens each week.":"It's too late to skip this box. Scroll down to <b>Skip a later week</b> for the ones after it.";
   const slid=$('hero')?.scrollLeft;m.innerHTML=sub?sub[1]():T?trip():TABS[S.tab][2]();
   $('nav').innerHTML=Object.entries(TABS).map(([k,[l,p]])=>`<button type="button" id="t${k}" data-act="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}</button>`).join('');
   m.scrollTop=top?0:y;if(!top&&slid&&$('hero'))$('hero').scrollLeft=slid;if(f&&f!=='push')$(f)?.focus({preventScroll:true});
