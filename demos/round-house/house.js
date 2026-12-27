@@ -652,7 +652,7 @@ async function main(){
   }
   function glass(){                                                // clear from inside, mirroring from outside, with the lit room showing through once it gets dark
     const I=st.inst,li=cur.light,out=!eye.inside,g=(m,t,l)=>{m.setFloat4Parameter('tint',t);m.setFloat4Parameter('look',l);};
-    if(out)g(I.pane,li==='dusk'?[.02,.022,.022,.10]:li==='sunset'?[.018,.02,.02,.34]:[.018,.024,.022,.80],[li==='dusk'?.9:li==='sunset'?3.6:2.6,0,0,0]);else g(I.pane,[.5,.6,.55,li==='day'?.03:.0],[li==='day'?.3:li==='sunset'?.5:1.3,0,0,0]);
+    if(out)g(I.pane,li==='dusk'?[.02,.022,.022,.10]:li==='sunset'?[.018,.02,.02,.34]:[.018,.024,.022,.80],[li==='dusk'?.9:li==='sunset'?6.6:2.6,0,0,0]);else g(I.pane,[.5,.6,.55,li==='day'?.03:.0],[li==='day'?.3:li==='sunset'?.5:1.3,0,0,0]);
     const t=cur.tint?[.10,.085,.07,.62]:[.62,.68,.70,out?.42:.10],dim={day:1,sunset:.6,dusk:out?.22:.05}[li];for(const i of [0,1,2])t[i]*=dim;
     g(I.dome,t,li!=='day'&&out?[.8,.10,.065,.03]:[out?1.2:.3,0,0,0]);
     g(I.disk,[.55,.68,.64,.12],[.8,0,0,0]);g(I.mesh,[.05,.05,.05,.38],[0,0,0,0]);
@@ -772,7 +772,7 @@ async function main(){
     if(!was){stand();return;}
     const diff=(...k)=>k.some(k=>was[k]!==s[k]);
     if(diff('season','light')){const old=scene,ok=await place();if(!ok||scene===old&&keyOf(cur)!==scene)return;mood();rebuild();return;}
-    if(diff('size','height','roof','wall','finish','open','crank','ceiling','fan','screen','disk','soffit','rafter','style','disco')){if(diff('disco'))mood();rebuild();}
+    if(diff('size','height','roof','wall','finish','open','crank','ceiling','fan','screen','disk','soffit','rafter','style','disco')){if(eye.inside&&diff('size','style')&&(s.style==='white'||was.style==='white')){stand();return;}if(diff('disco'))mood();rebuild();}
     else{finishes();if(was.interior!==s.interior){window.houseReady=ready=false;light();}draw(3);}});
   new ResizeObserver(resize).observe(view3);
   window.houseDebug={buildHouse,eye,st,draw,rebuild,look:LOOK,mood,stand,info:()=>({seen,bright,tris:st.house.reduce((a,m)=>a+m.tris,0),scale,W:canvas.width,H:canvas.height,mode:eye.mode})};

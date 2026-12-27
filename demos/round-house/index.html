@@ -455,7 +455,7 @@ const narrow=matchMedia('(max-width:859px) and (min-height:560px)'),wide=matchMe
 $('sceneBtn').onclick=()=>openScene($('scene').hidden);
 $('scene').onkeydown=e=>{if(e.key==='Escape'){openScene(false);$('sceneBtn').focus();}};
 const LOFT_OPEN='f--w--w---wwwwww----';                       // 32 ft with a row of windows, as in a real loft house
-function show32(){const was={wish,home,added};set({size:32,open:LOFT_OPEN});undo=was;note(['32 ft house with eight windows']);}
+function show32(){const was={wish,home,added};set({size:32,open:LOFT_OPEN});undo=was;note(['x']);document.querySelector('#note span').textContent='Now the 32 ft house, with eight windows.';}
 function paintView(s){
   for(const k of ['season','light','style'])document.querySelectorAll(`input[name=${k}]`).forEach(i=>i.checked=i.value===s[k]);$('disco').checked=s.disco;
   $('sceneBtn').textContent=`${{fall:'Fall',winter:'Winter'}[s.season]}, ${{day:'day',sunset:'sunset',dusk:'evening'}[s.light]}`;
