@@ -122,7 +122,7 @@ select{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5
 .push[hidden]{display:none}
 .push small{color:var(--soft);font-size:14px}
 .next .shot{display:block;width:100%;position:relative}
-.next .shot svg{display:block;width:100%;height:clamp(110px,19vh,170px);background:light-dark(#e9dcc3,#3a3325)}
+.next .shot img{display:block;width:100%;height:clamp(110px,19vh,170px);object-fit:cover;background:var(--line)}
 .next .shot span{position:absolute;right:10px;bottom:10px;padding:5px 12px;border-radius:14px;background:rgba(0,0,0,.72);color:#fff;font-size:14px;font-weight:600}
 .wk{padding:12px 0;border-top:1px solid var(--line)}
 .wk .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -130,7 +130,6 @@ select{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5
 .wk .top .plain{padding:0 14px;font-size:15px}
 #gal img{aspect-ratio:1;height:auto;cursor:zoom-in}
 #gal .big1{display:block;width:100%}
-.hero{padding:0;overflow:hidden}.hero svg{display:block;width:100%;height:150px;background:light-dark(#e9dcc3,#3a3325)}.hero p{padding:10px 16px 14px}
 .gal{padding:0;overflow:hidden}.gal>.rail{margin:0;border-radius:0}.gal>.rail img{aspect-ratio:1}
 .strip2{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:thin}
 .strip2 button{flex:none;width:60px;height:60px;border-radius:12px;overflow:hidden;border:3px solid transparent}
@@ -159,6 +158,12 @@ main.sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;height:var(--shee
 .nomap{margin:0;padding:14px 20px;text-align:center}
 #map .maplibregl-ctrl-bottom-left,#map .maplibregl-ctrl-bottom-right{bottom:var(--sheet,46%)}
 @media (prefers-color-scheme:dark){#map canvas{filter:brightness(1.9)}}#map .maplibregl-ctrl-attrib{font-size:12px;color:#222}#map .maplibregl-ctrl-attrib a{color:#222}
+#viewer{border:0;padding:0;background:#0b0d0b;color:#fff;width:min(100vw,92vh,860px);max-width:100vw;max-height:100dvh;border-radius:18px;overflow:auto}
+#viewer::backdrop{background:rgb(0 0 0/.8)}
+#viewer img{display:block;background:none;width:100%;height:auto;max-height:78dvh;object-fit:contain}
+#viewer .vt{padding:12px 16px 16px;display:grid;gap:4px}
+#viewer .shut{position:absolute;right:10px;top:10px;height:44px;padding:0 16px;border-radius:22px;background:rgba(0,0,0,.72);font-weight:600}
+@media (max-width:759px){#viewer{width:100vw;height:100dvh;border-radius:0}#viewer[open]{display:flex;flex-direction:column;justify-content:center}}
 .bar h1{flex:1}
 .bell{width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;border-radius:50%;flex:none}
 .strip{flex:none;font-size:14px;line-height:20px;text-align:center;padding:5px 8px;background:var(--carrotbg)}
@@ -207,7 +212,7 @@ p,li{text-wrap:pretty}
     <li id="step1"></li>
     <li>Tap <b>Send a friend</b> for a ready message with the place and hours.</li>
     <li>Open <b>Next pickup</b> for the map, tap any place on it, and pick up there instead.</li>
-    <li>Open <b>My boxes</b> for what's in season and what each thing costs a week.</li>
+    <li>Open <b>My boxes</b> for photos, what's in season and what each thing costs a week.</li>
   </ol>
   <p class="fake"><b>GPS is fake in this demo.</b> It always says you're at Penn Square in Lancaster. Your real location is never asked for.</p>
   <div id="momentsWide"></div>
@@ -221,6 +226,7 @@ p,li{text-wrap:pretty}
   <div class="stage"><div id="map" hidden></div><main id="main"></main></div>
   <nav aria-label="Sections" id="nav"></nav>
 </div>
+<dialog id="viewer" aria-label="Photo"></dialog>
 <script>
 /* ---- The co-op's published rules. All dates are Eastern, kept as UTC so arithmetic is safe. ---- */
 const DAY=864e5,HOUR=36e5;
@@ -245,7 +251,7 @@ const about=p=>{const m=Math.round(away(p));return m<1?'under a mile':`about ${m
 const clock=h=>{const m=Math.round(h%1*60),x=Math.floor(h);return `${(x+11)%12+1}${m?':'+String(m).padStart(2,'0'):''}`;};
 const half=h=>h<12?'AM':'PM';
 const hours=p=>`${clock(p.open)}${half(p.open)!==half(p.close)?' '+half(p.open):''} to ${clock(p.close)} ${half(p.close)}`;
-const ABOUT=`<p>Places, days, hours, prices and rules are from Lancaster Farm Fresh Co-op's public pages, read December 27, 2026. Prices a week are the season price divided by 15 weeks, which is my sum.</p><p>It shows 23 pickup places near Lancaster. The co-op's winter map has 174, from Virginia to New York.</p><p>My guesses: a new pickup place needs the same two weeks' notice as a skip, and the reminder times.</p><p>The member is made up. Distances are straight lines to each area, not to the door. The map is from OpenFreeMap, with OpenStreetMap data.</p><p>An independent sample by Gabor Berenyi, not the co-op's own app.</p><p><a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>`;
+const ABOUT=`<p>Places, days, hours, prices and rules are from Lancaster Farm Fresh Co-op's public pages, read December 27, 2026. Prices a week are the season price divided by 15 weeks, which is my sum.</p><p>It shows 23 pickup places near Lancaster. The co-op's winter map has 174, from Virginia to New York.</p><p>My guesses: a new pickup place needs the same two weeks' notice as a skip, and the reminder times.</p><p>The member is made up. Distances are straight lines to each area, not to the door. The map is from OpenFreeMap, with OpenStreetMap data.</p><p>The photos belong to the co-op and come from its website. An independent sample by Gabor Berenyi, not the co-op's own app.</p><p><a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>`;
 // Once the winter season is nearly over the sample stays on February 1, so it always has pickups to show.
 const LATE=Date.UTC(2027,3,1),SAMPLE=Date.UTC(2027,1,1,10);
 function realNow(){
@@ -280,7 +286,7 @@ const money=n=>'$'+n.toFixed(2);
 
 /* ---- State ----
    holds: boxes not coming that week. late: 'friend' or 'donate' for a week. moved: boxes from one week added to another (that first week is in holds too). */
-let S={tab:'home',sub:null,holds:{},late:{},moved:{},rem:{list:true,hold:true,day:true},trip:null,month:null,spot:'Hempfield',oldSpot:null,spotFrom:null,pick:null,weeks:4,open:{},msg:null,clock:null,moment:'now'};
+let S={tab:'home',sub:null,holds:{},late:{},moved:{},rem:{list:true,hold:true,day:true},trip:null,month:null,spot:'Hempfield',oldSpot:null,spotFrom:null,pick:null,weeks:4,photo:0,open:{},msg:null,clock:null,moment:'now'};
 const low=x=>x.charAt(0).toLowerCase()+x.slice(1),cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const place=n=>PLACES.find(p=>p.name===n)??PLACES[0];
 const spot=()=>place(S.spot);
@@ -324,7 +330,16 @@ function plans(rows){
 const skipsLeft=()=>LIMIT-Object.keys(S.holds).length;
 
 /* ---- Screens ---- */
-const ART=`<svg viewBox="0 0 720 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a crate of winter vegetables, bread and eggs"><g fill="#5f8f4e"><path d="M120 150C70 120 78 60 120 42c10 30 26 22 30 4 34 14 42 74 4 104z"/><path d="M548 146c-40-26-30-78 4-92 8 22 20 20 26 2 34 16 32 68 2 90z" fill="#47793c"/><path d="M300 120c-18-34-8-70 8-84 4 26 14 26 22 6 18 22 12 58-8 80z"/></g><g fill="none" stroke="#47793c" stroke-width="7" stroke-linecap="round"><path d="M398 118C392 84 372 64 356 58M404 116c2-34 0-56 8-74M410 118c10-32 28-46 44-50"/></g><circle cx="136" cy="162" r="52" fill="#8a2450"/><path d="M96 146c22-16 54-18 80-2" stroke="#b4517a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="226" cy="158" rx="50" ry="58" fill="#d9a04a"/><path d="M226 102v110M204 106c-12 34-12 70 0 100M248 106c12 34 12 70 0 100" stroke="#b67c2b" stroke-width="5" fill="none"/><circle cx="314" cy="164" r="50" fill="#e9e4ee"/><path d="M270 150c24-22 64-24 88-2" stroke="#a884b8" stroke-width="12" fill="none" stroke-linecap="round"/><g fill="#e07b2a"><path d="M366 122c12-14 34-12 42 2l12 100h-34z"/><path d="M408 116c14-12 36-8 42 6l-2 104h-34z" fill="#ec8f3f"/></g><path d="M470 214c-6-60 20-104 56-104s60 40 56 104z" fill="#b9763a"/><path d="M494 160l34-24M500 188l52-40M530 200l38-32" stroke="#f0d6a8" stroke-width="7" stroke-linecap="round"/><g><ellipse cx="612" cy="180" rx="25" ry="32" fill="#e8c7a0"/><ellipse cx="646" cy="188" rx="23" ry="30" fill="#f3e3cc"/></g><g fill="#a5753f"><rect x="62" y="196" width="604" height="36" rx="5"/><rect x="62" y="240" width="604" height="36" rx="5" fill="#97683a"/></g><g fill="#7d542c"><rect x="74" y="188" width="30" height="96" rx="4"/><rect x="624" y="188" width="30" height="96" rx="4"/></g></svg>`;
+// The co-op's own photos, from its website on December 27, 2026: [file, title, what the photo shows, where it's from, width, height].
+const PHOTOS=[
+  ['veg-winter','Winter vegetables','Green cabbage, purple napa cabbage, cauliflower, butternut squash, a white pumpkin, rainbow chard, dino kale, dark lettuce, potatoes, carrots and red onions',"The co-op's photo for this winter's boxes",1080,720],
+  ['box-medium-fall','A Medium box from fall 2018','Sweet potatoes, cabbage, beets, carrots, red onions, butternut squash, white turnips and kale','A past box',720,720],
+  ['boxes-ready','Medium boxes, packed and stacked','','On their way to members',720,720],
+  ['veg-fall','Fall vegetables','Leeks, sweet potatoes, delicata squash, radicchio, radishes, lettuce, fingerling potatoes, garlic and carrots','From a past season',720,720],
+  ['box-fall','A fall box and vegetables','Carrots, garlic, broccoli, onions, delicata squash, a yellow squash, lettuce, sweet potatoes and potatoes','From a past season',1080,720],
+  ['squash-honeynut','Honeynut squash','','From a past season',858,720],
+  ['bread-loaf','A round loaf','','Bread',719,720],['bread-oven','Loaves in the oven','','Bread',720,720],['bread-rack','Loaves on the rack','','Bread',575,720],['bread-baguettes','Long loaves','','Bread',540,540],
+  ['eggs-carton','Brown eggs in the carton','','Eggs',1024,684],['eggs-nest','Eggs in the nest','','Eggs',720,720]];
 // The vegetables the co-op names on its 2027 winter produce page. Each week's list comes by email 2 to 3 days before pickup.
 const WINTER=['Arugula','Beets','Cabbage','Carrots','Celeriac','Chard','Collards','Jerusalem artichokes','Kale','Lettuce and young greens','Mushrooms','Onions','Parsnips','Potatoes','Radicchio','Radishes','Rutabagas','Spinach','Sweet potatoes','Turnips','Winter squash'];
 const WORDS='<p class="soft">On the co-op\'s website, a box is called a share, and skipping one is called a hold.</p>';
@@ -341,7 +356,7 @@ function home(){
   const {next,n,before}=nextUp(),k=key(n),p=spotOn(n),friend=S.late[k]==='friend',today=midnight(now())===n,ask=next.find(t=>canHold(t)&&!S.holds[key(t)]&&!S.late[key(t)]),sl=skipsLeft();
   const did=t=>`${day(t)} ${S.moved[key(t)]?'moved':S.late[key(t)]==='donate'?'donated':'skipped'}`;
   const past=before.length>4?[...before.slice(0,3).map(did),`${before.length-3} more weeks`]:before.map(did);
-  return `${missed()}<section class="card next"><button type="button" class="shot" id="peek" data-act="tab" data-v="shares">${ART}<span>What's in season</span></button><div><span class="soft">${gone(n)?'You skipped this one':today?'Pickup is today':'Your next pickup'}</span><h2>${long(n)}</h2><p><b>${p.name}</b>, ${hours(p)}</p><p>${cap(about(p))} from you</p>${laterSpot()}${now()<FIRST?'<p>The winter season starts the week of January 11.</p>':''}<p class="soft">${cap(what(n,true))}</p>${past.length?`<p class="soft">Before that: ${list(past)}.</p>`:''}${friend?`<p><b>A friend is picking it up</b></p><div class="acts">${btn('plain','mine','mine',"Never mind, I'll go",k)}</div>`:''}</div></section>
+  return `${missed()}<section class="card next"><button type="button" class="shot" id="peek" data-act="tab" data-v="shares"><img src="img/${PHOTOS[0][0]}.jpg" alt="Photo: ${low(PHOTOS[0][2])}" width="1080" height="720"><span>Photos of what's inside</span></button><div><span class="soft">${gone(n)?'You skipped this one':today?'Pickup is today':'Your next pickup'}</span><h2>${long(n)}</h2><p><b>${p.name}</b>, ${hours(p)}</p><p>${cap(about(p))} from you</p>${laterSpot()}${now()<FIRST?'<p>The winter season starts the week of January 11.</p>':''}<p class="soft">${cap(what(n,true))}</p>${past.length?`<p class="soft">Before that: ${list(past)}.</p>`:''}${friend?`<p><b>A friend is picking it up</b></p><div class="acts">${btn('plain','mine','mine',"Never mind, I'll go",k)}</div>`:''}</div></section>
   ${canHold(n)?btn('go','away','trip',"I'm going away"):''}${gone(n)?'':btn(canHold(n)?'go alt':'go','friend','friend',friend?'Message for your friend':'Send a friend',k)}
   ${today&&!friend&&!gone(n)?`<section class="card" id="steps"><h2>At the pickup place</h2>${steps(n)}</section>`:''}
   ${weeks(n)}
@@ -437,7 +452,9 @@ function friendScreen(){
   <p class="soft">The street address isn't in the message, because many places are private homes.</p>`;
 }
 function boxes(){
-  return `<section class="card hero">${ART}<p class="soft">A drawing, where photos of real boxes would go.</p></section>
+  return `<section class="card gal" id="gallery"><div class="rail"><ul id="gal" tabindex="0" aria-label="The co-op's photos">${PHOTOS.map(([f,c,items,from,w,h],i)=>`<li><button type="button" class="big1" data-act="photo" data-v="${i}" aria-label="See it full size: ${c}"><img src="img/${f}.jpg" alt="${c}${items?': '+low(items):''}" width="${w}" height="${h}" ${i?'loading="lazy"':''}></button><span><b>${c}</b>${from}, ${i+1} of ${PHOTOS.length}</span></li>`).join('')}</ul><button type="button" class="arr" id="galp" data-act="slide" data-v="gal|-1" aria-label="Previous photo">‹</button><button type="button" class="arr r" id="galn" data-act="slide" data-v="gal|1" aria-label="Next photo">›</button></div>
+  <div class="strip2" id="thumbs" role="group" aria-label="Choose a photo">${PHOTOS.map(([f,c],i)=>`<button type="button" data-act="jump" data-v="${i}" aria-label="${c}" ${i===S.photo?'aria-current="true"':''}><img src="img/t/${f}.jpg" alt="" width="60" height="60" loading="lazy"></button>`).join('')}</div>
+  <p class="soft">Photos: Lancaster Farm Fresh Co-op. What you get changes every week.</p></section>
   <section class="card" id="list"><h2>What a winter box can bring</h2><p class="soft">6 to 8 of these each week in a Medium box. The co-op emails the week's list 2 to 3 days before pickup, and it would show here too.</p><ul class="veg">${WINTER.map(i=>`<li>${i}</li>`).join('')}</ul></section>
   <section class="card" id="week"><h2>Your week: about ${money(total())}</h2>${SHARES.map(s=>`<div class="line"><div><b>${s.name}</b><p class="soft">${money(s.season)} for the season</p></div><span>${money(cost(s))}</span></div>`).join('')}<p class="soft">Winter 2027 runs 15 weeks and is already paid for.</p></section>${WORDS}`;
 }
@@ -465,17 +482,17 @@ function draw(top){
   $('momentsWide').innerHTML=moments('w');
   // Inside two weeks the coming box can't be skipped, so step 1 points at later weeks.
   $('step1').innerHTML=canHold(nextUp().n)?"Tap <b>I'm going away</b>, pick your dates, and choose what happens each week.":"It's too late to skip this box. Scroll down to <b>Your next weeks</b> to skip a later one.";
-  const mapOn=!sub&&!T&&S.tab==='pickups';m.classList.toggle('sheet',mapOn);m.innerHTML=sub?sub[1]():T?trip():TABS[S.tab][2]();
+  const slid=$('gal')?.scrollLeft,th=$('thumbs')?.scrollLeft,mapOn=!sub&&!T&&S.tab==='pickups';m.classList.toggle('sheet',mapOn);m.innerHTML=sub?sub[1]():T?trip():TABS[S.tab][2]();
   $('map').hidden=!mapOn;if(mapOn)showMap();
   $('nav').innerHTML=Object.entries(TABS).map(([k,[l,p]])=>`<button type="button" id="t${k}" data-act="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}</button>`).join('');
-  m.scrollTop=top?0:y;if(f&&f!=='push')$(f)?.focus({preventScroll:true});
+  m.scrollTop=top?0:y;if(!top&&slid&&$('gal')){$('gal').scrollLeft=slid;$('thumbs').scrollLeft=th;}if(f&&f!=='push')$(f)?.focus({preventScroll:true});
 }
 // One step of browser history stands for "an inner screen is open", so the phone's Back button closes it.
 let leaving=false; // true until the browser has finished our own step back
 const enter=()=>{if(!leaving&&!history.state?.in)history.pushState({in:1},'');};
 const shut=()=>{S.trip=null;S.sub=null;S.msg=null;};
 const leave=()=>{shut();if(!leaving&&history.state?.in){leaving=true;history.back();}};
-addEventListener('popstate',()=>{const inner=S.trip||S.sub;if(leaving){leaving=false;if(inner)enter();}else if(inner){shut();draw(true);}});
+addEventListener('popstate',()=>{if($('viewer').open){$('viewer').close();return;}const inner=S.trip||S.sub;if(leaving){leaving=false;if(inner)enter();}else if(inner){shut();draw(true);}});
 function newTrip(a,z,one){const t=new Date(a?at(a):now());S.sub=null;S.open.some=false;S.trip={a,z,one,plan:{},skip:{}};S.month=key(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1));enter();draw(true);}
 const toChoices=()=>{const m=$('main'),c=$('choices');if(c)m.scrollTo({top:m.scrollTop+c.getBoundingClientRect().top-m.getBoundingClientRect().top-4,behavior:smooth()});};
 /* ---- The map. Loaded only when this tab opens. Tiles: OpenFreeMap (free for public pages, no key). ---- */
@@ -536,6 +553,14 @@ document.addEventListener('pointerup',drop);document.addEventListener('pointerca
 document.addEventListener('click',e=>{if(e.target.closest('#grab')&&!drag?.skip){S.tall=!S.tall;tall();draw();}});
 let timer,copyTimer;
 const act={
+  slide(v){const [id,d]=v.split('|'),u=$(id),i=Math.round(u.scrollLeft/u.clientWidth)+ +d,c=u.children.length;u.scrollTo({left:((i+c)%c)*u.clientWidth,behavior:smooth()});},
+  jump(i){$('gal').scrollTo({left:i*$('gal').clientWidth,behavior:smooth()});},
+  photo(i){
+    const n=PHOTOS.length,[f,c,items,from,w,h]=PHOTOS[i],v=$('viewer');
+    v.innerHTML=`<div class="rail"><img src="img/${f}.jpg" alt="${c}" width="${w}" height="${h}"><button type="button" class="arr" data-act="photo" data-v="${(+i+n-1)%n}" aria-label="Previous photo">‹</button><button type="button" class="arr r" data-act="photo" data-v="${(+i+1)%n}" aria-label="Next photo">›</button></div><div class="vt"><b>${c}</b>${items?`<p>${items}.</p>`:''}<p>${from}. Photo: Lancaster Farm Fresh Co-op.</p></div><button type="button" class="shut" id="vshut" data-act="shutPhoto">Close</button>`;
+    if(!v.open){v.showModal();history.pushState({in:1},'');}act.jump(i);
+  },
+  shutPhoto(){$('viewer').close();if(history.state?.in)history.back();},
   pick(v){S.pick=v||null;S.tall=false;tall();draw(true);focusMap();},
   weeks(){S.weeks+=4;draw();},
   recenter(){act.pick('');},
@@ -553,7 +578,7 @@ const act={
     const f=S.spotFrom??key(newWeek()),cur=place(S.spotFrom?S.oldSpot:S.spot).name;S.moves=(S.moves??0)+(cur===v?-1:S.spotFrom?0:1);S.spot=v;S.oldSpot=cur;S.spotFrom=cur===v?null:f;
     const mv=k=>k<f?k:key(monday(at(k))+(place(v).d-1)*DAY),re=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[mv(k),x?.to?{...x,to:mv(x.to)}:x]));
     S.holds=re(S.holds);S.late=re(S.late);S.moved=re(S.moved);S.pick=null;leave();draw(true);focusMap();},
-  tab(v){S.tab=v;S.pick=null;leave();draw(true);},
+  tab(v){S.tab=v;S.pick=null;if(v==='shares')S.photo=0;leave();draw(true);},
   trip(){newTrip(null,null);},
   cant(k){newTrip(k,k,true);},
   more(){S.trip.one=false;draw(true);},
@@ -588,6 +613,11 @@ const act={
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b&&!b.disabled)act[b.dataset.act](b.dataset.v);});
 document.addEventListener('change',e=>{const i=e.target.closest('input[data-act],select[data-act]');if(i)i.tagName==='SELECT'?act[i.dataset.act](i.value,i.dataset.v):act[i.dataset.act](i.dataset.v);});
+document.addEventListener('scroll',e=>{ // keep the small pictures in step with the big one
+  if(e.target.id!=='gal'||!e.target.clientWidth)return;const i=Math.round(e.target.scrollLeft/e.target.clientWidth);if(i===S.photo)return;S.photo=i;
+  const b=$('thumbs').children;[...b].forEach((x,j)=>j===i?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));$('thumbs').scrollTo({left:b[i].offsetLeft-$('thumbs').clientWidth/2+30,behavior:smooth()});},true);
+$('viewer').addEventListener('cancel',e=>{e.preventDefault();act.shutPhoto();});
+$('viewer').addEventListener('click',e=>{if(e.target===$('viewer'))act.shutPhoto();});
 document.addEventListener('input',e=>{if(e.target.id==='msg')S.msg.text=e.target.value;});
 $('aboutWide').innerHTML=ABOUT;draw(true);
 setInterval(()=>{if(!S.trip&&!S.sub&&S.tab==='home')draw();},60000);
