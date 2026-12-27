@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Plant answers, a sample for Raintree Nursery</title>
-<meta name="description" content="A sample by Gabor Berenyi: answers for one customer's own plant, state and dates.">
+<meta name="description" content="A sample by Gabor Berenyi: answers for one customer's own plant, state and deadlines.">
 <style>
 :root{
   color-scheme:light dark;
@@ -259,7 +259,7 @@ const N={
     end:"In a full version, the answers would follow your live pages, in your own look, and anything it can't answer would go to your team."}
 };
 const Q={
-  dates:{q:'Show my dates',need:['plant','kind','st'],a:c=>({w:'dates',a:'',n:c.got?['leaves','water']:['cost','box','leaves']})},
+  dates:{q:'What are my deadlines?',need:['plant','kind','st'],a:c=>({w:'dates',a:'',n:c.got?['leaves','water']:['cost','box','leaves']})},
   leaves:{q:'It has no leaves. Is it dead?',need:['plant','kind'],a:c=>slow(c)&&c.kind==='bare'?{a:p(`Probably just slow. A scratch test won't tell you much on ${c.an}. Look for fat buds, new shoots or fresh white roots.`,`See nothing? Send photos within 30 days of delivery${c.got?`, so by ${fmt(plus(c.got,30))}`:''}. If it's only slow, they keep your claim open until you know.`),w:'note',s:['guar'],n:['get','water']}:c.is('cane')&&c.kind==='bare'?{a:p('Give it a little longer. Canes are slow to start, and ones planted too deep are slower still. Check at the soil line, then gently uncover the roots and look for white tips.',`Nothing yet? Send a photo within 30 days of delivery${c.got?`, so by ${fmt(plus(c.got,30))}`:''}.`),w:'note',s:['guar'],n:['get','water']}:{a:p("Don't give up on it yet. Scrape a small spot of bark and look underneath."),w:'scratch',s:['guar'],n:['get','water']}},
   damaged:{q:'It came damaged. What now?',a:c=>({a:p(`Send a photo within 7 days of delivery${c.got?`, so by ${fmt(plus(c.got,7))}`:''}.`,'<b>Usually covered:</b> a snapped trunk, a broken graft or crushed roots.','<b>Usually not:</b> bent stems, scraped bark, a few broken tips or wilted leaves.'),w:'note',s:['guar'],n:['get','box']})},
   get:{q:'What do I get if it died?',a:()=>({a:p('In the first 7 days, your money back. For a bare root plant, store credit up to day 30.','The credit lasts 2 years. It covers up to $250 on orders under $750, and never the shipping. They don\'t send replacement plants.'),s:['guar'],n:['leaves','contact']})},
@@ -367,7 +367,7 @@ function order(which,go,then){
 }
 const W={
   dates(){
-    const u='d'+(++uid),w=el(`<section class="w" aria-label="Your dates"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawing of your plant"></svg><div class="in"><div class="dts"></div><div class="fld"><label for="${u}">Has it arrived? Put in the day it came</label><input id="${u}" type="date"></div></div></section>`),i=w.querySelector('input'),a=art(),g=a==='sprout'||a==='pot'||a==='straw'?1:null;
+    const u='d'+(++uid),w=el(`<section class="w" aria-label="Your deadlines"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A drawing of your plant"></svg><div class="in"><div class="dts"></div><div class="fld"><label for="${u}">Has it arrived? Put in the day it came</label><input id="${u}" type="date"></div></div></section>`),i=w.querySelector('input'),a=art(),g=a==='sprout'||a==='pot'||a==='straw'?1:null;
     w.querySelector('svg').innerHTML=back(.35)+plant(a,110,150,.8,g===null?.35:1)+plant(a,455,150,.8,1)+plant(a,280,150,1.02,g)+(c.kind==='bare'&&a!=='pot'?roots(280,154,20):'');
     const draw=()=>{w.querySelector('.dts').innerHTML=N.dates(c).map(([big,h,t,tone])=>`<div class="dt${tone?' '+tone:''}"><b class="big">${big}</b><div><h3>${h}</h3>${t?`<p>${t}</p>`:''}</div></div>`).join('');};
     if(c.got)i.value=`${c.got.getFullYear()}-${String(c.got.getMonth()+1).padStart(2,'0')}-${String(c.got.getDate()).padStart(2,'0')}`;
@@ -402,7 +402,7 @@ $('shop').onclick=()=>{
   $('shopbox').showModal();$('shopbox').scrollTop=0;
 };
 $('shopbox').onclick=e=>{const d=$('shopbox'),b=e.target.closest('[data-q]');if(e.target===d||e.target.closest('.shut')||b)d.close();if(b){Object.assign(c,{half:'',got:null},JSON.parse(b.dataset.p));if(c.gotOn){const [y,m,x]=c.gotOn;c.got=new Date(y,m-1,x);delete c.gotOn;}me(Q[b.dataset.q].q);answer(b.dataset.q);}};
-{const it=el(`<div class="it"><div class="bub"><p>Hi. Tell me about your order, and I'll show you the dates that matter for it. Or ask me anything below.</p></div></div>`);it.append(order(['plant','kind','st'],'Show my dates',()=>answer('dates')),chips(['leaves','damaged','ship']));log.append(it);}
+{const it=el(`<div class="it"><div class="bub"><p>Hi. Tell me about your order, and I'll show you when it ships and the deadlines to watch. Or ask me anything below.</p></div></div>`);it.append(order(['plant','kind','st'],'Show my deadlines',()=>answer('dates')),chips(['leaves','damaged','ship']));log.append(it);}
 
 </script>
 </body>
