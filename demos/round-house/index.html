@@ -49,6 +49,24 @@ canvas:focus-visible{outline-offset:-4px}
 .look button{pointer-events:auto;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.94);color:#1c2621;font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .look button[aria-pressed=true]{background:#24573f;color:#fff}
 .look button:focus-visible{outline-color:#1c2621;box-shadow:0 0 0 2px #fff}
+#sceneBtn::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(2px) rotate(-45deg)}
+#sceneBtn[aria-expanded=true]::after{transform:translateY(-2px) rotate(135deg)}
+.scene{position:absolute;left:12px;right:12px;bottom:64px;z-index:1;max-width:348px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.95);color:#1c2621;box-shadow:0 2px 10px rgba(0,0,0,.28);display:grid;gap:6px;max-height:calc(100% - 76px);overflow-y:auto}
+.scene .r{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.scene .r>span{font-size:14px;color:#53615a}
+.pill{display:flex;background:#e4ebe6;border-radius:10px;padding:3px}
+.pill label{position:relative;flex:1 1 auto}
+.pill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pill span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill input:checked+span{background:#24573f;color:#fff}
+.pill input:focus-visible+span{outline:3px solid #24573f;outline-offset:1px}
+.toggle{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
+.toggle input{appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:#b8c4bc;position:relative;cursor:pointer;transition:background .15s}
+.toggle input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.toggle input:checked{background:#24573f}.toggle input:checked::after{transform:translateX(18px)}
+.toggle input:focus-visible{outline:3px solid #24573f;outline-offset:2px}
+.scene p{font-size:14px;line-height:1.4;color:#3d4a43}
+.scene p button{display:block;min-height:44px;padding:0;border:0;background:none;color:#24573f;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
 .msg,.cap{position:absolute;left:12px;top:12px;max-width:min(420px,calc(100% - 24px));padding:5px 14px;border-radius:16px;background:rgba(255,255,255,.94);color:#1c2621;font-size:14px;line-height:1.45;pointer-events:none}
 .cap:empty,.msg:empty{display:none}
 .note{position:absolute;left:12px;right:12px;top:12px;z-index:1;max-width:420px;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 14px;border-radius:12px;background:#1c2621;color:#f2f6f3;font-size:14px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -153,6 +171,7 @@ tr.sumrow td{font-weight:600;border-bottom:0}
   .total{padding:10px 24px;border-bottom:0;border-top:1px solid var(--line)}
   .form{grid-column:2;grid-row:2;overflow-y:auto;padding:0 24px 32px;scroll-padding:16px 0}
 }
+@media (min-width:1100px){.scene{position:static;max-width:none;max-height:none;padding:16px 0;margin:0;border-radius:0;box-shadow:none;background:none;color:inherit;border-bottom:1px solid var(--line)}#sceneBtn{display:none}}
 @media (min-width:860px){.acts{grid-template-columns:1fr 1fr}.acts button:first-child{grid-column:1/3}}
 @media (max-height:500px){.top p{display:none}.top{padding-top:10px;padding-bottom:8px}}
 @media (prefers-reduced-motion:reduce){#still{transition:none}}
@@ -182,6 +201,10 @@ tr.sumrow td{font-weight:600;border-bottom:0}
   #sheet.tight h2{margin-top:7pt}
   #sheet.tight td{padding:1.2pt 0}
 }
+@media (min-width:1100px),(max-width:859px) and (min-height:560px){.scene .r>span,#styleHint{color:var(--soft)!important}#styleHint button{color:light-dark(#24573f,#9fd3b6)!important}.scene .toggle{color:var(--ink)}.pill{color:#1c2621}}
+@media (max-width:859px) and (min-height:560px){.scene{position:static;max-width:none;max-height:none;border-radius:0;box-shadow:none;background:var(--bg);color:inherit;border-bottom:1px solid var(--line,#d5ddd8)}.scene .r>span,#styleHint{color:var(--soft)!important}#styleHint button{color:light-dark(#24573f,#9fd3b6)!important}.pill{color:#1c2621}}
+@media(max-width:340px){.look button{padding-left:9px;padding-right:9px}}
+.foot .addon{color:var(--ink);font-size:15px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -199,7 +222,14 @@ tr.sumrow td{font-weight:600;border-bottom:0}
     <div class="look">
       <button type="button" id="inside" aria-pressed="false">Step inside</button>
       <button type="button" id="above" aria-pressed="false">Roof off</button>
-      <button type="button" id="evening" aria-pressed="false">Evening</button>
+      <button type="button" id="sceneBtn" aria-expanded="false" aria-controls="scene">Fall, day</button>
+    </div>
+    <div class="scene" id="scene" role="group" aria-label="Season, light and inside style" hidden>
+      <div class="r" role="radiogroup" aria-label="Season"><span>Season</span><div class="pill" id="pSeason"></div></div>
+      <div class="r" role="radiogroup" aria-label="Light"><span>Light</span><div class="pill" id="pLight"></div></div>
+      <div class="r" role="radiogroup" aria-label="Inside"><span>Inside</span><div class="pill" id="pStyle"></div></div>
+      <label class="toggle">Disco lights<input type="checkbox" id="disco" role="switch"></label>
+      <p id="styleHint" hidden></p>
     </div>
   </div>
   <div class="total">
@@ -239,7 +269,6 @@ tr.sumrow td{font-weight:600;border-bottom:0}
   <fieldset><legend>Skylight</legend><div id="skyChecks"></div>
     <details id="skyMore"><summary>More skylight options</summary><div id="skyChecks2"></div></details>
   </fieldset>
-  <fieldset><legend>Furniture</legend><label class="check"><input type="checkbox" id="furnished"><span>Show deck and furniture, not in the price</span></label></fieldset>
   <section class="sum" aria-labelledby="sumh">
     <h2 id="sumh">Your round house</h2>
     <table><tbody id="lines"></tbody></table>
@@ -264,8 +293,9 @@ tr.sumrow td{font-weight:600;border-bottom:0}
     <li>A California permit typically needs the under-disk and commonly needs the fire-compliant soffit and fascia.</li>
     </ol><p style="margin-top:8px">Rules 2 to 7 come from the notes and menus of the maker's quote form.</p></div></details>
   <div class="foot">
+    <p class="addon"><b>Optional add-on for the maker.</b> I can also let your customers see their round house at real size on their own land, through the phone camera.</p>
     <p>Prices and rules are from Living Intent Yurts' public quote form and round house page, read December 26, 2026. They can change any day, and this isn't a quote.</p>
-    <p>My own guesses: color shades, roof slope and skylight size (taken from photos), the white ceiling, wall sections, deck, trees and furniture.</p>
+    <p>My own guesses: color shades, roof slope and skylight size (taken from photos), the white ceiling and wall sections. The hill, deck, furniture, white paint, kitchen, loft, stair and disco lights are only ideas, and none of them is in the price.</p>
     <p>An independent sample by Gabor Berenyi, not the company's own page. The 3D is drawn with <a href="filament-license.txt">Filament</a>.</p>
     <p><a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>
   </div>
@@ -327,9 +357,11 @@ function remap(open,size){const n=SIZES[size].sections,out=Array(n).fill('-');ou
   const items=[...open].map((c,i)=>[c,i/open.length]).slice(1).filter(e=>e[0]!=='-').sort((a,b)=>'fdw'.indexOf(a[0])-'fdw'.indexOf(b[0]));
   for(const [c,f] of items){const spot=[...Array(n).keys()].slice(1).filter(i=>out[i]==='-').sort((a,b)=>Math.abs(a-f*n)-Math.abs(b-f*n)).find(i=>{out[i]=c;if(fits(out.join(''),size))return true;out[i]='-';return false;});if(spot===undefined)lost++;}
   return{open:out.join(''),lost};}
+const VIEW={season:['se',['fall','winter']],light:['li',['day','sunset','dusk']],style:['in',['simple','empty','white']],disco:['di',[false,true]]};   // what you look at, never in the price
 const LETTER={size:'s',height:'h',permit:'p',roof:'r',roofColor:'rc',wall:'w',wallColor:'wc',duroColor:'dc',finish:'f',open:'o',interior:'i',ceiling:'c',crank:'k',fan:'n',screen:'m',disk:'d',soffit:'t',tint:'g',rafter:'x'};
 const OK={size:[16,20,24,32],height:[8],roof:['membrane','metal'],roofColor:['White','Light grey','Dark grey','Tan','Terra cotta'],wall:['vinyl','duro','cedar'],wallColor:['White','Grey','Tan','Brown','Green','Forest green','Burgundy'],duroColor:['White','Tan','Light grey','Dark grey','Terra cotta'],finish:['White','Black'],interior:['birch','maple'],ceiling:['liner','birch','maple']};
-function toHash(w){const q=new URLSearchParams();for(const k in LETTER)if(w[k]!==WISH[k])q.set(LETTER[k],w[k]===true?1:w[k]===false?0:w[k]);return q.toString();}
+function toHash(w){const q=new URLSearchParams();for(const k in VIEW)if(shown[k]!==VIEW[k][1][0])q.set(VIEW[k][0],shown[k]===true?1:shown[k]);for(const k in LETTER)if(w[k]!==WISH[k])q.set(LETTER[k],w[k]===true?1:w[k]===false?0:w[k]);return q.toString();}
+function viewHash(h){const q=new URLSearchParams(h.replace(/^#/,''));for(const k in VIEW){const v=q.get(VIEW[k][0]);shown[k]=k==='disco'?v==='1':VIEW[k][1].includes(v)?v:VIEW[k][1][0];}}
 function fromHash(h){const q=new URLSearchParams(h.replace(/^#/,'')),w={...WISH};
   for(const k in LETTER){const v=q.get(LETTER[k]);if(v===null)continue;
     if(OK[k]){const m=OK[k].find(o=>String(o)===v);if(m!==undefined)w[k]=m;}else if(k==='open'){if(/^[df][-wdf]+$/.test(v))w.open=v;}else if(v==='1'||v==='0')w[k]=v==='1';}
@@ -352,13 +384,13 @@ function resize(open,size){               // move openings to another size, then
 const put=(o,i,c)=>o.slice(0,i)+c+o.slice(i+1);
 
 // ---- state ----
-let wish,home,shown={furnished:true,evening:false},state,lock={},notes=[],undo=null,added=[],sel=-1,noteTimer,hashTimer;
+let wish,home,shown={season:'fall',light:'day',style:'simple',disco:false},state,lock={},notes=[],undo=null,added=[],sel=-1,noteTimer,hashTimer;
 const listeners=[];
 function settle(){const r=resolve(wish);state={...r.s,...shown};lock=r.lock;notes=r.notes;}
 function load(w){wish=w;home={open:w.open,size:w.size};added=[];sel=-1;settle();}
 function set(patch){
-  const was={wish,home,added},old=notes,extra=[],w={...wish};let touched=false;
-  for(const k in patch){if(patch[k]===undefined)continue;if(k in shown)shown={...shown,[k]:!!patch[k]};else if(k in WISH&&patch[k]!==w[k]){w[k]=patch[k];touched=true;}}
+  const was={wish,home,added},old=notes,extra=[],w={...wish};let touched=false,look=false;
+  for(const k in patch){if(patch[k]===undefined)continue;if(k in shown){if(VIEW[k][1].includes(patch[k])&&shown[k]!==patch[k]){shown={...shown,[k]:patch[k]};look=true;}}else if(k in WISH&&patch[k]!==w[k]){w[k]=patch[k];touched=true;}}
   if(touched){
     if(!SIZES[w.size])w.size=wish.size;
     if(patch.open&&w.open.length===SIZES[w.size].sections&&w.open!==wish.open)home={open:w.open,size:w.size};
@@ -371,7 +403,7 @@ function set(patch){
     wish=w;
   }
   settle();
-  if(touched){const fresh=notes.filter(n=>!old.includes(n)).concat(extra);undo=fresh.length?was:null;note(fresh);save();}
+  if(touched){const fresh=notes.filter(n=>!old.includes(n)).concat(extra);undo=fresh.length?was:null;note(fresh);save();}else if(look)save();
   paint();listeners.forEach(f=>f(state));
 }
 function note(list){
@@ -412,7 +444,25 @@ const CHECKS={
   screen:['skyChecks2','Dome screen']};
 for(const k in CHECKS){const[box,label]=CHECKS[k];
   $(box).insertAdjacentHTML('beforeend',`<label class="check"><input type="checkbox" id="${k}"><span>${label}</span><em></em><small></small></label>`);}
-for(const k of ['permit','furnished',...Object.keys(CHECKS)])$(k).onchange=e=>set({[k]:e.target.checked});
+for(const k of ['permit',...Object.keys(CHECKS)])$(k).onchange=e=>set({[k]:e.target.checked});
+
+// ---- the view: season, light, inside style ----
+const pills=(box,name,items)=>{$(box).innerHTML=items.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join('');$(box).onchange=e=>set({[name]:e.target.value});};
+pills('pSeason','season',[['fall','Fall'],['winter','Winter']]);pills('pLight','light',[['day','Day'],['sunset','Sunset'],['dusk','Evening']]);pills('pStyle','style',[['empty','Empty'],['simple','Simple'],['white','White']]);
+$('disco').onchange=e=>set(e.target.checked&&state.light==='day'?{disco:true,light:'dusk'}:{disco:e.target.checked});   // they hardly show by day, so the evening comes with them
+const openScene=v=>{$('scene').hidden=!v;$('sceneBtn').setAttribute('aria-expanded',v);};
+const narrow=matchMedia('(max-width:859px) and (min-height:560px)'),wide=matchMedia('(min-width:1100px)'),seat=()=>{if(wide.matches){$('form').prepend($('scene'));openScene(true);}else narrow.matches?$('view').after($('scene')):$('view').append($('scene'));};seat();narrow.addEventListener('change',seat);wide.addEventListener('change',()=>{if(!wide.matches)openScene(false);seat();});   // beside the picture on a computer, under it on a phone, so the house stays in sight
+$('sceneBtn').onclick=()=>openScene($('scene').hidden);
+$('scene').onkeydown=e=>{if(e.key==='Escape'){openScene(false);$('sceneBtn').focus();}};
+const LOFT_OPEN='f--w--w---wwwwww----';                       // 32 ft with a row of windows, as in a real loft house
+function show32(){const was={wish,home,added};set({size:32,open:LOFT_OPEN});undo=was;note(['32 ft house with eight windows']);}
+function paintView(s){
+  for(const k of ['season','light','style'])document.querySelectorAll(`input[name=${k}]`).forEach(i=>i.checked=i.value===s[k]);$('disco').checked=s.disco;
+  $('sceneBtn').textContent=`${{fall:'Fall',winter:'Winter'}[s.season]}, ${{day:'day',sunset:'sunset',dusk:'evening'}[s.light]}`;
+  const h=$('styleHint');h.hidden=s.style!=='white';if(s.style!=='white')return;
+  h.textContent=s.size===32?'The paint, kitchen, furniture, loft and stair are ideas. None is in the price.':'The paint, kitchen and furniture are ideas, not in the price. A loft and stair only fit the 32 ft house.';
+  if(s.size!==32){const b=document.createElement('button');b.type='button';b.textContent='Show the 32 ft house with a loft';b.onclick=show32;h.append(b);}
+}
 
 // ---- round plan ----
 const NAME={'-':'Wall',w:'Window',d:'Door',f:'French doors'};
@@ -525,7 +575,7 @@ function paint(){
   small('finishes',v=>money(EACH[v])+' each extra');
   small('doors',v=>v==='f'?plus(EACH.frenchUp):'Included');
   document.querySelector('input[name=ceiling][value=liner]').disabled=metal;
-  $('permit').checked=s.permit;$('furnished').checked=s.furnished;
+  $('permit').checked=s.permit;paintView(s);
   $('permitHint').textContent=!s.permit?'':metal?'Adds the glass under-disk. The metal roof already has the soffit and fascia. Your county decides.':'Adds the glass under-disk and the fire-compliant soffit and fascia. The quote form says California permits typically need the first and commonly need the second. Your county decides.';
   $('roofHint').textContent=metal?'Comes with the Class A sheathing, underlayment, soffit and fascia.':'';
   $('ceilHint').textContent=metal?'Birch is the underside of the sheathing. Maple panels go on top of it.':'Birch is the underside of the Class A roof sheathing, so both wood ceilings include its price.';
@@ -550,9 +600,9 @@ $('still').onerror=()=>{$('still').hidden=true;};
 let failed;                               // house.js sets window.houseFailed when it can't draw
 Object.defineProperty(window,'houseFailed',{configurable:true,get:()=>failed,set(v){failed=v;if(!v)return;
   $('still').hidden=false;$('msg').hidden=false;$('msg').textContent='This is a still picture. The choices and prices still work.';
-  document.querySelector('.look').hidden=true;$('how').textContent='Pick the parts and see what the kit costs.';}});
-load(fromHash(location.hash));paint();
-addEventListener('hashchange',()=>{note([]);load(fromHash(location.hash));paint();listeners.forEach(f=>f(state));});
+  document.querySelector('.look').hidden=true;$('scene').hidden=true;$('how').textContent='Pick the parts and see what the kit costs.';}});
+viewHash(location.hash);load(fromHash(location.hash));paint();
+addEventListener('hashchange',()=>{note([]);viewHash(location.hash);load(fromHash(location.hash));paint();listeners.forEach(f=>f(state));});
 window.houseState=()=>state;window.onHouseChange=f=>{listeners.push(f);f(state);};window.setHouse=set;
 dispatchEvent(new Event('house-state'));
 </script>
