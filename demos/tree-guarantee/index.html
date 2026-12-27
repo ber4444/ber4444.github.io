@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree guarantee answers, a sample by Gabor Berenyi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A sample chat that answers bare root tree questions from a shop's own public pages. Independent, by Gabor Berenyi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26C4 12 12 5 27 5c0 15-7 23-21 21z' fill='%232f6d1c'/%3E%3Cpath d='M6 27 19 13' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f1f4f5,#14181a);
+  --card:light-dark(#ffffff,#1e2427);
+  --ink:light-dark(#26201b,#ece8e4);
+  --soft:light-dark(#5d5a55,#aeb2b0);
+  --line:light-dark(#d6dcdd,#363f42);
+  --bar:light-dark(#c3cccd,#4a5559);
+  --leaf:light-dark(#2f6d1c,#96d07c);
+  --onleaf:light-dark(#ffffff,#13240b);
+  --amber:light-dark(#7d5300,#f0c15d);
+  --amberbg:light-dark(#fbefcf,#3b2f12);
+  --sky:light-dark(#2b5a7a,#97c6e4);
+  --skybg:light-dark(#e1edf4,#1c313e);
+  --wood:light-dark(#6b4a33,#a5815f);
+  --soil:light-dark(#7a5a41,#4a3628);
+  --air:light-dark(#dbe8ee,#3b5566);
+  --grass:light-dark(#86a85f,#4d6b38);
+  --root:light-dark(#d9b48c,#c39a72);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--leaf)}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.col{width:100%;max-width:700px;margin:0 auto;padding-inline:14px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .col{padding-block:12px}
+h1{font-size:21px;line-height:1.25;font-weight:600}
+header p{color:var(--soft);font-size:15px;line-height:1.35}
+.scroll{flex:1;min-height:0;overflow-y:auto;position:relative}
+.log{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-block:18px 22px;align-content:start}
+.me{justify-self:end;max-width:86%;background:var(--leaf);color:var(--onleaf);border-radius:18px 18px 4px 18px;padding:10px 15px;overflow-wrap:anywhere;margin-top:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
+.bub{max-width:62ch;background:var(--card);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:12px 15px;display:grid;gap:8px}
+.took{color:var(--soft);font-size:15px}
+.src{font-size:15px;color:var(--soft)}
+.w{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.w svg.scene{display:block;width:100%;height:auto}
+.in{padding:14px 16px 16px;display:grid;gap:12px}
+.when{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.when output,.big{font-size:24px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.track{position:relative;padding-bottom:46px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;display:block;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--bar)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--bar)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--card);border:4px solid var(--leaf)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--leaf)}
+.marks button{position:absolute;top:36px;transform:translateX(-50%);min-width:44px;min-height:44px;padding:8px 0 0;border:0;background:none;font-size:15px;line-height:1.2;white-space:nowrap}
+.marks button::before{content:"";position:absolute;left:50%;top:0;width:2px;height:9px;background:var(--soft)}
+.say{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;align-content:start}
+.say h3{font-size:19px;line-height:1.3;font-weight:600}
+.season .say{min-height:178px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:46px;border:0;background:none}
+.seg [aria-pressed=true]{background:var(--leaf);color:var(--onleaf);font-weight:600}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.row+.row{border-top:1px solid var(--line);padding-top:12px}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:22px;line-height:1}
+.step output{min-width:34px;text-align:center;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.row p{grid-column:1/-1}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.shots button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:1.5px solid var(--line);border-radius:12px;background:none;font-size:15px;line-height:1.2}
+.shots svg{width:46px;height:46px}
+.shots [aria-pressed=true]{border-color:var(--leaf);box-shadow:inset 0 0 0 1.5px var(--leaf);font-weight:600}
+.two{width:100%;display:grid;gap:10px}
+.two div{background:var(--amberbg);border-radius:14px;padding:12px 15px}
+.two b{display:block}
+.tag{justify-self:start;font-size:15px;font-weight:600;border-radius:10px;padding:2px 10px}
+.x{background:var(--amberbg);color:var(--amber)}.p{background:var(--skybg);color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.list button{min-height:44px;text-align:left;padding:9px 15px;border-radius:22px;border:1.5px solid var(--leaf);background:none;color:var(--leaf);line-height:1.3}
+.dock{background:var(--card);border-top:1px solid var(--line)}
+.dock .col{padding-block:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+form{display:flex;gap:8px}
+form input{flex:1;min-width:0;height:48px;padding:0 16px;border-radius:24px;border:1.5px solid var(--bar);background:var(--bg)}
+form button{flex:none;height:48px;border-radius:24px;border:1.5px solid var(--bar);background:none;padding:0 14px}
+form .go{width:48px;padding:0;background:var(--leaf);border-color:var(--leaf);color:var(--onleaf);display:grid;place-items:center}
+.foot{color:var(--soft);font-size:14px;line-height:1.35}
+dialog{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0;width:min(620px,calc(100vw - 24px));max-height:min(720px,86dvh)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dh{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:19px;font-weight:600}
+.dh button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:none}
+.list{padding:14px 16px 18px;display:grid;gap:8px}
+.list h3{font-size:16px;font-weight:600;margin-top:8px}
+.list button{border-radius:14px;border-color:var(--line);color:var(--ink);width:100%}
+@media (min-width:560px){.w svg.scene{max-height:200px}.two{grid-template-columns:1fr 1fr}.season .say{min-height:150px}}
+@media (prefers-reduced-motion:no-preference){.it,.me{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="col">
+  <h1>Tree guarantee answers</h1>
+  <p>From Peaceful Valley's own pages, on weekends too</p>
+</div></header>
+<main class="scroll" id="scroll" tabindex="-1"><div class="col log" id="log" role="log" aria-label="Conversation"></div></main>
+<div class="dock"><div class="col">
+  <form id="form">
+    <button type="button" id="all">Questions</button>
+    <input id="ask" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about a tree" aria-label="Your question">
+    <button class="go" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+  </form>
+  <p class="foot">An independent sample by Gabor Berenyi, not the shop's own page. Answers checked by hand on December 26, 2026. This isn't a live AI.</p>
+</div></div>
+</div>
+<dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st">All 14 questions</h2><button type="button" id="shut">Close</button></div><div class="list" id="list"></div></dialog>
+<script>
+const P={
+  terms:['Dormant Plants & Trees: Terms & Information','https://www.groworganic.com/pages/bareroot-tree-terms'],
+  service:['Customer Service','https://www.groworganic.com/pages/customer-service'],
+  ship:['Shipping Policy','https://www.groworganic.com/pages/shipping-policy'],
+  guide:['Bare Root Tree Care guide','https://www.groworganic.com/blogs/articles/how-to-grow-fruit-nut-trees-a-growing-guide'],
+  list:['Planting-Day Checklist','https://www.groworganic.com/blogs/articles/planting-your-bare-root-fruit-nut-trees']};
+const link=k=>`<a href="${P[k][1]}" target="_blank" rel="noopener noreferrer">${P[k][0]}</a>`;
+const src=ks=>`<p class="src">From ${ks.map(link).join(' and ')}</p>`;
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild;};
+const $=id=>document.getElementById(id);
+const cover=/cover|guarantee|warrant|claim|leaf|leaves|refund|dead|died|die\b/;
+
+// k: ok = one clear answer, x = the shop's pages disagree, p = goes to a person.
+// m: every pattern must match. The first question that matches wins, so narrow ones come first.
+const Q=[
+ {id:'hawaii',k:'ok',q:'Can you ship a bare root tree to Hawaii?',m:[/hawaii|alaska|puerto rico|\bguam\b|virgin islands/],a:`<p>No. Bare root trees can't go to Hawaii, Alaska, Puerto Rico, Guam or the U.S. Virgin Islands.</p><p>This one is easy to get wrong, because the Shipping Policy opens by saying the shop ships to all 50 states. That's true of other products.</p>`,s:['terms','ship'],n:['ship','when']},
+ {id:'garlic',k:'ok',q:"More than half my garlic didn't come up. Can I claim?",m:[/garlic/,/come up|came up|sprout|germinat|claim|guarantee|cover|refund|credit|didn.?t|never|not |grow/],a:`<p>Yes, if you bought it from the shop and planted it by November 15. Send the claim within 45 days of delivery or by December 31, whichever comes first.</p><p>An approved claim is store credit for the garlic, without shipping.</p>`,s:['service'],n:['money','lemon']},
+ {id:'cancel',k:'p',q:'Can you cancel my order?',m:[/cancel|(change|edit|update|fix|wrong).*(order|address)|(order|address).*(change|edit|update|wrong)/],a:`<p>A person has to do this. A live assistant would ask for the order number and pass it to the help desk right away, because an order can't be changed once it's prepared for shipping.</p><p>It would also say that nothing is cancelled until the shop confirms it.</p>`,s:['service'],n:['when','money']},
+ {id:'spray',k:'p',q:'What should I spray on my peach tree for leaf curl?',m:[/spray|leaf curl|pesticide|fungicide|insecticide|aphid|\bpests?\b|fungus|blight/],a:`<p>A person should take this one. The shop's customer service page carries a notice about pesticide recommendations, so an assistant shouldn't choose a product for anyone.</p><p>It would take down the tree, the symptoms and a photo, and hand them to the help desk.</p>`,s:['service'],n:['leaves','feed']},
+ {id:'feed',k:'x',q:'Do I put fertilizer in the planting hole?',m:[/fertili[sz]|compost|nitrogen|starter mix|\bfeed\b/],a:`<p>Two of the shop's pages say different things. On one point they agree: keep strong nitrogen away from a tree you've just planted.</p>`,two:[['Yes, mix a starter fertilizer into the soil as you plant','terms'],['Not as a routine, just use the soil you dug out','list']],after:`<p>Someone at the shop has to pick one before any assistant answers this.</p>`,n:['soak','cold']},
+ {id:'soak',k:'x',q:'How long should I soak the roots before planting?',m:[/soak|bucket|roots.*water|water.*roots/],a:`<p>The shop's pages give two answers, so an assistant could tell two customers different things.</p>`,two:[['Overnight','terms'],['About one to four hours, and not much longer','guide']],after:`<p>Someone at the shop has to pick one before any assistant answers this.</p>`,n:['feed','cold']},
+ {id:'ship',k:'ok',q:"I'm buying three potted plants and three bare root trees. Is shipping free?",m:[/free.*(ship|deliver)|(ship|deliver).*(free|cost|price|fee|rate|much|charge)|(cost|price|fee|rate|much|charge).*(ship|deliver)/],a:`<p>No. You need six from the same group, and the two groups don't add up. Try your own numbers.</p>`,w:wShip,s:['ship'],n:['when','hawaii']},
+ {id:'when',k:'ok',q:'When will my bare root trees ship?',m:[/when.*(ship|arriv|deliver|come|get my)|(ship|deliver|arriv).*(when|date|time|soon)|season start/],a:`<p>The season starts in January. Warmer growing zones go first, and weather can move the dates.</p><p>The product page has the closest thing to a date for your tree.</p>`,s:['ship','terms'],n:['ship','cold']},
+ {id:'lemon',k:'ok',q:'Is my potted lemon tree covered by the leaf-out guarantee?',m:[/lemon|citrus|orange|\blimes?\b|avocado|olive|evergreen/,cover],a:`<p>No. Trees sold in pots aren't covered by it, and neither are evergreens such as citrus, avocado and olive.</p><p>Potted trees do have the 3-day arrival guarantee.</p>`,s:['terms','service'],n:['pot','broken']},
+ {id:'broken',k:'ok',q:'My tree arrived with broken roots. What now?',m:[/broke|damag|crush|snapp|bad shape|crack/],a:`<p>Email the help desk within 3 days of delivery, with these four photos. Tap each one when you have it.</p>`,w:wPhotos,after:`<p>If the claim is approved, you get the price of the tree back, without shipping, or a replacement if one is available. Wait for their reply before you prune. A small broken side branch usually doesn't count.</p>`,s:['terms'],n:['leaves','money']},
+ {id:'cold',k:'ok',q:"It's late March and my ground is still frozen. Do I lose the guarantee?",m:[/froze|freez|frost|snow|ground.*(hard|ice|icy)|heel/],a:`<p>Contact customer service before April 1. Trees have to be in the ground by then, and they ask to hear from you first if frozen soil gets in the way.</p><p>Until you can dig, keep the roots moist in soil or sand. This is the temperature to aim for.</p>`,w:wCold,s:['terms'],n:['pot','soak']},
+ {id:'pot',k:'ok',q:"I put my tree in a pot for now. Am I still covered?",m:[/\bpot(s|ted|ting)?\b|container/,/tree|cover|guarantee|plant|for now|keep/],a:`<p>Only if you move it into the ground in time.</p>`,w:wPot,s:['terms'],n:['leaves','lemon']},
+ {id:'money',k:'ok',q:'If my tree never leafs out, do I get my money back?',m:[/refund|money back|store credit|reimburse/],a:`<p>You get store credit, not a refund. It covers the price of the tree without shipping, works once, and expires a year after it's issued.</p><p>A tree that arrives in bad shape is different: that one is a refund, if you report it within 3 days.</p>`,s:['terms'],n:['leaves','broken']},
+ {id:'leaves',k:'ok',q:'My bare root tree has no leaves. What should I do?',m:[/((\bno\b|\bnot\b|without|never|n.t\b|\bstill\b|\bany\b|\bzero\b).*(leaf|leaves|\bbuds?\b|budd|sprout|grow))|\bdead\b|\bdying\b|dormant|scratch|deadline|claim date|last day|leaf.?out/],a:`<p>That depends on the date, so try a few.</p>`,w:wSeason,s:['terms'],n:['money','pot','soak']}];
+const by=id=>Q.find(q=>q.id===id);
+
+/* ---------- dates ---------- */
+const Y=2027,DAY=864e5,D0=Date.UTC(Y,2,22),LAST=91;
+const M={plant:Date.UTC(Y,3,1),leaf:Date.UTC(Y,4,15),reach:Date.UTC(Y,5,1),end:Date.UTC(Y,5,15)};
+const f=(t,m)=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:m,day:'numeric'}).format(t);
+const long=t=>f(t,'long'),short=t=>f(t,'short');
+const days=n=>n===1?'1 day':`${n} days`;
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function findDate(s){
+  let m=s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d{1,2})\b/),mo,d;
+  if(m){mo=MON.indexOf(m[1]);d=+m[2];}
+  else if(m=s.match(/\b(\d{1,2})(?:st|nd|rd|th)?(?: of)? (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/)){mo=MON.indexOf(m[2]);d=+m[1];}
+  else if(m=s.match(/\b(\d{1,2})\/(\d{1,2})\b/)){mo=+m[1]-1;d=+m[2];}
+  if(!m)return null;
+  const t=Date.UTC(Y,mo,d),c=new Date(t);
+  return c.getUTCMonth()===mo&&c.getUTCDate()===d?t:null;
+}
+function answer(t){
+  if(t<M.plant)return ["Get it in the ground by April 1",`<p>It's too early to expect leaves. What counts now is planting: you have until April 1 to have the tree in the ground and stay covered.</p><p>If the soil is frozen, contact customer service before that date.</p>`];
+  if(t<M.leaf)return ["Give it time until May 15",`<p>Scratch the bark lightly. Green underneath means the tree is alive and still waking up, so check its water, sun and warmth.</p><p>If it's brown underneath, email the help desk now. If there are still no leaves on May 15, email them then.</p>`];
+  if(t<=M.reach)return [t<M.reach?`Contact the help desk now, by June 1 at the latest`:'Contact the help desk today',`<p>Send your order number, the tree's name and how many are affected. Add a close-up of the scratch test first, then a photo of the whole tree in the ground.</p><p>Leave the tree planted. They'll tell you if they need to see the roots. Everything has to be in by June 15.</p>`];
+  if(t<=M.end)return [t<M.end?`Send everything now. You have ${days((M.end-t)/DAY)} left`:'Today is the last day. Send everything now',`<p>June 1 was the date to get in touch, but claims are accepted through June 15. Send the order number, the tree's name, how many are affected, a close-up of the scratch test and a photo of the whole tree.</p><p>Don't dig it up unless they ask.</p>`];
+  return ["The claim date has passed",`<p>Claims had to arrive by June 15, and the shop says later ones are denied. An assistant shouldn't promise an exception.</p><p>It can still offer to pass the question to the help desk, which can say whether the tree is worth keeping.</p>`];
+}
+
+/* ---------- drawing ---------- */
+function branch(x,y,a,l,w,o){const X=x+Math.cos(a)*l,Z=y+Math.sin(a)*l;o.push([x,y,X,Z,w]);if(l>15){branch(X,Z,a-.42,l*.7,w*.66,o);branch(X,Z,a+.36,l*.74,w*.66,o);}else o.tips.push([X,Z]);return o;}
+function tree(x,y,s,green){
+  const o=branch(x,y,-Math.PI/2+(green==null?-.02:.03),36*s,6*s,Object.assign([],{tips:[]}));
+  return `<g stroke="var(--wood)" stroke-linecap="round">${o.map(([a,b,c,d,w])=>`<line x1="${a.toFixed(1)}" y1="${b.toFixed(1)}" x2="${c.toFixed(1)}" y2="${d.toFixed(1)}" stroke-width="${Math.max(1.2,w).toFixed(1)}"/>`).join('')}</g>`+(green>0?`<g fill="light-dark(#5d9a3c,#79b558)">${o.tips.map(([a,b],i)=>`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${(green*(8+i%4*1.6)*s).toFixed(1)}" opacity=".85"/>`).join('')}</g>`:'');
+}
+function root(x,y,a,l,w){const X=x+Math.cos(a)*l,Z=y+Math.sin(a)*l;return `<path d="M${x} ${y}Q${((x+X)/2).toFixed(1)} ${((y+Z)/2+5).toFixed(1)} ${X.toFixed(1)} ${Z.toFixed(1)}" stroke-width="${w.toFixed(1)}"/>`+(l>16?root(+X.toFixed(1),+Z.toFixed(1),a+.3,l*.55,w*.6)+root(+X.toFixed(1),+Z.toFixed(1),a-.25,l*.6,w*.6):'');}
+const roots=(x,y,l,w=3.4)=>`<g stroke="var(--root)" fill="none" stroke-linecap="round">${[.35,.95,1.55,2.15,2.75].map(a=>root(x,y,a,l,w)).join('')}</g>`;
+const back=(p,ground)=>`<rect width="560" height="210" fill="var(--air)"/><circle cx="${(60+p*440).toFixed(0)}" cy="${(80-Math.sin(p*Math.PI)*18).toFixed(0)}" r="19" fill="light-dark(#f5c84c,#d9b04a)"/><path d="M0 128q90-34 190-12t200-6 170 10v40H0z" fill="light-dark(#b9cdb0,#2c4030)"/><rect y="150" width="560" height="60" fill="var(--soil)"/><rect y="148" width="560" height="7" fill="${ground||'var(--grass)'}"/>`;
+
+/* ---------- widgets that sit inside a reply ---------- */
+let uid=0;
+function wSeason(o={}){
+  const id='s'+(++uid),pos=t=>((t-D0)/DAY/LAST).toFixed(4);
+  const w=el(`<section class="w season" aria-label="Answer by date"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
+   <div class="when"><label for="${id}">Asked on</label><output for="${id}"></output></div>
+   <div class="track"><input type="range" id="${id}" min="0" max="${LAST}"><div class="marks">${['plant','leaf','reach','end'].map(k=>`<button type="button" data-d="${(M[k]-D0)/DAY}" style="left:calc(15px + (100% - 30px)*${pos(M[k])})" aria-label="Go to ${long(M[k])}">${short(M[k])}</button>`).join('')}</div></div>
+   <div class="say" aria-live="polite"></div></div></section>`);
+  const r=w.querySelector('input'),say=w.querySelector('.say');
+  const draw=()=>{const d=+r.value,t=D0+d*DAY,p=d/LAST,g=Math.min(1,Math.max(0,(p-.35)/.35)),[h,b]=answer(t);
+    w.querySelector('output').textContent=long(t);r.setAttribute('aria-valuetext',long(t));
+    say.innerHTML=`<h3>${h}</h3>${b}`;
+    // The gardener's tree stays bare; the neighbours leaf out as spring goes on.
+    w.querySelector('svg').innerHTML=back(p)+tree(92,150,.9,g)+tree(470,150,.98,g)+tree(280,150,1.05,null)+roots(280,154,24);};
+  r.value=o.d??59;r.oninput=draw;
+  w.querySelector('.marks').onclick=e=>{const b=e.target.closest('button');if(b){r.value=b.dataset.d;draw();}};
+  draw();return w;
+}
+function wShip(){
+  const n={b:3,p:3},rows=[['b','Bare root trees',29.99],['p','Potted plants',19.99]];
+  const w=el(`<section class="w" aria-label="Shipping by group"><div class="in">${rows.map(([k,l])=>`<div class="row" data-k="${k}"><b>${l}</b><div class="step"><button type="button" data-s="-1" aria-label="One fewer: ${l}">&minus;</button><output aria-live="off"></output><button type="button" data-s="1" aria-label="One more: ${l}">+</button></div><p aria-live="polite"></p></div>`).join('')}<p class="src">For plants that qualify, by FedEx or UPS, in the lower 48 states.</p></div></section>`);
+  const draw=()=>rows.forEach(([k,l,c])=>{const r=w.querySelector(`[data-k=${k}]`),v=n[k];r.querySelector('output').textContent=v;
+    r.querySelector('[data-s="-1"]').disabled=!v;
+    r.querySelector('p').innerHTML=!v?'None in the order':v>=6?'<b>Ships free</b>':`<b>$${c} to ship.</b> ${6-v} more and it's free`;});
+  w.onclick=e=>{const b=e.target.closest('[data-s]');if(b){const k=b.closest('.row').dataset.k;n[k]=Math.min(20,Math.max(0,n[k]+ +b.dataset.s));draw();}};
+  draw();return w;
+}
+function wPhotos(){
+  const I={Box:'<path d="M6 15 23 8l17 7v18l-17 7-17-7z" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M6 15l17 7 17-7M23 22v18" fill="none" stroke="var(--wood)" stroke-width="2"/>',
+   Packing:'<rect x="6" y="12" width="34" height="26" rx="3" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M10 26q4-9 8-2t7-3 6 3 5-1v11H10z" fill="light-dark(#f4ead8,#d8c8ab)"/>',
+   Tree:`<g transform="translate(-4.5 3) scale(.27)">${tree(102,150,1.05,null)}</g>`,
+   Roots:`<path d="M23 4v14" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><g transform="translate(23 18) scale(.62)">${roots(0,0,24,5)}</g>`};
+  const w=el(`<section class="w" aria-label="Photos to send"><div class="in"><div class="shots">${Object.keys(I).map(k=>`<button type="button" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${I[k]}</svg>${k}</button>`).join('')}</div><p aria-live="polite"></p></div></section>`);
+  const draw=()=>{const n=w.querySelectorAll('[aria-pressed=true]').length;w.querySelector('p').innerHTML=n<4?`${n} of 4 photos ready`:'<b>All four are ready.</b> Email them within 3 days of delivery.';};
+  w.onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw();}};
+  draw();return w;
+}
+function wCold(){
+  const id='t'+(++uid);
+  const w=el(`<section class="w" aria-label="Storage temperature"><svg class="scene" viewBox="0 0 560 150" aria-hidden="true"></svg><div class="in"><div class="when"><label for="${id}">Where the tree waits</label><output for="${id}"></output></div><input type="range" id="${id}" min="20" max="65" value="42"><div class="say" aria-live="polite"></div></div></section>`);
+  const r=w.querySelector('input');
+  r.oninput=()=>{const t=+r.value,ok=t>=38&&t<=45;w.querySelector('output').textContent=t+'°F';r.setAttribute('aria-valuetext',t+' degrees Fahrenheit');
+    w.querySelector('.say').innerHTML=ok?'<h3>Right in the range</h3><p>Between 38 and 45°F the roots stay cold without freezing.</p>':t<38?'<h3>Too cold</h3><p>The shop asks for 38 to 45°F, so the roots don\'t freeze.</p>':'<h3>Too warm</h3><p>The shop asks for 38 to 45°F. Any warmer and the tree can wake up before it\'s planted.</p>';
+    const x=60+(t-20)/45*440,c=ok?'light-dark(#5d9a3c,#79b558)':t<38?'light-dark(#5b93bd,#7fb2d8)':'light-dark(#d08a2e,#e0a24a)';
+    w.querySelector('svg').innerHTML=`<rect width="560" height="150" fill="${t<38?'light-dark(#d9e8f2,#26404f)':t>45?'light-dark(#f8ead2,#4a3a22)':'var(--air)'}"/><g transform="translate(0 -52)">${tree(280,150,.86,t>45?Math.min(.5,(t-45)/36):null)}</g><path d="M214 98h132l-10 46H224z" fill="var(--soil)"/>${roots(280,102,17)}<rect x="60" y="22" width="0" height="0"/>${t<33?[90,150,205,360,420,480].map((a,i)=>`<circle cx="${a}" cy="${34+i*37%90}" r="4" fill="light-dark(#ffffff,#cfe3ef)"/>`).join(''):''}<rect x="490" y="18" width="14" height="96" rx="7" fill="var(--card)" stroke="var(--bar)" stroke-width="2"/><circle cx="497" cy="122" r="14" fill="${c}"/><rect x="493" y="${(108-(t-20)/45*82).toFixed(0)}" width="8" height="${((t-20)/45*82+10).toFixed(0)}" rx="4" fill="${c}"/>`;};
+  r.oninput();return w;
+}
+function wPot(){
+  const w=el(`<section class="w" aria-label="Pot or ground"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in"><div class="seg" role="group" aria-label="Where the tree is"><button type="button" data-v="pot">In a pot</button><button type="button" data-v="soil">In the ground</button></div><div class="say" aria-live="polite"></div></div></section>`);
+  const draw=v=>{w.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+    w.querySelector('svg').innerHTML=v==='pot'?back(.3)+`<g transform="translate(0 -46)">${tree(280,150,.86,null)}</g><path d="M244 104h72l-8 48h-56z" fill="light-dark(#b5613c,#a05a3a)"/><rect x="238" y="98" width="84" height="12" rx="3" fill="light-dark(#c8734b,#b56a47)"/>`:back(.3)+tree(280,150,1.05,null)+roots(280,154,24);
+    w.querySelector('.say').innerHTML=v==='pot'?"<h3>This doesn't count as planted yet</h3><p>A pot is fine for a while, but the guarantee needs the tree in the ground by April 1, or promptly after delivery if it reached you later than that.</p>":"<h3>This counts as planted</h3><p>You're covered if it was in by April 1, or promptly after delivery if the tree came later than that.</p>";};
+  w.onclick=e=>{const b=e.target.closest('[data-v]');if(b)draw(b.dataset.v);};
+  draw('pot');return w;
+}
+
+/* ---------- conversation ---------- */
+const log=$('log'),scroll=$('scroll');
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+const STOP=new Set('the and for with you your what when how can does did its have has was are this that from into out get got put should will before'.split(' '));
+const words=s=>norm(s).split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w));
+const match=s=>Q.find(q=>norm(q.q)===s)||Q.find(q=>q.m.every(r=>r.test(s)));
+function near(s){const ws=words(s).map(w=>w.replace(/(ing|ed|es|s)$/,''));return Q.map(q=>[ws.filter(w=>norm(q.q+' '+q.a).includes(w)).length,q]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);}
+function chips(qs){return el(`<div class="chips" role="group" aria-label="Ask next">${qs.map(q=>`<button type="button" data-q="${q.id}">${q.q}</button>`).join('')}</div>`);}
+function reply(q,text,typed){
+  const it=el('<div class="it"></div>'),add=h=>it.append(el(h)),o={};let note='';
+  if(q.id==='leaves'){const t=findDate(text);if(t!=null){const d=Math.round((t-D0)/DAY);o.d=Math.min(LAST,Math.max(0,d));
+    if(o.d!==d)note=`<p>The slider runs from March 22 to June 21. ${long(t)} gets the same answer as ${long(D0+o.d*DAY)}.</p>`;}}
+  const took=typed&&norm(text)!==norm(q.q)?`<p class="took">Closest checked question: "${q.q}"</p>`:'';
+  const tag=q.k==='x'?'<span class="tag x">The pages disagree</span>':q.k==='p'?'<span class="tag p">Goes to a person</span>':'';
+  const plain=!q.w&&!q.two&&!q.after;
+  add(`<div class="bub">${took}${tag}${q.a}${note}${plain&&q.s?src(q.s):''}</div>`);
+  if(q.w){const w=q.w(o);if(!q.after)w.querySelector('.in').append(el(src(q.s)));it.append(w);}
+  if(q.two)add(`<div class="two">${q.two.map(([b,k])=>`<div><b>${b}</b>${link(k)}</div>`).join('')}</div>`);
+  if(q.after)add(`<div class="bub">${q.after}${q.s?src(q.s):''}</div>`);
+  it.append(chips(q.n.map(by)));return it;
+}
+function unknown(s){
+  const n=near(s),it=el('<div class="it"></div>');
+  it.append(el(`<div class="bub"><p>I don't have a checked answer for that, so I won't guess. This sample only knows 14 questions.</p><p>A live assistant would pass it to the help desk, which is open Monday to Friday. ${n.length?'These are the closest ones I have.':'You could try one of these.'}</p></div>`));
+  it.append(chips(n.length?n:[by('leaves'),by('ship'),by('soak')]));return it;
+}
+function say(text,q,typed){
+  log.querySelectorAll('.chips').forEach(c=>c.remove());
+  const me=el('<div class="me"></div>');me.textContent=text;me.prepend(el('<span class="sr">You asked: </span>'));
+  const it=q?reply(q,norm(text),typed):unknown(norm(text));log.append(me,it);return me;
+}
+function send(text,typed){
+  const s=norm(text);if(!s)return;
+  const me=say(text.trim(),match(s),typed);
+  // Put the question at the top so the whole reply can be read below it.
+  scroll.scrollTo({top:me.offsetTop-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+$('form').onsubmit=e=>{e.preventDefault();const i=$('ask');send(i.value,true);i.value='';if(matchMedia('(pointer:coarse)').matches)i.blur();};
+log.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){send(by(b.dataset.q).q);scroll.focus({preventScroll:true});}});
+$('list').innerHTML=[['ok','One clear answer'],['x',"The shop's pages disagree"],['p','Goes to a person']].map(([k,l])=>`<h3>${l}</h3>`+Q.filter(q=>q.k===k).sort((a,b)=>(b.id==='leaves')-(a.id==='leaves')).map(q=>`<button type="button" data-q="${q.id}">${q.q}</button>`).join('')).join('');
+$('all').onclick=()=>$('sheet').showModal();$('shut').onclick=()=>$('sheet').close();
+$('sheet').onclick=e=>{const b=e.target.closest('[data-q]');if(e.target===$('sheet'))$('sheet').close();if(b){$('sheet').close();send(by(b.dataset.q).q);scroll.focus({preventScroll:true});}};
+log.append(el(`<div class="it"><div class="bub"><p>Ask me about bare root trees. I have 14 checked answers.</p></div></div>`));
+say("It's May 20 and my bare root tree has no leaves. What should I do?",by('leaves'));
+</script>
+</body>
+</html>
