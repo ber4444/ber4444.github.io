@@ -279,12 +279,12 @@ const Q=[
   pot:c=>c.has(/soil/)?{a:p('Yes. Potted plants come in soil, in a pot.'),s:['honey','terms']}:['citrus','ever'].includes(c.k)?{a:p("Not usually. The shop's pages call citrus, avocado and olive evergreen. If it came without leaves, email photos to the help desk within 3 days of delivery."),s:['terms','service']}:{a:p('It can be. Some potted trees arrive asleep and without leaves, depending on the kind and the season.'),s:['potted','fig']}}},
  {id:'broken',q:'It arrived damaged. What now?',n:['branch','leaves'],any:c=>{
   const tree=!c.t||c.t==='tree'||c.t==='pot',limb=c.has(/\bbranch\w*|\blimbs?\b|\btwigs?\b/),root=c.has(/\broots?\b/),top=c.has(/trunk|graft|\btop\b|\bstem\b/),pay=c.has(/refund|money|credit|replace|another|new one/);
-  if(limb&&!root&&!top&&tree)return {...by('branch').any,n:['prune','person']};
+  if(limb&&!root&&!top&&tree)return {...by('branch').any(c),n:['prune','person']};
   const both=root&&top,first=both?'Both are worth reporting. Email the help desk within 3 days of delivery or pickup, with these four photos.':root?(c.has(/broke|snap|crush|crack|damag|rip|shred/)?'Broken roots are worth reporting.':'If the roots look damaged, report it.')+' Email the help desk within 3 days of delivery or pickup, with these four photos.':top?'A damaged trunk, top or graft is worth reporting. Email the help desk within 3 days of delivery or pickup, with these four photos.':'Email the help desk within 3 days of delivery or pickup, with these four photos.';
   if(root&&!top&&c.has(/\bdry\b|dried/)&&!c.has(/smell|mold|mould|black|broke|rot(ten|ted)?\b|mush|slim/)&&(!c.t||c.t==='tree'))return {a:p('Moisten the packing around the roots with a spray bottle, then soak the roots overnight in a bucket of water before you plant.','If they look damaged too, email photos to the help desk within 3 days of delivery.'),s:['terms'],n:['depth','person']};
-  if(pay&&!root&&!top)return {a:p('Yes, if the help desk approves your claim. You get its price back, without shipping, or a replacement if one is available.','Email them within 3 days of delivery or pickup, with these four photos.'),w:'wPhotos'+(c.t&&c.t!=='tree'&&!c.has(/tree/)?':Plant':''),s:['terms'],n:['wait','person']};
-  return {a:p(first),w:'wPhotos'+(c.t&&c.t!=='tree'&&!c.has(/tree/)?':Plant':''),after:p(both?"Wait for their reply before you cut anything.":root?"Wait for their reply before you trim the roots.":top&&'Wait for their reply before you prune it.',`If the claim is approved, you get ${pay?'its price':'the price of the plant'} back, without shipping, or a replacement if one is available.`),s:['terms'],n:!tree?['wait','person']:root||top?['wait','soak']:['branch','wait']};}},
- {id:'branch',q:'Only a side branch broke',n:['broken','prune'],any:{a:p("A small broken side branch usually doesn't count as damage, because you can prune it off.","It's different on a tree with several kinds grafted onto it. If one of those grafts broke, email photos to the help desk within 3 days of delivery."),s:['terms']}},
+  if(pay&&!root&&!top)return {a:p('Yes, if the help desk approves your claim. You get its price back, without shipping, or a replacement if one is available.','Email them within 3 days of delivery or pickup, with these four photos.'),w:'wPhotos',s:['terms'],n:['wait','person']};
+  return {a:p(first),w:'wPhotos',after:p(both?"Wait for their reply before you cut anything.":root?"Wait for their reply before you trim the roots.":top&&'Wait for their reply before you prune it.',`If the claim is approved, you get ${pay?'its price':'the price of the plant'} back, without shipping, or a replacement if one is available.`),s:['terms'],n:!tree?['wait','person']:root||top?['wait','soak']:['branch','wait']};}},
+ {id:'branch',q:'Only a side branch broke',n:['broken','prune'],any:c=>({a:p("A small broken side branch usually doesn't count as damage, because you can prune it off.",(!c.t||c.t==='tree'||c.t==='pot')&&"It's different on a tree with several kinds grafted onto it. If one of those grafts broke, email photos to the help desk within 3 days of delivery."),s:['terms']})},
  {id:'wrong',q:'I got the wrong plant, or one is missing.',n:['broken','track'],any:c=>({k:'p',a:p('Tell the help desk within 3 days of delivery, with photos of the plant and the package.',!c.has(/wrong|instead|not \d|label/)&&'Check first if a second box is still on its way, because bare root and potted plants are packed apart.'),w:'wNote:wrong',s:['ship']})},
  // Planting
  {id:'plantby',q:'When do I have to plant it?',n:['wait','depth'],by:{
@@ -319,7 +319,7 @@ const Q=[
   straw:{a:p('About 1 inch of water a week. Drip watering works best.'),s:['strawgrow']},
   asp:{a:p('About 1 to 2 inches of water a week while it\'s growing.'),s:['asphome','aspgrow']},
   pot:c=>({a:p(c.k==='citrus'?'Water it deeply, then wait until the top of the soil starts to dry.':'Water it deeply once it\'s planted. After that go easy, because too much water can kill a young tree.'),s:[c.k==='citrus'?'citrus':'potguide']})}},
- {id:'gopher',q:'Do I need a gopher basket?',n:['depth','site'],by0:['berry','straw','asp','soft'],any:{a:p("If gophers are active where you live, yes. The wire basket goes in the hole before the tree, and for a young tree it can decide whether it lives.","It isn't complete protection, and wire can crowd the roots."),s:['terms','list']}},
+ {id:'gopher',q:'Do I need a gopher basket?',n:['depth','site'],by0:['berry','straw','asp','soft'],any:{a:p("If gophers are active where you live, yes. The wire basket goes in the hole before the plant, and for a young plant it can decide whether it lives.","It isn't complete protection, and wire can crowd the roots."),s:['terms','list']}},
  {id:'stake',q:'Do I need to stake it?',n:['depth','prune'],by:{
   tree:{a:p("Usually not. Stake it only in a windy spot, or if the roots can't hold it up. Use two poles and loose ties, so the tree can still move a few inches.",'Take them off once it stands by itself.'),s:['terms','myths']},
   berry:c=>c.k==='grape'?{a:p('Yes. Set a stake when you plant, and train the vine onto a trellis or arbor.'),s:['grapes']}:c.k==='cane'?{a:p('Trailing blackberries need a trellis. Put the posts in before you plant.'),s:['berryplant','cane']}:c.k==='blue'?null:{a:p('Grapes, kiwis and trailing blackberries need something to climb. Put it in before you plant.'),s:['berryplant']},
@@ -353,7 +353,7 @@ const Q=[
   tree:{k:'p',a:p("Email the help desk one complete note. Fill this in to see what's still missing."),w:'wNote:claim',s:['terms']},
   berry:{k:'p',a:p("Email the help desk one complete note. Fill this in to see what's still missing."),w:'wNote:claim',s:['terms']},
   straw:c=>softClaim(),asp:c=>softClaim(),soft:c=>softClaim(),
-  pot:{k:'p',a:p('Potted plants are covered for how they arrive. Email the help desk within 3 days of delivery or pickup, with these four photos.'),w:'wPhotos:Plant',s:['service']}}},
+  pot:{k:'p',a:p('Potted plants are covered for how they arrive. Email the help desk within 3 days of delivery or pickup, with these four photos.'),w:'wPhotos',s:['service']}}},
  {id:'money',q:'It never grew leaves. Do I get my money back?',n:['claim','leaves'],by:Object.fromEntries(['tree','berry','straw','asp','soft'].map(t=>[t,{a:p("You get store credit, not a refund, for the price of the plant without shipping. It works once and expires a year after it's issued."),s:['terms']}]).concat([['pot',{a:p('No. Potted plants are covered only for how they arrive, and problems have to be reported within 3 days.'),s:['service']}]]))},
  {id:'credit',q:'How does store credit work?',n:['claim','money'],any:c=>({a:p(c.has(/ship/)&&!c.has(/expire|last|long|good for|run out/)?"No, store credit can't pay for shipping.":c.has(/expire|last|long|good for|run out/)?"It expires one year after it's issued.":"It works once, can't pay for shipping, and expires one year after it's issued."),s:['terms']})},
  {id:'later',q:'It grew leaves, then died. Is it covered?',n:['sick','person'],any:c=>c.t==='pot'?{a:p('No. Potted plants are covered only for how they arrive, not for how they grow later.'),s:['service']}:{a:p("The guarantee is that it wakes up and grows new leaves or shoots. It doesn't promise that the plant stays alive after that, because watering, weather, gophers and disease are out of the shop's hands.",'The help desk makes the final call, so ask them. Claims close on June 15.'),s:['terms']}},
@@ -593,6 +593,7 @@ const NOTES={
   sick:{title:'Plant looks sick',fields:['tree','what'],ask:'What do you see?',miss:'what you see',photos:['Whole plant','Close up'],need:['photo of the whole plant','close-up photo'],end:''},
   person:{title:'Question for a person',fields:['what'],ask:'Your question',miss:'your question',end:''}};
 const NOTE_WORDS={order:['Order number','GROW12345'],tree:['Plant','Fuji apple'],many:['How many','']};
+const EXAMPLE=(pl={})=>({blue:'Blueberry',cane:'Raspberry',grape:'Grape vine'})[pl.kind]||({tree:'Fuji apple',berry:'Blueberry',straw:'Strawberries',asp:'Asparagus',pot:'Potted fig'})[pl.type]||'Name on the label';
 const NOTE_FOOT='This sample sends nothing. In a live chat the note would go straight to the help desk.';
 // v: {order,tree,many,what}, ph: [true,false]. Returns {missing:[...], text}. Show text with textContent, never innerHTML.
 function noteText(kind,v,ph=[]){
@@ -654,6 +655,48 @@ function tree(x,y,s,green){
 }
 function root(x,y,a,l,w){const X=x+Math.cos(a)*l,Z=y+Math.sin(a)*l;return `<path d="M${x} ${y}Q${((x+X)/2).toFixed(1)} ${((y+Z)/2+5).toFixed(1)} ${X.toFixed(1)} ${Z.toFixed(1)}" stroke-width="${w.toFixed(1)}"/>`+(l>16?root(+X.toFixed(1),+Z.toFixed(1),a+.3,l*.55,w*.6)+root(+X.toFixed(1),+Z.toFixed(1),a-.25,l*.6,w*.6):'');}
 const roots=(x,y,l,w=3.4)=>`<g stroke="var(--root)" fill="none" stroke-linecap="round">${[.35,.95,1.55,2.15,2.75].map(a=>root(x,y,a,l,w)).join('')}</g>`;
+/* ---------- a drawing for each kind of plant ----------
+ pl: the plant from readPlant. green: null = asleep, 0 to 1 = leafing out. The foot of the plant is at (x,y). */
+const n1=v=>v.toFixed(1);
+function artOf(pl={}){
+  if(pl.type==='tree'||!pl.type&&pl.tree)return 'tree';
+  if(pl.type==='berry')return {blue:'bush',cane:'cane',grape:'grape'}[pl.kind]||'bush';
+  return {straw:'straw',asp:'asp',soft:'soft',pot:'pot'}[pl.type]||'sprout';
+}
+const LEAFC='light-dark(#5d9a3c,#79b558)';
+const line=(d,w,c='var(--wood)')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${n1(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const leafAt=(x,y,a,l,k=.5)=>`<path d="M0 0Q${n1(l*.5)} ${n1(-l*k)} ${n1(l)} 0Q${n1(l*.5)} ${n1(l*k)} 0 0z" transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(a)})"/>`;
+const dots=(a,r,c)=>`<g fill="${c}">${a.map(([x,y])=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}"/>`).join('')}</g>`;
+function plant(kind,x,y,s,green){
+  const g=green||0,at=h=>`<g transform="translate(${n1(x)} ${n1(y)}) scale(${s})">${h}</g>`,Q=(a,b,c,t)=>[(1-t)*(1-t)*a[0]+2*t*(1-t)*b[0]+t*t*c[0],(1-t)*(1-t)*a[1]+2*t*(1-t)*b[1]+t*t*c[1]];
+  if(kind==='tree')return s<.5?at(`<g transform="scale(.952)">${tree(0,0,1.05,green)}</g>`):tree(x,y,s,green); // small ones are scaled down, so they keep their twigs
+  if(kind==='bush'){ // blueberry: many upright stems from the ground
+    let st='',lv='',b=[];[-34,-23,-11,1,12,24,35].forEach((dx,i)=>{const h=[56,72,84,90,82,70,54][i],A=[dx*.16,0],B=[dx*.3,-h*.55],C=[dx,-h];st+=line(`M${A}Q${B} ${C}`,3.4);
+      [.5,.68,.85].forEach((t,j)=>{const p=Q(A,B,C,t),d=(i+j)%2?1:-1,q=[p[0]+d*(13-j*2),p[1]-13];st+=line(`M${p.map(n1)}L${q.map(n1)}`,1.8);if(g){lv+=leafAt(...q,d>0?-40:-140,17*g,.42)+leafAt(...q,d>0?15:165,15*g,.42)+leafAt(...p,d>0?-150:-30,15*g,.42);if(g>.95&&j<2)b.push([q[0]-3*d,q[1]+5],[q[0]+3*d,q[1]+7]);}});
+      if(g)lv+=leafAt(...C,-90,17*g,.42)+leafAt(...C,-35,15*g,.42)+leafAt(...C,-145,15*g,.42);});
+    return at(st+`<g fill="${LEAFC}">${lv}</g>`+dots(b,3.3,'light-dark(#46589c,#8fa0e0)'));
+  }
+  if(kind==='cane'){ // raspberry and blackberry: tall canes that arch over
+    let st='',lv='',b=[];[-46,-28,-10,10,29,47].forEach((dx,i)=>{const h=[92,112,122,120,108,90][i],A=[dx*.22,0],B=[dx*.4,-h*1.12],C=[dx*1.12,-h*.82];st+=line(`M${A}Q${B} ${C}`,3);
+      [.22,.36,.5,.64,.78,.92].forEach((t,j)=>{const p=Q(A,B,C,t),d=(i+j)%2?1:-1;if(!g)st+=line(`M${p.map(n1)}l${d*4} -4`,1.8);else{lv+=leafAt(...p,d>0?-25:-155,19*g,.4)+leafAt(...p,d>0?20:160,16*g,.4);if(g>.95&&j>3)b.push([p[0]+d*3,p[1]+8]);}});});
+    return at(st+`<g fill="${LEAFC}">${lv}</g>`+dots(b,3.6,'light-dark(#b3304a,#e0607a)'));
+  }
+  if(kind==='grape'){ // a vine on two wires
+    let st=line('M-64 2V-86M64 2V-86',3.4,'var(--soft)')+line('M-64 -52H64M-64 -82H64',1.4,'var(--soft)')+line('M0 0Q-4 -26 1 -50',6.5)+line('M1 -50Q-24 -58 -54 -52M1 -50Q26 -58 54 -52',4),lv='';
+    [-50,-36,-22,-8,8,22,36,50].forEach((dx,i)=>{const h=[24,31,27,33,30,34,26,29][i],q=[dx+(i%2?4:-4),-54-h];st+=line(`M${dx} -54Q${dx+(i%2?-5:5)} ${n1(-54-h*.5)} ${q}`,2);if(g)[[q[0],q[1]],[dx,-54-h*.45],[dx+4,-56],[dx-5,-44]].forEach(([a,b],j)=>{lv+=`<circle cx="${n1(a)}" cy="${n1(b)}" r="${n1((8.5-j*.6)*g)}" opacity=".88"/>`;});});
+    return at(st+`<g fill="${LEAFC}">${lv}</g>`);
+  }
+  if(kind==='straw'){ // a low crown
+    const st=[-62,-38,-14,12,36,60].map((a,i)=>{const r=a*Math.PI/180,h=[34,42,48,48,42,34][i],q=[Math.sin(r)*h,-Math.cos(r)*h];return line(`M0 -3Q${n1(q[0]*.3)} ${n1(q[1]*.8)} ${q.map(n1)}`,2,'light-dark(#7da05c,#8fbf6d)')+`<g fill="${LEAFC}">${[-55,0,55].map(d=>leafAt(...q,a-90+d,17,.6)).join('')}</g>`;}).join('');
+    return at(st+`<ellipse cy="-3" rx="7" ry="6" fill="var(--wood)"/>`+[[-22,-8],[20,-6]].map(([a,b])=>`<path d="M${a} ${b}q-8 -9 0 -9t0 9z" transform="translate(${a} ${b}) scale(1.5) translate(${-a} ${-b})" fill="light-dark(#c8313d,#ee6a70)"/>`).join(''));
+  }
+  if(kind==='asp')return at([[-20,46],[-9,62],[3,72],[14,56],[24,40]].map(([dx,h])=>line(`M${n1(dx*.8)} 0L${dx} ${-h}`,7,LEAFC)+line(`M${dx-2} ${-h*.45}l4 -5M${dx-2} ${-h*.7}l4 -5`,1.6,'var(--wood)')).join(''));
+  if(kind==='soft')return at(`<g fill="${LEAFC}">`+[-70,-48,-26,-6,14,34,54,72].map((a,i)=>leafAt(0,0,a-90,[38,48,54,60,58,52,46,36][i],.2)).join('')+'</g>');
+  if(kind==='pot')return at(`<g transform="translate(0 -44)">${line('M0 0Q3 -22 0 -46M0 -24L-15 -40M0 -30L15 -48',3.4)}<g fill="${LEAFC}">${[[0,-58,15],[-17,-46,12],[17,-55,12],[-7,-68,10],[10,-70,10]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" opacity=".9"/>`).join('')}</g></g><path d="M-22 -40h44l-6 40h-32z" fill="light-dark(#b5613c,#a05a3a)"/><rect x="-26" y="-46" width="52" height="10" rx="3" fill="light-dark(#c8734b,#b56a47)"/>`);
+  return at(line('M0 0Q-2 -20 0 -38',3.4,LEAFC)+`<g fill="${LEAFC}">${leafAt(0,-36,-35,30,.55)+leafAt(0,-30,-150,27,.55)}</g>`); // no plant named yet: a seedling
+}
+const TALL={tree:98,bush:103,cane:104,grape:88,straw:60,asp:73,soft:60,pot:126,sprout:57};
+const plantIcon=(kind,ground)=>{const k=(ground?33:37)/TALL[kind]*({grape:.86,straw:.8}[kind]||1);return plant(kind,23,ground?38:42,+k.toFixed(3),['tree','bush','cane','grape'].includes(kind)?null:1)+(ground?'<path d="M4 41h38" stroke="var(--soil)" stroke-width="5" stroke-linecap="round"/>':'');};
 const back=(p,ground)=>`<rect width="560" height="210" fill="var(--air)"/><circle cx="${(60+p*472).toFixed(0)}" cy="${(80-Math.sin(p*Math.PI)*18).toFixed(0)}" r="19" fill="light-dark(#f5c84c,#d9b04a)"/><path d="M0 128q90-34 190-12t200-6 170 10v40H0z" fill="light-dark(#b9cdb0,#2c4030)"/><rect y="150" width="560" height="60" fill="var(--soil)"/><rect y="148" width="560" height="7" fill="${ground||'var(--grass)'}"/>`;
 
 /* ---------- widgets that sit inside a reply: (argument, typed text, options) ---------- */
@@ -666,7 +709,7 @@ const seg4=(a,l)=>`<div class="seg four" role="group" aria-label="${l}">${a.map(
 const press=(w,i)=>w.querySelectorAll('.four [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
 const sky=()=>back(.35).replace(/<circle[^>]*>/,'');
 function wSeason(arg,text,o={}){
-  const id='s'+(++uid),pos=t=>((t-D0)/DAY/LAST).toFixed(4);
+  const k=o.pl?artOf(o.pl):'tree',z=k==='tree'?1:.92,id='s'+(++uid),pos=t=>((t-D0)/DAY/LAST).toFixed(4);
  const word=x=>arg==='plant'?x.replace(/\btree's\b/g,"plant's").replace(/\btree\b/g,'plant'):x;
   const w=el(`<section class="w season" aria-label="Answer by date"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
    <div class="when"><label for="${id}">Asked on</label><output for="${id}"></output></div>
@@ -677,7 +720,7 @@ function wSeason(arg,text,o={}){
     w.querySelector('output').textContent=long(t);r.setAttribute('aria-valuetext',long(t));
     say.innerHTML=word(`<h3>${h}</h3>${b}`);
     // The gardener's tree stays bare; the neighbours leaf out as spring goes on.
-    w.querySelector('svg').innerHTML=back(p)+tree(92,150,.9,g)+tree(470,150,.98,g)+tree(280,150,1.05,null)+roots(280,154,24);};
+    w.querySelector('svg').innerHTML=back(p)+plant(k,92,150,.9*z,g)+plant(k,470,150,.98*z,g)+plant(k,280,150,1.05*z,null)+roots(280,154,k==='tree'?24:20);};
   r.value=o.d??59;r.oninput=draw;
   w.querySelector('.marks').onclick=e=>{const b=e.target.closest('button');if(b){r.value=b.dataset.d;draw();}};
   draw();return w;
@@ -691,24 +734,26 @@ function wShip(arg,text,o={}){
   w.onclick=e=>{const b=e.target.closest('[data-s]');if(b){const k=b.closest('.row').dataset.k;n[k]=Math.min(20,Math.max(0,n[k]+ +b.dataset.s));draw();}};
   draw();return w;
 }
-function wPhotos(arg){
+function wPhotos(arg,text,o={}){
+  const k=artOf(o.pl),isTree=k==='tree'||k==='pot'&&/\btrees?\b|\bfigs?\b/.test(fix(text||''));
   const I={Box:'<path d="M6 15 23 8l17 7v18l-17 7-17-7z" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M6 15l17 7 17-7M23 22v18" fill="none" stroke="var(--wood)" stroke-width="2"/>',
    Packing:'<rect x="6" y="12" width="34" height="26" rx="3" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M10 26q4-9 8-2t7-3 6 3 5-1v11H10z" fill="light-dark(#f4ead8,#d8c8ab)"/>',
-   Tree:`<g transform="translate(-4.5 3) scale(.27)">${tree(102,150,1.05,null)}</g>`,
+   Plant:plantIcon(k),
    Roots:`<path d="M23 4v14" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><g transform="translate(23 18) scale(.62)">${roots(0,0,24,5)}</g>`};
-  const w=el(`<section class="w" aria-label="Photos to send"><div class="in"><div class="shots">${Object.keys(I).map(k=>`<button type="button" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${I[k]}</svg>${k==='Tree'&&arg||k}</button>`).join('')}</div><p aria-live="polite"></p></div></section>`);
+  const w=el(`<section class="w" aria-label="Photos to send"><div class="in"><div class="shots">${Object.keys(I).map(k=>`<button type="button" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${I[k]}</svg>${k==='Plant'&&isTree?'Tree':k}</button>`).join('')}</div><p aria-live="polite"></p></div></section>`);
   const draw=()=>{const n=w.querySelectorAll('[aria-pressed=true]').length;w.querySelector('p').innerHTML=n<4?`${n} of 4 photos ready`:'<b>All four are ready.</b> Email them within 3 days of delivery.';};
   w.onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw();}};
   draw();return w;
 }
-function wCold(){
+function wCold(arg,text,o={}){
+  const k=artOf(o.pl||{type:'tree'});
   const id='t'+(++uid);
   const w=el(`<section class="w" aria-label="Storage temperature"><svg class="scene" viewBox="0 0 560 150" aria-hidden="true"></svg><div class="in"><div class="when"><label for="${id}">Where it waits</label><output for="${id}"></output></div><input type="range" id="${id}" min="20" max="65" value="42"><div class="say" aria-live="polite"></div></div></section>`);
   const r=w.querySelector('input');
   r.oninput=()=>{const t=+r.value,ok=t>=38&&t<=45;w.querySelector('output').textContent=t+'°F';r.setAttribute('aria-valuetext',t+' degrees Fahrenheit');
     w.querySelector('.say').innerHTML=ok?'<h3>Right in the range</h3><p>Between 38 and 45°F the roots stay cold without freezing.</p>':t<38?'<h3>Too cold</h3><p>The shop asks for 38 to 45°F, so the roots don\'t freeze.</p>':'<h3>Too warm</h3><p>The shop asks for 38 to 45°F. Any warmer and it can wake up before it\'s planted.</p>';
     const x=60+(t-20)/45*440,c=ok?'light-dark(#5d9a3c,#79b558)':t<38?'light-dark(#5b93bd,#7fb2d8)':'light-dark(#d08a2e,#e0a24a)';
-    w.querySelector('svg').innerHTML=`<rect width="560" height="150" fill="${t<38?'light-dark(#d9e8f2,#26404f)':t>45?'light-dark(#f8ead2,#4a3a22)':'var(--air)'}"/><g transform="translate(0 -52)">${tree(280,150,.86,t>45?Math.min(.5,(t-45)/36):null)}</g><path d="M214 98h132l-10 46H224z" fill="var(--soil)"/>${roots(280,102,17)}<rect x="60" y="22" width="0" height="0"/>${t<33?[90,150,205,360,420,480].map((a,i)=>`<circle cx="${a}" cy="${34+i*37%90}" r="4" fill="light-dark(#ffffff,#cfe3ef)"/>`).join(''):''}<rect x="490" y="18" width="14" height="96" rx="7" fill="var(--card)" stroke="var(--bar)" stroke-width="2"/><circle cx="497" cy="122" r="14" fill="${c}"/><rect x="493" y="${(108-(t-20)/45*82).toFixed(0)}" width="8" height="${((t-20)/45*82+10).toFixed(0)}" rx="4" fill="${c}"/>`;};
+    w.querySelector('svg').innerHTML=`<rect width="560" height="150" fill="${t<38?'light-dark(#d9e8f2,#26404f)':t>45?'light-dark(#f8ead2,#4a3a22)':'var(--air)'}"/><g transform="translate(0 -52)">${plant(k,280,150,k==='tree'?.86:.82,t>45?Math.min(.5,(t-45)/36):null)}</g><path d="M214 98h132l-10 46H224z" fill="var(--soil)"/>${roots(280,102,17)}<rect x="60" y="22" width="0" height="0"/>${t<33?[90,150,205,360,420,480].map((a,i)=>`<circle cx="${a}" cy="${34+i*37%90}" r="4" fill="light-dark(#ffffff,#cfe3ef)"/>`).join(''):''}<rect x="490" y="18" width="14" height="96" rx="7" fill="var(--card)" stroke="var(--bar)" stroke-width="2"/><circle cx="497" cy="122" r="14" fill="${c}"/><rect x="493" y="${(108-(t-20)/45*82).toFixed(0)}" width="8" height="${((t-20)/45*82+10).toFixed(0)}" rx="4" fill="${c}"/>`;};
   r.oninput();return w;
 }
 function wPot(){
@@ -751,7 +796,6 @@ const ICON={
   'Close up of the problem':'',
   'Close up':`<path d="${leafShape}" fill="light-dark(#5d9a3c,#79b558)"/><path d="M7 40 28 18" stroke="var(--card)" stroke-width="1.800"/><g fill="light-dark(#8a5a1c,#4a2f0e)"><circle cx="20" cy="18" r="2.600"/><circle cx="29" cy="27" r="2.200"/><circle cx="31" cy="14" r="1.800"/></g>`};
 ICON['Close up of the problem']=ICON['Close up'];
-const treeIcon=ground=>`<g transform="translate(-11.700 ${ground?-10:-8}) scale(.34)">${tree(102,150,1.05,null)}</g>${ground?'<path d="M4 41h38" stroke="var(--soil)" stroke-width="5" stroke-linecap="round"/>':''}`;
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 function wNote(kind,text,o={}){
   const c=NOTES[kind],id='n'+(++uid),v={order:'',tree:'',many:1,what:''},ph=(c.photos||[]).map(()=>false);
@@ -761,8 +805,8 @@ function wNote(kind,text,o={}){
   if(kind==='person'&&o.prev)v.what=o.prev.slice(0,300);
   const field=k=>k==='what'?`<div class="fld wide"><label for="${id}what">${c.ask}</label><textarea id="${id}what" data-k="what" rows="3" maxlength="300"></textarea></div>`
     :k==='many'?`<div class="fld wide many"><b id="${id}many">How many</b><div class="step" role="group" aria-labelledby="${id}many"><button type="button" data-s="-1" aria-label="One fewer">&minus;</button><output></output><button type="button" data-s="1" aria-label="One more">+</button></div></div>`
-    :`<div class="fld${c.fields.length>2?'':' wide'}"><label for="${id+k}">${NOTE_WORDS[k][0]}</label><input type="text" id="${id+k}" data-k="${k}" maxlength="60" autocomplete="off" placeholder="${NOTE_WORDS[k][1]}"></div>`;
-  const w=el(`<section class="w note" aria-label="${c.title}"><div class="in"><div class="flds">${c.fields.map(field).join('')}</div>${c.photos?`<div class="shots duo" role="group" aria-label="Photos you have">${c.photos.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${ICON[p]||treeIcon(/ground/.test(p))}</svg><span>${p}</span></button>`).join('')}</div>`:''}
+    :`<div class="fld${c.fields.length>2?'':' wide'}"><label for="${id+k}">${NOTE_WORDS[k][0]}</label><input type="text" id="${id+k}" data-k="${k}" maxlength="60" autocomplete="off" placeholder="${k==='tree'?EXAMPLE(o.pl):NOTE_WORDS[k][1]}"></div>`;
+  const w=el(`<section class="w note" aria-label="${c.title}"><div class="in"><div class="flds">${c.fields.map(field).join('')}</div>${c.photos?`<div class="shots duo" role="group" aria-label="Photos you have">${c.photos.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${ICON[p]||plantIcon(artOf(o.pl),/ground/.test(p))}</svg><span>${p}</span></button>`).join('')}</div>`:''}
    <div class="say"><h3 aria-live="polite"></h3><div class="gets"><b>The help desk gets</b><p class="txt"></p></div><button type="button" class="copy"><span aria-live="polite">Copy the note</span></button><p class="src">${NOTE_FOOT}</p></div>${kind==='claim'?calLink():''}</div></section>`);
   const out=w.querySelector('.txt'),btn=w.querySelector('.copy span');
   const draw=()=>{const t=noteText(kind,v,ph);w.querySelector('h3').textContent=t.missing.length?'Still missing: '+list(t.missing):'Ready to send';out.textContent=t.text;
@@ -823,8 +867,8 @@ function entry(q,pl,text){
   if(pl.both&&q.both)return q.both;
   const v=q.any??q.by[c.t];return typeof v==='function'?v(c):v??null;
 }
-function part(it,q,a,text,typed,second){
-  const add=h=>it.append(el(h)),o={typed,prev};let main=(a.a||'').replace('{OPEN}',openLine()),s=a.s;
+function part(it,q,a,text,typed,second,pl={}){
+  const add=h=>it.append(el(h)),o={typed,prev,pl};let main=(a.a||'').replace('{OPEN}',openLine()),s=a.s;
   if(a.w?.startsWith('wSeason')){const l=leafStart(text);main=l.main;o.d=l.d;if(a.w.endsWith(':plant'))main=main.replace(/\btree\b/g,'plant');}
   if(q.id==='partner'&&a===q.by.tree){const p=partnerAnswer(text);if(p){main=p.a;s=[p.src,'pollen'];}}
   const tag=a.two?'<span class="tag x">The shop\'s pages differ</span>':a.k==='p'?'<span class="tag p">Goes to a person</span>':'';
@@ -843,7 +887,7 @@ function reply(ids,text,typed,pl={},kept){
   const it=el('<div class="it"></div>'),next=[];state.last=ids.at(-1);
   if(kept&&ids.some(i=>by(i).by))it.append(el(`<p class="kept">${pl.name} <button type="button" data-change="${ids.join()}">Change</button></p>`));
   ids.forEach((id,i)=>{const q=by(id),a=entry(q,pl,text);
-    if(a){part(it,q,a,text,typed,i>0);next.push(a.n||q.n);}
+    if(a){part(it,q,a,text,typed,i>0,pl);next.push(a.n||q.n);}
     else{listIt(text);it.append(el(`<div class="bub"><p>${i?`You also asked: ${q.q} `:''}The shop's pages I read don't say that for ${nameOf(pl)}, so I won't guess.</p><p>The help desk can tell you.</p></div>`));next.push(['person']);}});
   const n=next.length>1?[next[0][0],next[1][0]]:next[0];
   const ok=n.filter(i=>i&&!ids.includes(i)&&(!by(i).by&&!by(i).by0||!pl.type||entry(by(i),pl,by(i).q)));if(n.length)it.append(chips(ok.length?ok:['person']));
