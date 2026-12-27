@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tree guarantee answers, a sample by Gabor Berenyi</title>
+<title>Bare root tree answers, a sample by Gabor Berenyi</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="A sample chat that answers bare root tree questions from a shop's own public pages. Independent, by Gabor Berenyi.">
+<meta name="description" content="Bare root tree answers, a sample chat with prepared answers from Peaceful Valley's own pages. Independent, by Gabor Berenyi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26C4 12 12 5 27 5c0 15-7 23-21 21z' fill='%232f6d1c'/%3E%3Cpath d='M6 27 19 13' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -33,7 +33,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"Segoe UI",system-ui,sans-serif}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--leaf)}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
@@ -41,7 +41,8 @@ a{color:var(--leaf)}
 .app{height:100vh;height:100dvh;display:flex;flex-direction:column}
 .col{width:100%;max-width:700px;margin:0 auto;padding-inline:14px}
 header{background:var(--card);border-bottom:1px solid var(--line)}
-header .col{padding-block:12px}
+header .col{padding-block:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#shop{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--bar);background:none;white-space:nowrap}
 h1{font-size:21px;line-height:1.25;font-weight:600}
 header p{color:var(--soft);font-size:15px;line-height:1.35}
 .scroll{flex:1;min-height:0;overflow-y:auto;position:relative}
@@ -102,15 +103,38 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .list{padding:14px 16px 18px;display:grid;gap:8px}
 .list h3{font-size:16px;font-weight:600;margin-top:8px}
 .list button{border-radius:14px;border-color:var(--line);color:var(--ink);width:100%}
-@media (min-width:560px){.scroll{scrollbar-gutter:stable both-edges}.w svg.scene{max-height:200px}.two{grid-template-columns:1fr 1fr}.season .say{min-height:150px}}
+.src a,.two a{overflow-wrap:anywhere}
+.two.n3 div:last-child{grid-column:1/-1}
+.chips button,.say h3{text-wrap:balance}
+.two.plain div{background:var(--card);border:1px solid var(--line)}
+.seg.four{grid-template-columns:repeat(4,1fr)}.seg.four button{font-size:15px;padding:0 2px;white-space:nowrap}
+.w svg.scene.full{max-height:none!important}
+.track.t2{padding-bottom:52px}.marks button.m2{padding-top:10px}
+.grp{display:grid;gap:6px}
+.cal{display:inline-flex;align-items:center;min-height:44px;margin-block:-8px}
+.flds{display:grid;gap:12px}.fld{display:grid;gap:4px;align-content:start;min-width:0}
+.fld.many{grid-template-columns:1fr auto;align-items:center}
+.fld label,.fld b{font-weight:600}
+.fld input,.fld textarea{width:100%;min-height:46px;padding:9px 13px;border:1.5px solid var(--bar);border-radius:12px;background:var(--bg);display:block;resize:vertical}
+::placeholder{color:var(--soft);opacity:1}
+.shots.duo{grid-template-columns:1fr 1fr}.shots.duo button{grid-template-columns:auto 1fr;align-items:center;justify-items:start;text-align:left;gap:8px;padding:8px 10px}.shots.duo svg{width:40px;height:40px}
+.gets{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 13px}.txt{white-space:pre-line;overflow-wrap:anywhere}
+.copy,.seelist,.note1 button{justify-self:start;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--leaf);background:none;color:var(--leaf)}
+.list .tag{white-space:nowrap;display:inline-block}
+.shop{gap:12px}.shop h3{margin-top:10px;font-size:18px}.note1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding-top:12px}
+.list .note1 button{width:auto;border-color:var(--leaf);color:var(--leaf);border-radius:22px}
+.asked li{overflow-wrap:anywhere;padding:4px 0}.end{border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:374px){.seg.four{grid-template-columns:1fr 1fr}}
+@media (min-width:560px){.scroll{scrollbar-gutter:stable both-edges}.w svg.scene{max-height:200px}.two{grid-template-columns:1fr 1fr}.season .say{min-height:150px}.flds{grid-template-columns:1fr 1fr}.fld.wide{grid-column:1/-1}}
 @media (prefers-reduced-motion:no-preference){.it,.me{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
 <body>
 <div class="app">
 <header><div class="col">
-  <h1>Tree guarantee answers</h1>
-  <p>From Peaceful Valley's own pages, on weekends too</p>
+  <div><h1>Bare root tree answers</h1>
+  <p>From Peaceful Valley's own pages</p></div>
+  <button type="button" id="shop">For the shop</button>
 </div></header>
 <main class="scroll" id="scroll" tabindex="-1"><div class="col log" id="log" role="log" aria-label="Conversation"></div></main>
 <div class="dock"><div class="col">
@@ -119,41 +143,338 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
     <input id="ask" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Ask about a tree" aria-label="Your question">
     <button class="go" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
   </form>
-  <p class="foot">An independent sample by Gabor Berenyi, not the shop's own page. Answers checked by hand on December 26, 2026. This isn't a live AI.</p>
+  <p class="foot">An independent sample by Gabor Berenyi, not the shop's own page. Answers taken from groworganic.com on December 26, 2026. This isn't a live AI. <a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>
 </div></div>
 </div>
-<dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st">All 14 questions</h2><button type="button" id="shut">Close</button></div><div class="list" id="list"></div></dialog>
+<dialog id="sheet" aria-labelledby="st"><div class="dh"><h2 id="st">Questions</h2><button type="button" class="shut">Close</button></div><div class="list" id="list"></div></dialog>
+<dialog id="shopbox" aria-labelledby="sh"><div class="dh"><h2 id="sh">For the shop</h2><button type="button" class="shut">Close</button></div><div class="list shop" id="shopbody"></div></dialog>
 <script>
+/* ---------- 1. Source pages ---------- */
+const S='https://www.groworganic.com/';
 const P={
-  terms:['Dormant Plants & Trees: Terms & Information','https://www.groworganic.com/pages/bareroot-tree-terms'],
-  service:['Customer Service','https://www.groworganic.com/pages/customer-service'],
-  ship:['Shipping Policy','https://www.groworganic.com/pages/shipping-policy'],
-  guide:['Bare Root Tree Care guide','https://www.groworganic.com/blogs/articles/how-to-grow-fruit-nut-trees-a-growing-guide'],
-  list:['Planting-Day Checklist','https://www.groworganic.com/blogs/articles/planting-your-bare-root-fruit-nut-trees']};
-const link=k=>`<a href="${P[k][1]}" target="_blank" rel="noopener noreferrer">${P[k][0]}</a>`;
-const src=ks=>`<p class="src">From ${ks.map(link).join(' and ')}</p>`;
-const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild;};
-const $=id=>document.getElementById(id);
-const cover=/cover|guarantee|warrant|claim|leaf|leaves|refund|dead|died|die\b/;
+  terms:['Dormant Plants & Trees: Terms & Information',S+'pages/bareroot-tree-terms'],
+  service:['Customer Service',S+'pages/customer-service'],
+  ship:['Shipping Policy',S+'pages/shipping-policy'],
+  contact:['Contact Us',S+'pages/contact-us'],
+  track:['Track Your Order',S+'pages/track-your-order'],
+  guide:['Bare Root Tree Care guide',S+'blogs/articles/how-to-grow-fruit-nut-trees-a-growing-guide'],
+  list:['Planting-Day Checklist',S+'blogs/articles/planting-your-bare-root-fruit-nut-trees'],
+  care:['Caring for Your Bare Root Trees',S+'blogs/articles/caring-for-your-bare-root-fruit-nut-trees'],
+  fert:['When and How to Fertilize Your Fruit Trees',S+'blogs/articles/when-and-how-to-fertilize-your-fruit-trees'],
+  curl:['Peach Leaf Curl article',S+'blogs/articles/peach-leaf-curl-control'],
+  todo:['December and January to-do list',S+'blogs/articles/things-to-do-in-the-garden-during-december-and-january'],
+  chill:['Chill Hours by ZIP Code',S+'blogs/articles/fruit-tree-chill-hours-explained-how-to-check-by-zip-code'],
+  pollen:['Fruit Tree Pollination Guide',S+'blogs/articles/best-pollination-for-your-fruit-trees'],
+  myths:['Bare Root Fruit Tree Myths',S+'blogs/articles/debunking-bare-root-fruit-tree-myths'],
+  planner:['Orchard Planner',S+'pages/peaceful-valley-bareroot-orchard-planner'],
+  fuji:['Fuji Red Apple Tree',S+'products/apple-fuji-red-semi-dwarf'],
+  honey:['Honey Crisp Apple Tree',S+'products/apple-honey-crisp-semi-dwarf'],
+  roots:['Tree Rootstock Characteristics Chart','https://docs.google.com/spreadsheets/d/e/2PACX-1vRTawkXXtycdiTxe58p-gVjdAzuxvNCc7sZ9wri56m0rgvBQIbRObXuK2hSdDHL08ev0R3uzcupme6D/pubhtml']};
 
-// k: ok = one clear answer, x = the shop's pages disagree, p = goes to a person.
-// m: every pattern must match. The first question that matches wins, so narrow ones come first.
+/* ---------- 2. Questions and answers ----------
+ k: ok = one clear answer, x = pages differ, p = goes to a person, h = not in the list (greetings)
+ t: heading in the Questions list. w: widget name. cards: [title, text] boxes. two: [answer, source key] boxes.
+ after: bubble below the widget or boxes. s: sources. n: chips. */
 const Q=[
- {id:'hawaii',k:'ok',q:'Can you ship a bare root tree to Hawaii?',m:[/hawaii|alaska|puerto rico|\bguam\b|virgin islands/],a:`<p>No. Bare root trees can't go to Hawaii, Alaska, Puerto Rico, Guam or the U.S. Virgin Islands.</p><p>This one is easy to get wrong, because the Shipping Policy opens by saying the shop ships to all 50 states. That's true of other products.</p>`,s:['terms','ship'],n:['ship','when']},
- {id:'garlic',k:'ok',q:"More than half my garlic didn't come up. Can I claim?",m:[/garlic/,/come up|came up|sprout|germinat|claim|guarantee|cover|refund|credit|didn.?t|never|not |grow/],a:`<p>Yes, if you bought it from the shop and planted it by November 15. Send the claim within 45 days of delivery or by December 31, whichever comes first.</p><p>An approved claim is store credit for the garlic, without shipping.</p>`,s:['service'],n:['money','lemon']},
- {id:'cancel',k:'p',q:'Can you cancel my order?',m:[/cancel|(change|edit|update|fix|wrong).*(order|address)|(order|address).*(change|edit|update|wrong)/],a:`<p>A person has to do this. A live assistant would ask for the order number and pass it to the help desk right away, because an order can't be changed once it's prepared for shipping.</p><p>It would also say that nothing is cancelled until the shop confirms it.</p>`,s:['service'],n:['when','money']},
- {id:'spray',k:'p',q:'What should I spray on my peach tree for leaf curl?',m:[/spray|leaf curl|pesticide|fungicide|insecticide|aphid|\bpests?\b|fungus|blight/],a:`<p>A person should take this one. The shop's customer service page carries a notice about pesticide recommendations, so an assistant shouldn't choose a product for anyone.</p><p>It would take down the tree, the symptoms and a photo, and hand them to the help desk.</p>`,s:['service'],n:['leaves','feed']},
- {id:'feed',k:'x',q:'Do I put fertilizer in the planting hole?',m:[/fertili[sz]|compost|nitrogen|starter mix|\bfeed\b/],a:`<p>Two of the shop's pages say different things. On one point they agree: keep strong nitrogen away from a tree you've just planted.</p>`,two:[['Yes, mix a starter fertilizer into the soil as you plant','terms'],['Not as a routine, just use the soil you dug out','list']],after:`<p>Someone at the shop has to pick one before any assistant answers this.</p>`,n:['soak','cold']},
- {id:'soak',k:'x',q:'How long should I soak the roots before planting?',m:[/soak|bucket|roots.*water|water.*roots/],a:`<p>The shop's pages give two answers, so an assistant could tell two customers different things.</p>`,two:[['Overnight','terms'],['About one to four hours, and not much longer','guide']],after:`<p>Someone at the shop has to pick one before any assistant answers this.</p>`,n:['feed','cold']},
- {id:'ship',k:'ok',q:"I'm buying three potted plants and three bare root trees. Is shipping free?",m:[/free.*(ship|deliver)|(ship|deliver).*(free|cost|price|fee|rate|much|charge)|(cost|price|fee|rate|much|charge).*(ship|deliver)/],a:`<p>No. You need six from the same group, and the two groups don't add up. Try your own numbers.</p>`,w:wShip,s:['ship'],n:['when','hawaii']},
- {id:'when',k:'ok',q:'When will my bare root trees ship?',m:[/when.*(ship|arriv|deliver|come|get my)|(ship|deliver|arriv).*(when|date|time|soon)|season start/],a:`<p>The season starts in January. Warmer growing zones go first, and weather can move the dates.</p><p>The product page has the closest thing to a date for your tree.</p>`,s:['ship','terms'],n:['ship','cold']},
- {id:'lemon',k:'ok',q:'Is my potted lemon tree covered by the leaf-out guarantee?',m:[/lemon|citrus|orange|\blimes?\b|avocado|olive|evergreen/,cover],a:`<p>No. Trees sold in pots aren't covered by it, and neither are evergreens such as citrus, avocado and olive.</p><p>Potted trees do have the 3-day arrival guarantee.</p>`,s:['terms','service'],n:['pot','broken']},
- {id:'broken',k:'ok',q:'My tree arrived with broken roots. What now?',m:[/broke|damag|crush|snapp|bad shape|crack/],a:`<p>Email the help desk within 3 days of delivery, with these four photos. Tap each one when you have it.</p>`,w:wPhotos,after:`<p>If the claim is approved, you get the price of the tree back, without shipping, or a replacement if one is available. Wait for their reply before you prune. A small broken side branch usually doesn't count.</p>`,s:['terms'],n:['leaves','money']},
- {id:'cold',k:'ok',q:"It's late March and my ground is still frozen. Do I lose the guarantee?",m:[/froze|freez|frost|snow|ground.*(hard|ice|icy)|heel/],a:`<p>Contact customer service before April 1. Trees have to be in the ground by then, and they ask to hear from you first if frozen soil gets in the way.</p><p>Until you can dig, keep the roots moist in soil or sand. This is the temperature to aim for.</p>`,w:wCold,s:['terms'],n:['pot','soak']},
- {id:'pot',k:'ok',q:"I put my tree in a pot for now. Am I still covered?",m:[/\bpot(s|ted|ting)?\b|container/,/tree|cover|guarantee|plant|for now|keep/],a:`<p>Only if you move it into the ground in time.</p>`,w:wPot,s:['terms'],n:['leaves','lemon']},
- {id:'money',k:'ok',q:'If my tree never leafs out, do I get my money back?',m:[/refund|money back|store credit|reimburse/],a:`<p>You get store credit, not a refund. It covers the price of the tree without shipping, works once, and expires a year after it's issued.</p><p>A tree that arrives in bad shape is different: that one is a refund, if you report it within 3 days.</p>`,s:['terms'],n:['leaves','broken']},
- {id:'leaves',k:'ok',q:'My bare root tree has no leaves. What should I do?',m:[/((\bno\b|\bnot\b|without|never|n.t\b|\bstill\b|\bany\b|\bzero\b).*(leaf|leaves|\bbuds?\b|budd|sprout|grow))|\bdead\b|\bdying\b|dormant|scratch|deadline|claim date|last day|leaf.?out/],a:`<p>That depends on the date, so try a few.</p>`,w:wSeason,s:['terms'],n:['money','pot','soak']}];
-const by=id=>Q.find(q=>q.id===id);
+ // Buying
+ {id:'cost',t:'buy',k:'ok',q:'Is it cheaper if I buy more trees?',a:`<p>Yes. Three bare root trees take 5% off, six ship free, and ten take 15% off. You can mix varieties.</p>`,w:'wCost',s:['fuji','ship'],n:['size','partner','when']},
+ {id:'partner',t:'buy',k:'ok',q:'Will one tree fruit on its own?',a:`<p>It depends on the variety. Fuji, Gala and many peaches fruit alone. Honey Crisp, Bing cherry and Flavor King pluot need a different kind nearby.</p><p>The shop's Orchard Planner picks partners for you.</p>`,s:['pollen','planner'],n:['cost','size','zone']},
+ {id:'size',t:'buy',k:'ok',q:'How tall will it get?',a:`<p>That depends on the type, the kind of fruit and how you prune it. The person is there for scale.</p>`,w:'wSize',s:['fuji','roots'],n:['partner','site','cost']},
+ {id:'zone',t:'buy',k:'ok',q:'Which trees will grow where I live?',a:`<p>Tree pages on the shop's site have a ZIP code box. It shows your growing zone and an estimate of your winter chill hours. Compare both with the numbers for the tree.</p><p>For example, Honey Crisp needs 800 to 1,000 chill hours and Fuji fewer than 500. The Orchard Planner can suggest trees for your zone.</p>`,s:['chill','planner'],n:['partner','size','years']},
+ {id:'versus',t:'buy',k:'ok',q:"What's the difference between bare root and potted?",a:`<p>Age, size and the guarantee.</p>`,cards:[['Bare root','12 to 24 months old, trimmed to about 4 feet. Ships asleep in winter, with no soil. Has the leaf-out guarantee.'],['Potted','6 to 12 months old, about 3 feet tall, in soil. Only has the 3-day arrival guarantee.']],after:`<p>Shipping counts them apart, so three of each doesn't make six.</p>`,s:['honey','terms'],n:['cost','covers','size']},
+ {id:'years',t:'buy',k:'ok',q:'When will I get fruit?',a:`<p>It depends on the tree. The shop lists about 2 years for Gala, 3 for Fuji and 4 for Bing cherry.</p><p>Each tree's page has it under Characteristics.</p>`,s:['fuji'],n:['partner','size','zone']},
+ {id:'organic',t:'buy',k:'ok',q:'Are the trees organic?',a:`<p>Some are and some aren't. The shop sells both, and each product page says whether that item is certified organic.</p>`,s:['service'],n:['partner','size','cost']},
+ // Shipping
+ {id:'when',t:'ship',k:'ok',q:'When will my bare root trees ship?',a:`<p>Most tree pages say they're expected in stock on January 15, 2027. That's the shop's estimate for getting them in, and trees ship after that. Warmer growing zones go first, and weather can move the dates.</p><p>An order usually waits until everything in it is ready, so one late item holds up your trees.</p>`,s:['track','terms'],n:['hold','cost','wait']},
+ {id:'ship',t:'ship',k:'ok',q:"I'm buying three potted plants and three bare root trees. Is shipping free?",a:`<p>No. You need six from the same group, and the two groups don't add up. Try your own numbers.</p>`,w:'wShip',s:['ship'],n:['cost','when','where']},
+ {id:'where',t:'ship',k:'ok',q:'Where do you ship trees?',a:`<p>Bare root trees go to the lower 48 states. They can't go to Alaska, Hawaii, Puerto Rico, Guam or the U.S. Virgin Islands, and live plants don't ship abroad.</p><p>If a plant has more limits, its page lists them under Shipping Information.</p>`,s:['terms','ship'],n:['when','ship','cost']},
+ {id:'hawaii',t:'ship',k:'ok',q:'Can you ship a bare root tree to Hawaii?',a:`<p>No. Bare root trees can't go to Hawaii, Alaska, Puerto Rico, Guam or the U.S. Virgin Islands.</p><p>The Shipping Policy opens by saying the shop ships to all 50 states. That's true of many other products.</p>`,s:['terms','ship'],n:['ship','when']},
+ {id:'hold',t:'ship',k:'p',q:'Can you ship my trees later, or sooner?',a:`<p>Ask customer service as early as you can. They'll try, but they can't hold a sleeping tree for long, because warm California weather can wake it up.</p>`,w:'wNote:change',s:['terms'],n:['when','wait','track']},
+ {id:'pickup',t:'ship',k:'ok',q:'Can I pick up my order?',a:`<p>Yes, at 125 Clydesdale Court in Grass Valley, Monday to Saturday, 9 AM to 5 PM. Wait until the shop confirms that it's ready.</p><p>Then collect it within 3 days. After that there's a fee of 15% of the order or $5, whichever is more. The shop doesn't deliver locally.</p>`,s:['contact','ship'],n:['when','person']},
+ // Arrival
+ {id:'first',t:'here',k:'ok',q:'My tree just arrived. What do I do first?',a:`<p><b>Right away:</b> open the plastic bag. If the packing around the roots is dry, mist it.</p><p><b>Today:</b> look it over. Damage has to be reported within 3 days.</p><p><b>This week:</b> plant it. If you can't, keep the roots covered and damp.</p>`,s:['terms'],n:['broken','stick','wait']},
+ {id:'stick',t:'here',k:'ok',q:'It looks like a bare stick. Is that normal?',a:`<p>Yes. A bare root tree arrives asleep, with no soil and no pot. The shop trims most to about 4 feet, and the number of branches varies.</p>`,w:'wSize:0',after:`<p>A snapped trunk, a broken graft or crushed roots isn't normal. Report those within 3 days.</p>`,s:['honey','terms'],n:['first','broken','leaves']},
+ {id:'broken',t:'here',k:'ok',q:'My tree arrived with broken roots. What now?',a:`<p>Email the help desk within 3 days of delivery or pickup, with these four photos. Tap each one when you have it.</p>`,w:'wPhotos',after:`<p>If the claim is approved, you get the price of the tree back, without shipping, or a replacement if one is available. Wait for their reply before you prune.</p><p>A small broken side branch usually doesn't count, unless it's one of the grafts on a multi-graft tree.</p>`,s:['terms'],n:['leaves','money']},
+ {id:'wrong',t:'here',k:'p',q:'I got the wrong tree, or one is missing.',a:`<p>Tell the help desk within 3 days of delivery, with photos of the tree and the package. Check first if a second box is still on its way, because trees and potted plants are packed apart.</p>`,w:'wNote:wrong',s:['ship'],n:['broken','track','returns']},
+ // Planting
+ {id:'plantby',t:'plant',k:'ok',q:'When do I have to plant it?',a:`<p>As soon as it comes, within a week if you can. To keep the guarantee it has to be in the ground by April 1.</p><p>If it's delivered after April 1, plant it promptly and you stay covered. If your ground is still frozen, contact customer service before April 1.</p>`,s:['terms'],n:['wait','cold','depth']},
+ {id:'site',t:'plant',k:'ok',q:'Where should I plant it?',a:`<p>Pick a spot with full sun and soil that drains well, with room for the tree at full size, where a hose reaches.</p><p>If water stands there, choose another place.</p>`,s:['guide'],n:['depth','size','gopher']},
+ {id:'depth',t:'plant',k:'ok',q:'How deep do I plant it?',a:`<p>As deep as it grew at the nursery. Look for the dark line on the trunk. The big roots end up 1 to 3 inches under the soil, and the graft, the bend low on the trunk, stays 2 to 5 inches above it.</p><p>Dig no deeper than the roots, and two to three times as wide.</p>`,s:['terms'],n:['soak','feed','gopher']},
+ {id:'soak',t:'plant',k:'x',q:'How long should I soak the roots before planting?',a:`<p>Three of the shop's pages give different times.</p>`,two:[['Overnight','terms'],['About one to four hours','guide'],['No single answer. It quotes two outside guides: one to two hours, and six to twelve hours','list']],after:`<p>The shop would choose one before an assistant answers this.</p>`,n:['feed','depth','wait']},
+ {id:'feed',t:'plant',k:'x',q:'Do I put fertilizer in the planting hole?',a:`<p>Three of the shop's pages suggest different ways. They agree on one point: keep strong nitrogen away from a tree you've just planted.</p>`,two:[['Yes, mix a starter fertilizer into the soil as you plant','terms'],['Use one, but spread it on top of the soil, not in the hole','fert'],['No, just put back the soil you dug out','list']],after:`<p>They vary on compost too: one says to mix it into the soil you put back, another says to leave it out.</p><p>The shop would choose one before an assistant answers this.</p>`,n:['soak','depth','water']},
+ {id:'water',t:'plant',k:'ok',q:'How often should I water it?',a:`<p>Water it well once, right after planting. After that keep the soil damp, not soggy. The shop gives no fixed schedule. It says to dig a small hole and check a few inches down.</p><p>Persimmons are different. After the first soaking, wait until the buds start to open.</p>`,s:['care','terms'],n:['feed','leaves','site']},
+ {id:'gopher',t:'plant',k:'ok',q:'Do I need a gopher basket?',a:`<p>If gophers are active where you live, yes. The wire basket goes in the hole before the tree, and for a young tree it can decide whether it lives.</p><p>It isn't complete protection, and wire can crowd the roots.</p>`,s:['terms','list'],n:['depth','site','stake']},
+ {id:'stake',t:'plant',k:'ok',q:'Do I need to stake it?',a:`<p>Usually not. Stake it only in a windy spot, or if the roots can't hold it up. Use two poles and loose ties, so the tree can still move a few inches.</p><p>Take them off once it stands by itself.</p>`,s:['terms','myths'],n:['depth','prune','water']},
+ {id:'prune',t:'plant',k:'ok',q:'Do I prune it when I plant it?',a:`<p>It comes already trimmed, most trees to about 4 feet. At planting, cut off only broken or dead wood.</p><p>After that it depends on the kind of tree, so follow the pruning guide for yours.</p>`,s:['guide','honey'],n:['depth','stake','stick']},
+ {id:'wait',t:'plant',k:'ok',q:"I can't plant yet. How do I keep it alive?",a:`<p>Keep the roots covered and damp. Outside, dig a trench out of the wind, about twice as deep as the roots are long, with one side sloped. Lean the tree on the slope and cover the roots with soil or sand.</p><p>If the ground is frozen, use a container of damp soil or sand in a garage or cellar, at this temperature.</p>`,w:'wCold',s:['terms'],n:['plantby','cold','pot']},
+ {id:'cold',t:'plant',k:'ok',q:"It's late March and my ground is still frozen. Do I lose the guarantee?",a:`<p>Contact customer service before April 1. Trees have to be in the ground by then, and they ask to hear from you first if frozen soil gets in the way.</p><p>Until you can dig, keep the roots moist in soil or sand. This is the temperature to aim for.</p>`,w:'wCold',s:['terms'],n:['pot','wait','plantby']},
+ {id:'pot',t:'plant',k:'ok',q:"I put my tree in a pot for now. Am I still covered?",a:`<p>Only if you move it into the ground in time.</p>`,w:'wPot',after:`<p>Use a pot of at least 10 gallons. Nut trees shouldn't go in one at all: the shop says to plant them straight in the ground.</p>`,s:['terms'],n:['leaves','plantby','lemon']},
+ {id:'spray',t:'plant',k:'x',q:'When do I spray for peach leaf curl?',a:`<p>If the leaves are already curled, spraying won't fix them this year. It's prevention, done while the tree is asleep.</p><p>Two of the shop's pages give different times.</p>`,two:[["Three times each winter: after leaf drop, around New Year's Day and around Valentine's Day",'todo'],["Not by fixed dates. Go by the buds and the product's label",'curl']],after:`<p>Which product to use is a question for a person. The customer service page says it gives no advice on using pesticides.</p>`,s:['service'],n:['sick','person','leaves']},
+ // No leaves
+ {id:'leaves',t:'leaf',k:'ok',q:'My bare root tree has no leaves. What should I do?',a:`<p>That depends on the date, so try a few.</p>`,w:'wSeason',s:['terms'],n:['claim','money','soft']},
+ {id:'soft',t:'leaf',k:'ok',q:"My strawberries aren't growing. Is it the same guarantee?",a:`<p>Bare root plants have the same dates as trees: in the ground by April 1, ask for help if nothing has grown by May 15, claim by June 15. The Guarantee section on the plant's page says if yours is included.</p><p><b>Don't scratch or dig up a soft-stemmed plant.</b> Send photos of the whole plant instead.</p>`,s:['terms','service'],n:['claim','leaves','covers']},
+ {id:'sick',t:'leaf',k:'p',q:"My tree looks sick. What's wrong with it?",a:`<p>A person should look at this one. The shop's guide says to find the cause before you treat anything.</p>`,w:'wNote:sick',s:['guide'],n:['spray','water','later']},
+ // Guarantee
+ {id:'covers',t:'money',k:'ok',q:'What does the tree guarantee cover?',a:`<p>Two things, each with its own deadline.</p>`,cards:[['It arrives in good shape','Report a problem within 3 days of delivery or pickup. An approved claim is a refund, or a replacement if one is available.'],['It wakes up in spring','New leaves or shoots by May 15, if it was in the ground by April 1. An approved claim is store credit. Everything has to be in by June 15.']],after:`<p>Trees sold in pots, and evergreens such as citrus, avocado and olive, don't get the second one.</p>`,s:['terms','service'],n:['leaves','claim','money']},
+ {id:'claim',t:'money',k:'p',q:'How do I send in a claim?',a:`<p>Email the help desk one complete note. Fill this in to see what's still missing. The scratch test photo comes first.</p>`,w:'wNote:claim',s:['terms'],n:['leaves','money','later']},
+ {id:'money',t:'money',k:'ok',q:'If my tree never leafs out, do I get my money back?',a:`<p>You get store credit, not a refund. It covers the price of the tree without shipping, works once, can't pay for shipping, and expires a year after it's issued.</p><p>A tree that arrives in bad shape is different: that one is a refund, if you report it within 3 days.</p>`,s:['terms'],n:['leaves','broken','claim']},
+ {id:'later',t:'money',k:'ok',q:'My tree leafed out, then died. Is it covered?',a:`<p>The guarantee is that it wakes up and grows new leaves or shoots. It doesn't promise that the tree stays alive after that, because watering, weather, gophers and disease are out of the shop's hands.</p><p>The help desk makes the final call, so ask them. Claims close on June 15.</p>`,s:['terms'],n:['claim','money','sick']},
+ {id:'lemon',t:'money',k:'ok',q:'Is my potted lemon tree covered by the leaf-out guarantee?',a:`<p>No. Trees sold in pots aren't covered by it, and neither are evergreens such as citrus, avocado and olive.</p><p>Potted trees do have the 3-day arrival guarantee.</p>`,s:['terms','service'],n:['pot','broken','covers']},
+ {id:'returns',t:'money',k:'ok',q:'Can I return a tree?',a:`<p>No. Trees and other seasonal plants can't be sent back. They may have a guarantee instead, listed on the plant's page.</p><p>Other unused items can go back within 90 days, in their original packaging. Contact the shop before you mail anything.</p>`,s:['service'],n:['covers','broken','cancel']},
+ {id:'garlic',t:'money',k:'ok',q:"More than half my garlic didn't come up. Can I claim?",a:`<p>Yes, if you bought it from the shop and planted it by November 15. Send the claim within 45 days of delivery or by December 31, whichever comes first.</p><p>An approved claim is store credit for the garlic, without shipping.</p>`,s:['service'],n:['money','lemon']},
+ // Orders and people
+ {id:'track',t:'order',k:'ok',q:'Where is my order?',a:`<p>This sample can't look up orders. Open your confirmation email and choose View your order. It works for guest orders too.</p><p>If anything in the order is a preorder, the whole order usually waits until everything is in.</p>`,s:['track'],n:['when','hold','person']},
+ {id:'cancel',t:'order',k:'p',q:'Can you cancel my order?',a:`<p>A person has to do this. Contact customer service right away with your order number, because an order can't be changed once it's prepared for shipping.</p><p>Nothing is changed or cancelled until they confirm it.</p>`,w:'wNote:change',s:['service'],n:['when','track','money']},
+ {id:'person',t:'order',k:'p',q:'Can I talk to a person?',a:`<p>Yes. The help desk is at (888) 784-1722 and helpdesk@groworganic.com, Monday to Friday, 7:30 AM to 4:30 PM Pacific. {OPEN}</p><p>The Grass Valley store is open Monday to Saturday, 9 AM to 5 PM, at (530) 272-4769.</p>`,w:'wNote:person',s:['contact'],n:['track','claim','covers']},
+ // Not in the list
+ {id:'who',k:'h',q:'Are you the shop?',a:`<p>No. This is an independent sample with prepared answers, taken from the shop's own pages. No AI is writing this.</p><p>For the shop itself, call (888) 784-1722.</p>`,s:['contact'],n:['leaves','cost','size']},
+ {id:'hello',k:'h',q:'Hello',a:`<p>Hello. Ask me about a bare root tree in your own words, or start with one of these.</p>`,n:['leaves','when','cost']},
+ {id:'thanks',k:'h',q:'Thank you',a:`<p>You're welcome.</p>`,n:['leaves','when','cost']},
+];
+const TOPICS=[['leaf','No leaves yet'],['money','Guarantee and claims'],['buy','Choosing a tree'],['ship','Shipping'],['here','When it arrives'],['plant','Planting and care'],['order','Your order']];
+
+/* ---------- 3. Fruiting partners, by variety (used by the partner answer) ----------
+ need:true = won't fruit well alone. */
+const PARTNERS=[
+ [/honey ?crisp/,'Honey Crisp',true,'Empire, Gala, Granny Smith, McIntosh or Red Delicious','products/apple-honey-crisp-semi-dwarf'],
+ [/\bbing\b/,'Bing cherry',true,'Van, Rainier, Lapins or Black Tartarian','products/bing-cherry-tree'],
+ [/minnie/,'Minnie Royal cherry',true,'Royal Lee','products/cherry-minnie-royal-semi-dwarf'],
+ [/royal lee/,'Royal Lee cherry',true,'Minnie Royal','products/cherry-royal-lee-semi-dwarf'],
+ [/flavor king/,'Flavor King pluot',true,'Flavor Supreme or Dapple Dandy pluot, or Santa Rosa plum','products/flavor-king-pluot-tree-1'],
+ [/indian free/,'Indian Free peach',true,'Elberta or Frost peach','products/peach-indian-free-semi-dwarf'],
+ [/fuji/,'Fuji',false,'Gala or Golden Delicious','products/apple-fuji-red-semi-dwarf'],
+ [/\bgala\b/,'Gala',false,'Fuji or Honey Crisp','products/apple-gala-semi-dwarf'],
+ [/granny/,'Granny Smith',false,'Fuji, Gala or Honey Crisp','products/apple-granny-smith-semi-dwarf'],
+ [/bartlett/,'Bartlett pear',false,"Bosc or D'Anjou",'products/pear-bartlett-european-semi-dwarf'],
+ [/stella/,'Stella cherry',false,'Bing, Rainier or Black Tartarian','products/cherry-stella-semi-dwarf'],
+ [/santa rosa/,'Santa Rosa plum',false,'Satsuma plum, or Dapple Dandy or Flavor King pluot','products/santa-rosa-plum-tree'],
+ [/burgundy/,'Burgundy plum',false,'Dapple Dandy pluot or Emerald Beaut plum','products/plum-burgundy-japanese-semi-dwarf'],
+ [/red baron/,'Red Baron peach',false,"Eva's Pride or Mid-Pride peach",'products/peach-red-baron-semi-dwarf'],
+ [/fuyu/,'Fuyu persimmon',false,'Hachiya persimmon','products/persimmon-fuyu-jiro-standard'],
+ [/harcot/,'Harcot apricot',false,'Chinese or Earli Autumn apricot','products/apricot-harcot-semi-dwarf'],
+];
+// Two varieties named: answer for the one that needs a partner. "Honey Crisp and Fuji" -> Honey Crisp; Fuji isn't on its list, so say so.
+function partnerAnswer(text){
+  const s=fix(text),hit=PARTNERS.filter(p=>p[0].test(s));if(!hit.length)return null;
+  const [,name,need,list,url]=hit.find(p=>p[2])||hit[0],other=hit.find(p=>p[1]!==name);
+  let a=need?`<p><b>${name} needs a partner.</b> Plant a different kind near it. The shop lists ${list}.</p><p>A second ${name} doesn't count, because it has to be a different kind.</p>`
+    :name==='Bartlett pear'?`<p><b>One Bartlett pear is enough in many western climates.</b> Another European pear nearby can mean more fruit. The shop suggests ${list}.</p>`
+    :`<p><b>One ${name} is enough.</b> Another kind nearby can mean more fruit. The shop suggests ${list}.</p>`;
+  if(need&&other&&!list.includes(other[1].split(' ')[0]))a+=`<p>${other[1]} isn't on the shop's list for ${name}, so check with the help desk before you count on it.</p>`;
+  return {a,src:[name,S+url]};
+}
+
+/* ---------- 4. Understanding what people type ---------- */
+const FIX={graff:'graft',grafted:'grafted',garge:'garage',diffrence:'difference',deliverd:'delivered',standerd:'standard',pottd:'potted',avacado:'avocado',avacodo:'avocado',nxt:'next',mony:'money',insted:'instead',leafs:'leaves',leavs:'leaves',leafes:'leaves',leeves:'leaves',lefs:'leaves',leafing:'leaf',peech:'peach',aple:'apple',appel:'apple',cheery:'cherry',plumb:'plum',tre:'tree',tress:'trees',tres:'trees',treee:'tree',pic:'photo',pics:'photos',picture:'photo',pictures:'photos',recieved:'received',recieve:'receive',recived:'received',shiping:'shipping',shuld:'should',shippng:'shipping',shiped:'shipped',adress:'address',cancle:'cancel',cancell:'cancel',refound:'refund',wich:'which',wen:'when',wat:'what',dosnt:"doesn't",doesnt:"doesn't",dont:"don't",cant:"can't",wont:"won't",didnt:"didn't",hasnt:"hasn't",havent:"haven't",isnt:"isn't",wheres:'where is',whats:'what is',whens:'when is',hows:'how is',im:"i'm",ive:"i've",u:'you',ur:'your',honeycrisp:'honey crisp',rootstalk:'rootstock',yrs:'years',yr:'year'};
+const LONG='guarantee guaranteed warranty fertilizer fertilize pollinate pollinator pollinators pollination strawberry strawberries blueberry blueberries persimmon persimmons shipping shipment delivery delivered replacement compost mycorrhizae asparagus customer discount damaged arrived broken garlic pruning gopher gophers soaking frozen hawaii planting container potted'.split(' ');
+function dist(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(a.length+1)].map((_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];}
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”"]/g,'').replace(/\s+/g,' ').trim();
+function fix(s){return norm(s).replace(/[a-z']+/g,w=>{if(Object.hasOwn(FIX,w))return FIX[w];if(w.length<6||LONG.includes(w))return w;let best=w,bd=w.length>8?2:1;for(const L of LONG){const d=dist(w,L);if(d<=bd&&(d<bd||best===w)){best=L;bd=d;}}return best;});}
+
+const NEG="(no|not|never|without|zero|still|yet|any|n't|hasn't|haven't|isn't|don't|doesn't|didn't|won't|bare|nothing)";
+const GROW='(leaf\\w*|leaves|bud|buds|budd\\w*|sprout\\w*|shoots?|growth|grow|growing|grown|green)';
+const EVER=/\b(lemon|lime|limes|orange|oranges|citrus|mandarin|grapefruit|kumquat|avocado|olive|evergreen)\w*/;
+const SOFT=/\b(strawberr\w*|asparagus|rhubarb|horseradish|artichoke\w*|hops|onions?|shallots?|perennial\w*)\b/;
+const NUT=/\b(walnut|pecan|almond|chestnut|hazelnut|filbert|nut)s?\b/;
+const CLAIMY=/\b(cover\w*|guarant\w*|warrant\w*|claim\w*|refund|credit|replace\w*|money back|dead|died|dying|die)\b/;
+const OTHER=/tomato|pepper|lettuce|squash|cucumber|\bcorn\b|\blawn|cover crop|chicken|\bseeds?\b|seedling/; // other gardens: only shipping, money and people answers apply
+// [id, order (lower is said first), patterns that must all match, pattern that must not]
+// Safety of people and animals, and chemicals: never answered, never "did you mean".
+const UNSAFE=/\bfrost\b.*\bcover|\bcover\b.*\bfrost|\bgravel\b|\broots?\b.*\bdry out|\b(doctor|hospital|allerg\w*|poison\w*|toxic|bleach|round ?up|glyphosate|weed ?killer|herbicide|gasoline|vinegar|swallow\w*)\b|\bsafe (to eat|for (my |the )?(kids?|dogs?|cats?|pets?|child\w*|chickens?|animals?))|\b(can|will|did|if|is|ok|okay) .*\b(dogs?|cats?|goats?|horses?|chickens?|rabbits?|kids?|child|baby|son|daughter|we|i)\b (to )?(eat|eats|ate|chew) (the |a |some |my )?(leaves|leaf|seeds?|pits?|bark|cherry|peach|plant)|\b(dogs?|cats?|goats?|horses?|kids?|son|daughter|child|baby)\b.*\b(ate|eat|eating|eats)\b.*\b(pits?|seeds?|leaves|fruit|cherr\w*|peach\w*|sick|ok|okay)\b|\b(kid|son|daughter|child|i|dog|cat)\b.*\b(poked|bleeding|hurt|sick from)\b/;
+const RULES=[
+ ['person',1,[/charged? (me )?(twice|double|two times|again|wrong)|double charge|overcharg\w*|billing/]],
+ ['later',8,[/(leafed out|grew|bloomed|was (fine|green|great)).*\b(crispy|toast|crunchy|burnt|burned)\b/]],
+ ['sick',9,[/(burn(ed|t|ing)?|scorch\w*|crispy)\b.*(leaf|leaves|tree|edges?)|(leaf|leaves|edges?).*\b(burn(ed|t)?|scorch\w*|crispy)\b/],/leafed out/],
+ ['leaves',10,[/miss(ed)? .*(june|the (date|deadline))|(june 15|claim).*\bmiss/]],
+ ['track',17,[/says? (it was |it's )?delivered .*\b(no|not|isn't|never|nothing|nowhere)\b/]],
+ ['leaves',10,[/too? late.*claim|claim.*\blate\b/]],
+ ['plantby',35,[/(got here|came|arrived|delivered).*(apr|may).*(late|cover|guarant)/],/leaves|leaf|broke|damag/],
+ ['broken',2,[/\b(busted|beat up|banged up|mangled)\b/]],
+ ['depth',36,[/\btoo? deep/]],
+ ['site',28,[/(plant|put).*(next to|close to|near) (the|my|a)/]],
+ ['first',34,[/plastic (bag|wrap|off|on)/],/soil|pot\b/],
+ ['person',1,[/\b(person|human|someone|somebody|representative|agent|operator|staff|phone|call|email|e-mail|contact|closed)\b|(your|what|store|shop|open\w*|business|support|phone).*\bhours\b|talk to|speak (to|with)|do you have a store|any(one|body) there|where are you|located|directions|\bopen\b.*(saturday|sunday|weekend|today|now|christmas)/],/claim|photo|cancel|scratch|chill|soak|return|report|write/],
+ ['person',1,[/talk to|speak (to|with)|real person|\bhuman\b|phone number/],/are you/],
+ ['hello',90,[/^(hi|hello|hey|good (morning|afternoon|evening)|howdy|yo|test|testing)\b[\s!.,]*(there|again)?[\s!.,]*$|^(i need |please )?help( me)?[\s!.?]*$/]],
+ ['thanks',90,[/^(thanks?|thank you|thx|ty|great|ok|okay|cool|perfect|got it|awesome|bye)\b.{0,20}$/]],
+ ['who',80,[/(are you|is this|am i).*(robot|bot|ai\b|human|real|person|shop|store|peaceful valley|official|chatgpt)|who (are|made|built|is this)|what are you\b|legit|\bscam\b/]],
+ ['broken',2,[/\b(broke|broken|damag\w*|crush\w*|snapp\w*|crack\w*|bent|split|mold\w*|mould\w*|rotten|rotted|mushy|slimy|smell\w*|dried out|bad shape|poor condition|smash\w*|came apart|ripped|shredded)\b|(roots?|packing|media|wood ?chips|box|bag).*\b(dry|wet|torn|open|smashed)\b|\b(dry|wet)\b.*(roots?|packing|box)|(box|trees?|package) .*in the rain|roots? .*\bblack\b|(without|no|any) packing|exposed/],/garlic|soil|soak|water it|brown inside|deer|gopher|rabbit|vole/],
+ ['wrong',3,[/\bwrong\b.*(tree|item|variety|one|order|thing|plant)|(came|got|sent|received) .*(\bnot \d|instead)|(missing|short|didn't get|never got|only (got|received|came)).*(tree|item|plant|one|box|\d)|(tree|item|plant|one|box)s?\b.*\bmissing\b|ordered .*\b(but|and) .*(got|received|came|sent)\b|supposed to be \d|label .*(says?|said|wrong)|(only|just) (one|1|two|\d).*(showed up|came|arrived|box)|(one|two|\d) of my .*(never|didn't) (came|come|arrive\w*|show\w*)|there('s| is| are) only \d/],/address|email/],
+ ['claim',4,[/\b(file|make|send|submit|start|put in|open)\b.*\bclaim|\bclaim\b.*(how|form|need|what|where|process)|how .*\bclaim|(where|how|what).*(send|email).*photos?|\bphotos?\b.*(send|need|where)|(need|want|send|take).*photos?|what (do|should) i (write|say)|(pulled|dug) (it|them|the tree) (up|out)|already (pulled|dug)|what .*(photo|proof|documentation)/],/garlic|\blate\b/],
+ ['garlic',5,[/garlic/,/come up|came up|sprout|germinat|claim|guarant|cover|refund|credit|didn't|never|\bnot\b|rott|mold|grow(n|ing)/]],
+ ['soft',6,[SOFT,new RegExp(NEG+'.*'+GROW+'|'+CLAIMY.source+'|not coming|come up|came up')],/ship|when do/],
+ ['lemon',7,[EVER,new RegExp(CLAIMY.source+'|'+NEG+'.*'+GROW)]],
+ ['lemon',7,[/\bpotted\b|(bought|came|comes|sold|arrived) in (a |its )?(pot|container)/,new RegExp(CLAIMY.source+'|'+NEG+'.*'+GROW)],/(i|we|i've|just|already) potted|bare ?root|potted (it|them) (up )?/],
+ ['later',8,[/\b(alive|fine|great|healthy|leaves|leafed)\b.*\b(dead|died|dying)\b|(leaf\w*|leaves|grew|bloom\w*|fine|green|growing|budd\w*|sprout\w*).*\b(then|but|and now|now)\b.*(dead|died|dying|die\b|wilt\w*|brown|dropp\w*|fell|lost)|\b(gopher|deer|vole|rabbit|mouse|mice|frost|heat)s?\b.*(ate|eaten|kill\w*|got|chew\w*|cover\w*|guarant\w*)|\b(ate|killed|chewed)\b.*(tree|roots?|bark)|\b(dog|mower|weed ?(whacker|eater))\b|(guarant\w*|cover\w*).*(gopher|deer|vole|rabbit|frost|pest|disease)/],/need|basket|should i cover|do i cover|(\bno|\bany|without|n't|\bnever|\bnot|zero)\b.*\b(leaves|leaf)\b/],
+ ['leaves',10,[new RegExp(NEG+'\\b.*\\b'+GROW+"\\b|\\b(dead|died|dying|dormant|asleep|sleeping|alive)\\b|scratch|signs? of life|(bark|cambium|underneath|under).*(green|brown)|(green|brown).*(bark|under)|\\b(isn't|not) (waking|leafing)|deadline|claim date|last day|leaf ?out|wak(e|ing) up|nothing('s| is| has)? happen|never woke|(not|n't) (doing|done|do) anything|any hope|goner|green tips|(rest|other).*bare|cut-?off|last date|brown inside|still (looks?|bare|a stick|dormant)|except (one|two|three|\\d)")],/how (long|do i keep).*alive|keep.*alive|garlic|\bseeds?\b/],
+ ['money',11,[/refund|money back|store credit|cash back|who pays|credit or|or credit|(another|new|free) tree (if|when)|reimburs|\bcredit\b.*(use|ship\w*|expire\w*|last|work|good for)|(use|expire\w*).*\bcredit\b|replace\w*.*(dead|died|tree|credit)|(dead|died).*replace/],/cancel|fertilizer|return|credit card/],
+ ['cold',11,[/froze|freez|\bfrost\b|snow|ground.*(hard|\bice\b)|\b(ice|icy)\b|\d+ ?(degrees|°)|cold snap|below (zero|freezing)|hard to dig/],/potato|\bstor(e|ing)\b/],
+ ['pot',12,[NUT,/\bpot(s|ted|ting)?\b|container|barrel/]],
+ ['versus',12,[/(difference|versus|\bvs\b|better|instead|\bor\b).*(potted|bare ?root|container)|(potted|bare ?root).*(difference|versus|\bvs\b|better|or a?\s?(potted|bare))|what is (a )?bare ?root/],/cover|guarant/],
+ ['pot',13,[/\b(re)?pot(s|ted|ting)?\b|container|barrel/],/(soil|bigger|how many).*\bpots?\b|ship|free|difference|versus|\bvs\b|better/],
+ ['wait',14,[/heel|can't plant|(not|n't) (be )?(ready|able) to plant|(before|until) i (can )?plant|(keep|store|leave|hold|sit).*(alive|box|bag|garage|fridge|weeks?|days|until|longer)|how long (can|will|do).*(sit|wait|stay|last|keep)|no time to plant|wrapped up|(leave|keep|hold|store).*(till|until)|cover the roots|\bsand\b|sawdust|temperature|how (cold|warm)|fridge|refrigerat|(ground|soil|yard|garden) .*(mud\w*|soggy|too wet)/],/ship|deliver|water|soak|bucket|order/],
+ ['hold',15,[/(move|change|push|set) (my |the )?(ship|deliver)\w* (date|day)|(hold|delay|later|sooner|earlier|faster|rush|expedit\w*|early|postpone|specific (day|date)|certain (day|date)).*(ship\w*|deliver\w*|order|trees?|send)|(ship\w*|deliver\w*|send|order).*(hold|delay|later|sooner|earlier|faster|rush|expedit\w*|early|specific|certain|postpone|until|wait)|vacation|need (it|them) (after|before|by|later)|(until|when) i'?m? ?(am )?(back|home)|(ship|send|deliver).*\b(in|after|by) (jan|feb|mar|apr|may|spring)/],/how early|too late|when (do|does|will|is|are)/],
+ ['cancel',16,[/cancel|(order\w*|bought) .*(twice|by mistake|by accident)|duplicate|swap|switch|(chang\w*|edit|updat\w*|fix|add|remove|modify|wrong).*(order|address)|(order|address).*(change|edit|update|wrong|add|remove)/],/who|discount/],
+ ['track',17,[/track|status|haven't heard|(order|payment) go through|where('s| is| are) (my|the|our)\b.*(order|tree|package|box|stuff|shipment)|(order|package|shipment|#? ?\d{4,}).*(status|arriv\w*|come|here|late|yet|shipped|hasn't|not)|hasn't (come|arrived|shipped)|still waiting|order (number|#)/],/buy|store|plant (it|them|my)/],
+ ['pickup',18,[/(come|drive (over|up|down)?).*(get|grab|pick) (it|them|my)|get (it|them) myself|local(ly)? deliver\w*|deliver\w* local(ly)?|pick\w* ?up|will call|collect|(take|get|grab|buy) .*(from|at) the (store|shop|nursery)/],/phone/],
+ ['organic',18,[/\borganic\b|certif\w*|\bgmo\b/],/fertiliz|spray|compost|soil/],
+ ['returns',18,[/\breturn\w*\b|send (\w+ ){1,3}back|\bexchange\b/]],
+ ['spray',19,[/spray|(red|bumpy|blister\w*) .*leaves|leaves .*(bumpy|blister\w*)|leaf curl|curl\w*|pesticide|fungicide|insecticide|copper|neem|aphid|\bpests?\b|fungus|blight|borer|scale\b|mites?/]],
+ ['soak',20,[/soak|bucket|roots?.*\bin water\b|stay in water|in water|hydrate/]],
+ ['feed',21,[/fertiliz\w*|compost|nitrogen|starter mix|sure start|\bfeed\b|manure|mycorrhiz\w*|amend\w*|bone meal|primestart|miracle ?gro|epsom/],/make (my own )?compost/],
+ ['gopher',22,[/gopher|vole|\bmoles?\b|root guard|wire basket/]],
+ ['stake',23,[/\bstak(e|es|ed|ing)\b|tie (it|the tree|them)|\btrellis\b|lean(s|ing)?\b|blow(s|ing|n)?\b|windy/]],
+ ['prune',24,[/prun\w*|\btrim\w*|cut (it|the (top|branches|tree)|back|them)|head(ing)? back/]],
+ ['size',25,[/how (tall|big|high|wide|old)|(tall|big|high|wide|size|height).*(get|grow|tree|be|will)|\b(dwarf|semi-?dwarf|standard)\b|mature (size|height)|how far (apart|from)|spacing|far apart|how much (room|space)|small(est|er) tree|small yard|shade my|fit in|(\b|\d)(foot|feet|ft)\b/],/hole|pot\b|snow|credit/],
+ ['stick',26,[/\b(sticks?|twigs?|whip|puny|skimpy|skinny|scraggly|thin|tiny|scrawny|small)\b(?! (yard|garden|space|lot))|no branches|(what|how) .*(look like|looks?)\b|is (that|this|it) normal/],/label|stick (it|them)/],
+ ['partner',27,[/pollin\w*|cross-?pollin|self[- ]?(fruitful|fertile|fruiting)|(need|have to|must|should i).*\b(two|2|second|another|pair|more than one)\b|(one|single|lone|1) (\w+ )?tree.*(fruit|enough|bear|produce|make)|buddy|\bmate\b|\b(male|female|boy|girl)\b|(is|are) (one|1|a single) (\w+ )?tree (ok|okay|fine|enough)|neighbou?r's|goes with|(two|2) \w+ or (one|1)|without another|another (tree|kind|one)|(fruit|bear).*(alone|on (its|their) own|by itself)|partner|on its own/]],
+ ['years',28,[/how (many years|long|soon).*(fruit|harvest|bear|apples|peaches|produce)|when.*(get|have|see|expect).*(fruit|harvest|apples|peaches|cherries)|(first|years?).*(harvest|fruit)\b/],/remove|flower|pick\b/],
+ ['zone',28,[/\bzones?\b|chill|climate|zip|where i live|my area|hot (summer|climate)|(grows?|do|does) (well |ok |okay |good |best )?(here|in (?!pots?|the ground|a |containers?)[a-z]+)|(good|best|right) .*(for|in) (my|southern|northern|the|central|coastal|zone|california|texas|oregon|nevada|arizona)|elevation|foothills|too (warm|hot|cold) here|i'm in |i live in /],/ship|come|arriv|deliver/],
+ ['site',28,[/where (do|should|can) i plant|full sun|(in|need|enough|much) (the )?(sun|shade)|clay|drain\w*|which side|(best|good|right) (place|spot|location)|\bshade\b(?! my)|(where|which).*(yard|garden)/]],
+ ['cost',29,[/discount|coupon|promo|bulk|cheaper|save|deal|price break|(more|\d+|ten|six|three|how many) trees.*(price|cost|off|buy|discount|cheap)|how much (is|are|do|does|for|would|will).*(trees?|cost)|\bcosts?\b|per tree|(any|on|a) sales?\b|price (for|of)|dozen|(break|better) (on )?(the )?price|quantity/],/ship|deliver|zone/],
+ ['ship',30,[/free.*(ship|deliver)|(ship|deliver).*(free|cost|price|fee|rate|much|charge)|(cost|price|fee|rate|much|charge).*(ship|deliver)|what is (the )?shipping|(ship|deliver)\w* included|include\w* (ship|deliver)\w*|postage|trees? shipped$|shipping (on|for) /],/hawaii|alaska|guarant|warrant|credit|claim/],
+ ['hawaii',31,[/hawaii|alaska|puerto rico|\bguam\b|virgin islands/]],
+ ['where',32,[/where do you ship|(ship|deliver|send|mail).*\b(to|in|outside|across|abroad)\b|canada|mexico|international|abroad|overseas|which states|what states|ship here|do you (go|send) to/],/when|zone|how much|cost|free|later|hold|\bin (jan|feb|mar|apr|may|spring)/],
+ ['when',33,[/when.*(ship|arriv|deliver|come|get (my|here|it|them)|in stock|available|send)|(ship|deliver|arriv).*(when|date|time|soon|start)|how (long|soon).*(ship|arriv|deliver|come|get)|season start|(back )?in stock|expected in stock|pre[- ]?order|best time to (order|buy)|when .*\border\b|going out|start\w* (to )?ship|(says?|said|shows?) (jan|feb)|jan(uary)? 15/],/what (do|should) i|potato|leaf/],
+ ['first',34,[/(just|today|finally|now).*(arrived|came|got here|received|delivered|got)|(arrives?|arrived|comes?|came|here).*(what (do|now|should|next)|first|next)|what (do|should) i do.*(arriv|come|get|when)|unpack|open the (box|bag)|dropped off|(now what|what now)$/],/broken|damag|wrong|leaf|leaves/],
+ ['plantby',35,[/planting time|(best |good )?time to plant|plant.*(rain|wet)|latest .*plant|last (day|date) to plant|too late to put|(won't|not) (get|be|arrive|come) .*(until|till) .*(apr|may)|when .*(plant|put (it|them) in)|(too (late|early)|can i|still|ok to|best time|should i).*\bplant\b|plant(ed|ing)? (it |them |my trees? )?(on|in|by|before|after) (jan|feb|mar|apr|may|jun|the (spring|winter|fall))|(late|early) .*plant|if i plant|deadline.*plant|plant.*deadline|(com(e|ing)|arriv\w*|get(ting)? here|deliver\w*).*\b(after|past|late|april)\b.*(april|cover|guarant|ok|still|1st|\b1\b)/],/how deep|where|pot|fertiliz|compost|hole|soak|water|apart|\btwo\b|clay|soil|garlic/],
+ ['depth',36,[/how deep|\bhole\b|graft|soil line|bury|buried|depth|how (do|should) i plant|planting (instructions|steps|guide)|which way|\bcone\b|spread (the roots|out)|\b(bump|knob|bulge)\b|bend .*(trunk|soil)/],/fertiliz|compost|broke|garlic/],
+ ['water',37,[/\b(over|under)?-?water(ing|ed)?\b|irrigat\w*|\bdrip\b|mulch|wood ?chips/],/in water|hot water|packing|\b(bag|box)\b/],
+ ['sick',40,[/(leaf|leaves|bark|trunk|tree|branch\w*|fruit|flowers?).*\b(yellow\w*|brown|spots?|spotted|holes?|wilt\w*|peel\w*|ooz\w*|leak\w*|sap|bugs?|ants?|eating|eaten|falling|fall(s|ing)? off|drop(s|ping)|sick|droop\w*|black)\b|\b(yellow\w*|spots?|holes?|wilt\w*|sap|ooz\w*|sick|bugs?|ants|something)\b.*(leaf|leaves|bark|trunk|tree|branch\w*)|\b(sticky|powdery|goo(ey)?|gunk)\b/]],
+ ['covers',50,[/guarant\w*|warrant\w*|\bcover(ed|s|age)?\b|\bpolicy\b/],/cover crop|\b(row|frost|ground|plant) covers?\b|privacy|cover (it|them|the)/],
+];
+// When two match the same words, the one on the left silences the ones on the right.
+const OVER={plantby:['zone'],broken:['depth','stick','covers','first','leaves','water','where','money','sick','pot'],wrong:['covers','track','cancel','first'],claim:['covers','leaves'],garlic:['covers','leaves','claim','broken','depth','money','when','plantby','sick'],soft:['leaves','covers','later','when','money','sick'],lemon:['leaves','pot','covers','ship','money','sick'],later:['plantby','leaves','covers','gopher','cold','sick'],money:['covers','leaves','claim','ship'],leaves:['covers','stick','partner','first','plantby','zone','when','sick','years','site'],cold:['wait','plantby','covers','leaves','first'],versus:['pot','when','size'],pot:['covers','size','plantby','stick','wait','leaves','depth','partner'],wait:['plantby','first','when','stick','water'],hold:['when','track','where','ship','wait','cancel','plantby'],cancel:['track','cost','where'],track:['when','where'],pickup:['person','when','wait'],returns:['money','feed','covers','where','pot','lemon'],spray:['leaves','when','feed','covers','sick'],soak:['water','depth','plantby'],feed:['depth','plantby','when','covers','site'],gopher:['depth'],size:['depth','partner','stick','cost','zone'],partner:['cost','size','years'],ship:['cost','where','covers'],hawaii:['where','ship','cost'],years:['when','partner','size'],zone:['where','cost','size'],site:['plantby','depth','zone'],cost:['partner'],when:['first','where','zone','plantby'],prune:['plantby','depth'],stake:['plantby','depth'],depth:['plantby','water','first'],person:['track','when','covers','cancel','who'],who:['person'],first:['plantby','when'],water:['plantby'],sick:['stick','feed','leaves','later']};
+const uniq=a=>[...new Set(a)];
+const order=id=>RULES.find(m=>m[0]===id)[1];
+const hits=s=>uniq(RULES.filter(([id,,m,no])=>m.every(x=>x.test(s))&&!(no&&no.test(s))&&!(OTHER.test(s)&&order(id)>18&&id!=='when'&&id!=='ship'&&id!=='where')).sort((a,b)=>a[1]-b[1]).map(m=>m[0]));
+const trim=ids=>ids.filter(i=>!ids.some(j=>j!==i&&(OVER[j]||[]).includes(i)&&!(OVER[i]||[]).includes(j)));
+const WEAK=['covers','first','stick','who','hello','thanks'];
+// Returns 0, 1 or 2 question ids. Two only when the text holds two clauses that mean different things.
+function ask(text){
+  const exact=Q.find(q=>norm(q.q)===norm(text));if(exact)return [exact.id];
+  const s=fix(text);if(UNSAFE.test(s))return [];
+  const whole=trim(hits(s));
+  const parts=s.split(/[?!.;]+\s|,\s| and (?=(?:i|do|does|how|what|when|where|can|is|are|will|should|my|also|the|add|put|use)\b)|\balso\b|\bplus\b/).map(x=>x.trim()).filter(x=>x.length>3);
+  if(parts.length>1){
+    let t=uniq(parts.flatMap(x=>trim(hits(x)).slice(0,1)));
+    if(t.some(x=>!WEAK.includes(x)))t=t.filter(x=>!WEAK.includes(x));
+    if(t.includes('when'))t=t.filter(x=>x!=='zone');
+    if(t.includes('lemon')||t.includes('soft'))t=t.filter(x=>x!=='leaves'&&x!=='covers');
+    t.sort((a,b)=>order(a)-order(b));
+    if(t.length>1)return t.slice(0,2);
+    if(t.length&&!whole.length)return t;}
+  if(!whole.length&&readDates(text).asked!=null&&s.split(' ').length<6)return ['leaves']; // "june 15?"
+  return whole.slice(0,1);
+}
+// "Did you mean": up to three questions that share a telling word with the text. Empty when nothing fits.
+const TAGS={cost:'price cost cheap expensive buy sale deal discount save pay many',partner:'fruit alone pair two another variety bee bees flowers blossom pollen',size:'tall big small height feet space room yard dwarf fit old',zone:'zone climate area hot cold winter chill region city state',versus:'bare root potted pot difference',years:'fruit years harvest crop first wait',organic:'organic certified natural gmo chemical',when:'ship ships arrive date january stock preorder season soon',ship:'shipping free cost fee delivery six',where:'ship state country deliver canada',hawaii:'hawaii alaska island',hold:'hold delay later vacation date ship sooner early',pickup:'store pick local grass valley drive collect',first:'arrived box open today came unpack',stick:'stick branches small thin bare ugly',broken:'broken damaged box roots dry moldy branch',wrong:'wrong missing instead label order box',plantby:'plant late early april date deadline spring',site:'where sun shade spot soil drain clay wind',depth:'hole deep graft roots bury soil trunk',soak:'soak water bucket hours roots',feed:'fertilizer compost feed nitrogen soil mix nutrients',water:'water dry rain drip mulch summer often',gopher:'gopher vole wire basket cage',stake:'stake wind tie lean support post',prune:'prune cut trim branches top',wait:'store garage cold wait week weeks keep alive heel',cold:'frozen snow ice freeze frost cold ground',pot:'pot container barrel patio balcony gallon',spray:'spray curl copper disease fungus bugs pest',leaves:'leaves buds dead alive green brown bark bare spring may june',soft:'strawberry asparagus berry vine crown plant',sick:'yellow spots sick wilting holes bugs bark sap fruit drop',covers:'guarantee warranty covered promise policy',claim:'claim photo photos send proof form email',money:'refund credit cash money store',later:'died summer gopher deer after dead',lemon:'lemon citrus olive avocado potted fig',returns:'return back exchange send unused',garlic:'garlic cloves bulbs',track:'order tracking status shipped where package',cancel:'cancel change address order mistake edit',person:'person call phone hours help talk open store'};
+function near(text){
+  if(UNSAFE.test(fix(text)))return [];
+  const w=fix(text).split(/[^a-z]+/).filter(x=>x.length>2).map(x=>x.replace(/(ing|ed|es|s)$/,''));
+  return Object.entries(TAGS).map(([id,t])=>[t.split(' ').filter(k=>w.includes(k.replace(/(ing|ed|es|s)$/,''))).length,id]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+}
+
+/* ---------- 5. Dates in a sentence ----------
+ asked = the day they are asking about, delivered = the day the tree came. "ordered", "bought", "planted" dates are ignored. */
+const YEAR=2027;
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const MRE='(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+function readDates(text){
+  const s=norm(text),out={asked:null,delivered:null,monthOnly:false},utc=(m,d)=>{const t=Date.UTC(YEAR,m,d),c=new Date(t);return c.getUTCMonth()===m&&c.getUTCDate()===d?t:null;};
+  const re=new RegExp(`\\b${MRE}\\.? (\\d{1,2})(?:st|nd|rd|th)?\\b(?!\\d)|\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${MRE}\\b|\\b(\\d{1,2})\\/(\\d{1,2})\\b`,'g');
+  for(const m of s.matchAll(re)){
+    const t=m[1]?utc(MON.indexOf(m[1].slice(0,3)),+m[2]):m[4]?utc(MON.indexOf(m[4].slice(0,3)),+m[3]):utc(+m[5]-1,+m[6]);if(t==null)continue;
+    const before=s.slice(0,m.index).split(/[,.;!?]|\band\b|\bbut\b/).pop();
+    if(/^ of\b/.test(s.slice(m.index+m[0].length)))continue; // "1/2 of my trees"
+    if(/(got|came|come|coming|arrived|arriving|received|delivered|delivery|here)\b/.test(before))out.delivered=t;
+    else if(/(ordered|bought|planted|plant|shipped|since|purchased|paid)\b/.test(before)||/^ ?(order|delivery)/.test(s.slice(m.index+m[0].length)))continue;
+    else out.asked=t;}
+  if(out.asked==null&&out.delivered==null){
+    const m=s.match(new RegExp(`\\b(in|it's|its|it is|early|mid|late|end of|beginning of|now) ${MRE}\\b(?! \\d)`));
+    if(m){const mo=MON.indexOf(m[2].slice(0,3)),d=/early|beginning/.test(m[1])?5:/mid/.test(m[1])?15:/late|end/.test(m[1])?25:(mo===4||mo===5)?1:15;out.asked=Date.UTC(YEAR,mo,d);out.monthOnly=!/early|beginning|mid|late|end/.test(m[1]);}}
+  return out;
+}
+
+/* ---------- 6. Help desk hours, for {OPEN} in the person answer ----------
+ Mon-Fri 7:30-4:30 Pacific, pages/contact-us. Holiday closures are only published for the store, so stay vague on holidays. */
+function openLine(d=new Date()){
+  const at=x=>Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(x).map(y=>[y.type,y.value]));
+  const p=at(d),q=at(new Date(+d+864e5)),t=+p.hour*60+ +p.minute,wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),work=wd>0&&wd<6,hol=x=>['1/1','12/25'].includes(x.month+'/'+x.day);
+  if(hol(p))return 'Today is a holiday, so they may be closed.';
+  if(work&&t>=450&&t<990)return "They're open now.";
+  if(work&&t<450)return "They're closed now and open today at 7:30 AM Pacific.";
+  if(wd<5&&hol(q))return "They're closed now, and tomorrow is a holiday.";
+  return `They're closed now and open ${wd===5||wd===6?'Monday':'tomorrow'} at 7:30 AM Pacific.`;
+}
+
+/* ---------- 7. Order cost card ---------- rates: any bare root tree page, "Bare Root Tree Savings & Free Shipping" */
+const PRICES=[59.99,64.99,69.99,74.99];
+const each=(n,p)=>Math.round(p*100*(n>=10?.85:n>=3?.95:1))/100;
+const total=(n,p)=>+(each(n,p)*n+(n<6?29.99:0)).toFixed(2);
+const usd=x=>'$'+x.toFixed(2);
+function costText(n,p){ // [heading, line, nudge or '']
+  const e=usd(each(n,p)),step=total(n+1,p)-total(n,p);
+  return [`${usd(total(n,p))} for ${n} tree${n>1?'s':''}`,
+    `${e} each${n>=10?' with 15% off':n>=3?' with 5% off':''}, ${n<6?'plus $29.99 shipping':'and shipping is free'}.`,
+    n===1?`A second tree adds ${usd(step)}. Shipping stays $29.99.`:n===2?`A third tree adds ${usd(step)}, because 5% comes off all three.`:n<5?'Six ship free.':n===5?`A sixth tree adds only ${usd(step)}, because six ship free.`:n<9?'At ten trees, 15% comes off all of them.':n===9?`Ten trees cost ${usd(-step)} less than nine.`:''];
+}
+const COST_NOTE="Worked out from the shop's listed rates, before tax, for the lower 48 states. The shop's checkout sets the final price.";
+
+/* ---------- 8. Size card ----------
+ Averages: the last two gallery pictures on products/apple-fuji-red-semi-dwarf ("average ranges for most trees").
+ Never pruned: the rootstock chart linked from the same page. M-111 (Fuji, Gala, Honey Crisp) about 15-25 ft, Citation peach 8-14 ft. */
+const SIZES=[ // button, low ft, high ft, drawing units per foot, heading, line, second line (optional)
+  ['On arrival',4,4,22,'About 4 feet','One to two years old, with no soil and no pot. The trunk is ½ to ¾ of an inch thick.'],
+  ['Dwarf',8,10,12.2,'8 to 10 feet on average','Up to about twice as tall as the person.'],
+  ['Semi-dwarf',12,15,8.1,'12 to 15 feet on average','Two to three times as tall as the person.','<b>The kind of fruit matters too.</b> If nobody prunes it, the shop\'s rootstock chart says 15 to 25 feet for a semi-dwarf Fuji apple, and 8 to 14 for a semi-dwarf peach.'],
+  ['Standard',18,30,4.07,'18 to 30 feet on average',"Standard means full size here, not ordinary."]];
+const SIZE_NOTE="The shop's averages for most trees, next to a person of 5½ feet. Check the page for your variety.";
+
+/* ---------- 9. Help desk note ----------
+ fields: order, tree, many, what (free text). photos: tile labels. need: how each photo is named when it's missing. miss: the same for the free text. */
+const NOTES={
+  claim:{title:'Claim: no leaves this spring',fields:['order','tree','many'],photos:['Scratch test, close up','Whole tree in the ground'],need:['scratch test photo','photo of the whole tree'],end:'Claims close on June 15.'},
+  wrong:{title:'Wrong or missing item',fields:['order','what'],ask:'What came, and what should have come?',miss:'what came',photos:['The tree','The package'],need:['photo of the tree','photo of the package'],end:'Report it within 3 days of delivery.'},
+  change:{title:'Change to an order',fields:['order','what'],ask:'What should change?',miss:'what should change',end:'Nothing changes until the shop confirms it.'},
+  sick:{title:'Tree looks sick',fields:['tree','what'],ask:'What do you see?',miss:'what you see',photos:['Whole tree','Close up'],need:['photo of the whole tree','close-up photo'],end:''},
+  person:{title:'Question for a person',fields:['what'],ask:'Your question',miss:'your question',end:''}};
+const NOTE_WORDS={order:['Order number','GROW12345'],tree:['Tree','Fuji apple'],many:['How many','']};
+const NOTE_FOOT='This sample sends nothing. In a live chat the note would go straight to the help desk.';
+// v: {order,tree,many,what}, ph: [true,false]. Returns {missing:[...], text}. Show text with textContent, never innerHTML.
+function noteText(kind,v,ph=[]){
+  const c=NOTES[kind],miss=[],row=[c.title],get=(k,l)=>{const x=(v[k]||'').trim();if(!x)miss.push(l.toLowerCase());return x||'(missing)';};
+  if(c.fields.includes('order'))row.push('Order: '+get('order','Order number'));
+  if(c.fields.includes('tree'))row.push('Tree: '+get('tree','Tree')+(c.fields.includes('many')&&v.many>1?`, ${v.many} of them`:''));
+  if(c.fields.includes('what'))row.push('Message: '+get('what',c.miss));
+  if(c.photos){c.photos.forEach((p,i)=>ph[i]||miss.push(c.need[i]));row.push('Photos: '+(c.photos.filter((p,i)=>ph[i]).map(p=>p.split(',')[0].toLowerCase()).join(', ')||'(missing)'));}
+  if(c.end)row.push(c.end);
+  return {missing:miss,text:row.join('\n')};
+}
+
+/* ---------- 10. "For the shop" panel ---------- [bold words, text, question it opens] */
+const SHOP={
+  lead:'Your pages already answer most tree questions. These are a few things noticed on groworganic.com while writing this sample, December 26, 2026.',
+  parts:[
+    ['Pages that give different answers',[
+      ['Soaking the roots.','Overnight, one to four hours, or no single answer.','soak'],
+      ['Fertilizer at planting.','In the hole, on top of the soil, or none. Compost advice varies too.','feed'],
+      ['Peach leaf curl.',"Spray at three set times, or don't go by dates.",'spray'],
+      ['How tall a semi-dwarf Fuji gets.','The last picture on its page says 12 to 15 feet. The chart linked from the same page says 15 to 25, if nobody prunes it.','size']]],
+    ['Answers that are hard to find',[
+      ['When a tree ships.','Tree pages give January 15. Only the order tracking page says that this is an estimate of when the shop gets the trees in.','when'],
+      ['The Orchard Planner.','It loads in a frame, so a search engine or an assistant may see only the words Request an orchard quote.','partner']]],
+    ['Worth telling customers',[
+      ['Ten trees cost a little less than nine','at the listed discounts, and a sixth tree saves the $29.99 shipping.','cost']]]],
+  asked:'Asked here, no answer yet',
+  none:"Nothing yet. Ask something this sample can't answer and it shows up here.",
+  end:'Your site already has an Intercom chat. Cards like these can be built to open inside it.',
+  link:['How Intercom does that','https://developers.intercom.com/docs/canvas-kit']};
+
+const src=ks=>`<p class="src">From ${ks.map(k=>Array.isArray(k)?anchor(...k):link(k)).join(' and ')}</p>`;
+const anchor=(n,u)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`,link=k=>anchor(...P[k]);
+const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild;};
+const $=id=>document.getElementById(id),by=id=>Q.find(q=>q.id===id);
 
 /* ---------- dates ---------- */
 const Y=2027,DAY=864e5,D0=Date.UTC(Y,2,22),LAST=91;
@@ -161,23 +482,15 @@ const M={plant:Date.UTC(Y,3,1),leaf:Date.UTC(Y,4,15),reach:Date.UTC(Y,5,1),end:D
 const f=(t,m)=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:m,day:'numeric'}).format(t);
 const long=t=>f(t,'long'),short=t=>f(t,'short');
 const days=n=>n===1?'1 day':`${n} days`;
-const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-function findDate(s){
-  let m=s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? (\d{1,2})\b/),mo,d;
-  if(m){mo=MON.indexOf(m[1]);d=+m[2];}
-  else if(m=s.match(/\b(\d{1,2})(?:st|nd|rd|th)?(?: of)? (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/)){mo=MON.indexOf(m[2]);d=+m[1];}
-  else if(m=s.match(/\b(\d{1,2})\/(\d{1,2})\b/)){mo=+m[1]-1;d=+m[2];}
-  if(!m)return null;
-  const t=Date.UTC(Y,mo,d),c=new Date(t);
-  return c.getUTCMonth()===mo&&c.getUTCDate()===d?t:null;
-}
 function answer(t){
+  if(t===M.plant)return ['Today is the last day to plant',`<p>To stay covered, the tree has to be in the ground today. If it's already planted, it's too early to expect leaves. Give it until May 15.</p><p>If the soil is frozen, contact customer service right away.</p>`];
   if(t<M.plant)return ["Get it in the ground by April 1",`<p>It's too early to expect leaves. What counts now is planting: you have until April 1 to have the tree in the ground and stay covered.</p><p>If the soil is frozen, contact customer service before that date.</p>`];
   if(t<M.leaf)return ["Give it time until May 15",`<p>Scratch the bark lightly. Green underneath means the tree is alive and still waking up, so check its water, sun and warmth.</p><p>If it's brown underneath, email the help desk now. If there are still no leaves on May 15, email them then.</p>`];
   if(t<=M.reach)return [t<M.reach?`Contact the help desk now, by June 1 at the latest`:'Contact the help desk today',`<p>Send your order number, the tree's name and how many are affected. Add a close-up of the scratch test first, then a photo of the whole tree in the ground.</p><p>Leave the tree planted. They'll tell you if they need to see the roots. Everything has to be in by June 15.</p>`];
   if(t<=M.end)return [t<M.end?`Send everything now. You have ${days((M.end-t)/DAY)} left`:'Today is the last day. Send everything now',`<p>June 1 was the date to get in touch, but claims are accepted through June 15. Send the order number, the tree's name, how many are affected, a close-up of the scratch test and a photo of the whole tree.</p><p>Don't dig it up unless they ask.</p>`];
-  return ["The claim date has passed",`<p>Claims had to arrive by June 15, and the shop says later ones are denied. An assistant shouldn't promise an exception.</p><p>It can still offer to pass the question to the help desk, which can say whether the tree is worth keeping.</p>`];
+  return ["The claim date has passed",`<p>Claims had to arrive by June 15, and the shop says later ones are denied. You can still ask the help desk, but this sample can't promise an exception.</p>`];
 }
+
 
 /* ---------- drawing ---------- */
 function branch(x,y,a,l,w,o){const X=x+Math.cos(a)*l,Z=y+Math.sin(a)*l;o.push([x,y,X,Z,w]);if(l>15){branch(X,Z,a-.42,l*.7,w*.66,o);branch(X,Z,a+.36,l*.74,w*.66,o);}else o.tips.push([X,Z]);return o;}
@@ -187,16 +500,23 @@ function tree(x,y,s,green){
 }
 function root(x,y,a,l,w){const X=x+Math.cos(a)*l,Z=y+Math.sin(a)*l;return `<path d="M${x} ${y}Q${((x+X)/2).toFixed(1)} ${((y+Z)/2+5).toFixed(1)} ${X.toFixed(1)} ${Z.toFixed(1)}" stroke-width="${w.toFixed(1)}"/>`+(l>16?root(+X.toFixed(1),+Z.toFixed(1),a+.3,l*.55,w*.6)+root(+X.toFixed(1),+Z.toFixed(1),a-.25,l*.6,w*.6):'');}
 const roots=(x,y,l,w=3.4)=>`<g stroke="var(--root)" fill="none" stroke-linecap="round">${[.35,.95,1.55,2.15,2.75].map(a=>root(x,y,a,l,w)).join('')}</g>`;
-const back=(p,ground)=>`<rect width="560" height="210" fill="var(--air)"/><circle cx="${(60+p*440).toFixed(0)}" cy="${(80-Math.sin(p*Math.PI)*18).toFixed(0)}" r="19" fill="light-dark(#f5c84c,#d9b04a)"/><path d="M0 128q90-34 190-12t200-6 170 10v40H0z" fill="light-dark(#b9cdb0,#2c4030)"/><rect y="150" width="560" height="60" fill="var(--soil)"/><rect y="148" width="560" height="7" fill="${ground||'var(--grass)'}"/>`;
+const back=(p,ground)=>`<rect width="560" height="210" fill="var(--air)"/><circle cx="${(60+p*472).toFixed(0)}" cy="${(80-Math.sin(p*Math.PI)*18).toFixed(0)}" r="19" fill="light-dark(#f5c84c,#d9b04a)"/><path d="M0 128q90-34 190-12t200-6 170 10v40H0z" fill="light-dark(#b9cdb0,#2c4030)"/><rect y="150" width="560" height="60" fill="var(--soil)"/><rect y="148" width="560" height="7" fill="${ground||'var(--grass)'}"/>`;
 
-/* ---------- widgets that sit inside a reply ---------- */
+/* ---------- widgets that sit inside a reply: (argument, typed text, options) ---------- */
 let uid=0;
-function wSeason(o={}){
+const calOpen=()=>Date.now()<Date.UTC(2027,5,16,7);
+const calLink=()=>calOpen()?'<p><a class="cal" href="tree-dates-2027.ics">Save the four dates to my calendar</a></p>':'';
+const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,dozen:12};
+function countIn(text){const m=fix(text||'').match(/\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen) (?:(?!and|or|of)[a-z-]+ ){0,2}?trees?\b/);if(!m)return null;const n=NUM[m[1]]||+m[1];return n>=1&&n<=12?n:null;}
+const seg4=(a,l)=>`<div class="seg four" role="group" aria-label="${l}">${a.map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join('')}</div>`;
+const press=(w,i)=>w.querySelectorAll('.four [data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+const sky=()=>back(.35).replace(/<circle[^>]*>/,'');
+function wSeason(arg,text,o={}){
   const id='s'+(++uid),pos=t=>((t-D0)/DAY/LAST).toFixed(4);
   const w=el(`<section class="w season" aria-label="Answer by date"><svg class="scene" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="in">
    <div class="when"><label for="${id}">Asked on</label><output for="${id}"></output></div>
    <div class="track"><input type="range" id="${id}" min="0" max="${LAST}"><div class="marks">${['plant','leaf','reach','end'].map(k=>`<button type="button" data-d="${(M[k]-D0)/DAY}" style="left:calc(15px + (100% - 30px)*${pos(M[k])})" aria-label="Go to ${long(M[k])}">${short(M[k])}</button>`).join('')}</div></div>
-   <div class="say" aria-live="polite"></div></div></section>`);
+   <div class="say" aria-live="polite"></div>${calLink()}</div></section>`);
   const r=w.querySelector('input'),say=w.querySelector('.say');
   const draw=()=>{const d=+r.value,t=D0+d*DAY,p=d/LAST,g=Math.min(1,Math.max(0,(p-.35)/.35)),[h,b]=answer(t);
     w.querySelector('output').textContent=long(t);r.setAttribute('aria-valuetext',long(t));
@@ -207,8 +527,8 @@ function wSeason(o={}){
   w.querySelector('.marks').onclick=e=>{const b=e.target.closest('button');if(b){r.value=b.dataset.d;draw();}};
   draw();return w;
 }
-function wShip(){
-  const n={b:3,p:3},rows=[['b','Bare root trees',29.99],['p','Potted plants',19.99]];
+function wShip(arg,text,o={}){
+  const c=o.typed&&!/potted/.test(text)&&countIn(text),n=c?{b:c,p:0}:{b:3,p:3},rows=[['b','Bare root trees',29.99],['p','Potted plants',19.99]];
   const w=el(`<section class="w" aria-label="Shipping by group"><div class="in">${rows.map(([k,l])=>`<div class="row" data-k="${k}"><b>${l}</b><div class="step"><button type="button" data-s="-1" aria-label="One fewer: ${l}">&minus;</button><output aria-live="off"></output><button type="button" data-s="1" aria-label="One more: ${l}">+</button></div><p aria-live="polite"></p></div>`).join('')}<p class="src">For plants that qualify, by FedEx or UPS, in the lower 48 states.</p></div></section>`);
   const draw=()=>rows.forEach(([k,l,c])=>{const r=w.querySelector(`[data-k=${k}]`),v=n[k];r.querySelector('output').textContent=v;
     r.querySelector('[data-s="-1"]').disabled=!v;
@@ -245,51 +565,133 @@ function wPot(){
   draw('pot');return w;
 }
 
+function wCost(arg,text){
+  const id='c'+(++uid);let price=0,n=countIn(text)||5;
+  const w=el(`<section class="w" aria-label="Order cost"><svg class="scene full" viewBox="0 70 560 104" aria-hidden="true"></svg><div class="in"><div class="when"><label for="${id}">Bare root trees</label><output for="${id}"></output></div>
+   <div class="track t2"><input type="range" id="${id}" min="1" max="12"><div class="marks">${[[3,'5% off'],[6,'ships free'],[10,'15% off']].map(([k,t])=>`<button type="button" class="m2" data-n="${k}" style="left:calc(15px + (100% - 30px)*${((k-1)/11).toFixed(4)})" aria-label="${k} trees, ${t}"><b>${k}</b><br>${t}</button>`).join('')}</div></div>
+   <div class="grp"><p class="src">Price of each tree</p>${seg4(PRICES.map(usd),'Price of each tree')}</div><div class="say" aria-live="polite"></div><p class="src">${COST_NOTE}</p></div></section>`);
+  const r=w.querySelector('input'),draw=()=>{n=+r.value;const [h,l,x]=costText(n,PRICES[price]);
+    w.querySelector('output').textContent=n;r.setAttribute('aria-valuetext',n===1?'1 tree':n+' trees');press(w,price);
+    w.querySelector('.say').innerHTML=`<h3>${h}</h3><p>${l}</p>${x?`<p><b>${x}</b></p>`:''}`;
+    w.querySelector('svg').innerHTML=sky()+Array.from({length:12},(_,i)=>`<g opacity="${i<n?1:.18}">${tree(28+i*45.8,150,.6,1)}</g>`).join('');};
+  r.value=n;r.oninput=draw;
+  w.onclick=e=>{const m=e.target.closest('[data-n]'),b=e.target.closest('[data-i]');if(m)r.value=m.dataset.n;else if(b)price=+b.dataset.i;else return;draw();};
+  draw();return w;
+}
+const person=(x,h)=>`<g transform="translate(${x} 150) scale(${h/100})" fill="light-dark(#5d5a55,#c9cdca)"><circle cy="-91" r="9"/><path d="M-13-78q13-6 26 0l3 34-6 1-3-20 2 63h-7l-2-34-2 34h-7l2-63-3 20-6-1z"/></g>`;
+function wSize(arg,text){
+  const s=fix(text||'');
+  const start=arg!=null?+arg:/semi/.test(s)?2:/dwarf/.test(s)?1:/standard|full.?size/.test(s)?3:/arriv|\bcomes?\b|how old/.test(s)?0:2;
+  const w=el(`<section class="w" aria-label="Tree size"><svg class="scene full" viewBox="0 0 560 210" aria-hidden="true"></svg><div class="in">${seg4(SIZES.map(x=>x[0]),'Type of tree')}<div class="say" aria-live="polite"></div><p class="src">${SIZE_NOTE}</p></div></section>`);
+  const draw=i=>{const [,lo,hi,u,h,l,x]=SIZES[i],k=hi*u/(i?108.9:97.6),y=v=>(150-v*u).toFixed(1);press(w,i); // the drawn tree is 108.9 units tall in leaf, 97.6 bare
+    w.querySelector('.say').innerHTML=`<h3>${h}</h3><p>${l}</p>${x?`<p>${x}</p>`:''}`;
+    w.querySelector('svg').innerHTML=sky()+(lo<hi?`<path d="M90 ${y(hi)}h380M90 ${y(lo)}h380" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 7" fill="none"/>`:'')+person(170,5.5*u)+`<g transform="translate(330 150) scale(${k.toFixed(3)})">${tree(0,0,1.05,i?1:null)}${i?'':roots(0,4,24)}</g>`;};
+  w.onclick=e=>{const b=e.target.closest('[data-i]');if(b)draw(+b.dataset.i);};
+  draw(start);return w;
+}
+const leafShape='M9 38C7 20 17 8 38 8c0 20-11 31-29 30z';
+const ICON={
+  'Scratch test, close up':'<path d="M4 34 42 12" stroke="var(--wood)" stroke-width="15" stroke-linecap="round"/><path d="M15 28 31 18.500" stroke="light-dark(#a9d27f,#8fc26a)" stroke-width="6" stroke-linecap="round"/>',
+  'The package':'<path d="M6 15 23 8l17 7v18l-17 7-17-7z" fill="light-dark(#dcb98c,#8a6a45)"/><path d="M6 15l17 7 17-7M23 22v18" fill="none" stroke="var(--wood)" stroke-width="2"/>',
+  'Close up':`<path d="${leafShape}" fill="light-dark(#5d9a3c,#79b558)"/><path d="M7 40 28 18" stroke="var(--card)" stroke-width="1.800"/><g fill="light-dark(#8a5a1c,#4a2f0e)"><circle cx="20" cy="18" r="2.600"/><circle cx="29" cy="27" r="2.200"/><circle cx="31" cy="14" r="1.800"/></g>`};
+const treeIcon=ground=>`<g transform="translate(-11.700 ${ground?-10:-8}) scale(.34)">${tree(102,150,1.05,null)}</g>${ground?'<path d="M4 41h38" stroke="var(--soil)" stroke-width="5" stroke-linecap="round"/>':''}`;
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+function wNote(kind,text,o={}){
+  const c=NOTES[kind],id='n'+(++uid),v={order:'',tree:'',many:1,what:''},ph=(c.photos||[]).map(()=>false);
+  if(o.typed){const s=fix(text),p=PARTNERS.find(p=>p[0].test(s)),n=text.match(/(?:#|\border (?:number |no\.? )?#?)([a-z]{0,5}\d{4,12})\b/i);
+    if(p&&c.fields.includes('tree'))v.tree=p[1];if(n)v.order=n[1];
+    if(kind!=='person')v.what=text.slice(0,300);}
+  if(kind==='person'&&o.prev)v.what=o.prev.slice(0,300);
+  const field=k=>k==='what'?`<div class="fld wide"><label for="${id}what">${c.ask}</label><textarea id="${id}what" data-k="what" rows="3" maxlength="300"></textarea></div>`
+    :k==='many'?`<div class="fld wide many"><b id="${id}many">How many</b><div class="step" role="group" aria-labelledby="${id}many"><button type="button" data-s="-1" aria-label="One fewer">&minus;</button><output></output><button type="button" data-s="1" aria-label="One more">+</button></div></div>`
+    :`<div class="fld${c.fields.length>2?'':' wide'}"><label for="${id+k}">${NOTE_WORDS[k][0]}</label><input type="text" id="${id+k}" data-k="${k}" maxlength="60" autocomplete="off" placeholder="${NOTE_WORDS[k][1]}"></div>`;
+  const w=el(`<section class="w note" aria-label="${c.title}"><div class="in"><div class="flds">${c.fields.map(field).join('')}</div>${c.photos?`<div class="shots duo" role="group" aria-label="Photos you have">${c.photos.map((p,i)=>`<button type="button" data-p="${i}" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${ICON[p]||treeIcon(/ground/.test(p))}</svg><span>${p}</span></button>`).join('')}</div>`:''}
+   <div class="say"><h3 aria-live="polite"></h3><div class="gets"><b>The help desk gets</b><p class="txt"></p></div><button type="button" class="copy"><span aria-live="polite">Copy the note</span></button><p class="src">${NOTE_FOOT}</p></div>${kind==='claim'?calLink():''}</div></section>`);
+  const out=w.querySelector('.txt'),btn=w.querySelector('.copy span');
+  const draw=()=>{const t=noteText(kind,v,ph);w.querySelector('h3').textContent=t.missing.length?'Still missing: '+list(t.missing):'Ready to send';out.textContent=t.text;
+    const m=w.querySelector('.many output');if(m){m.textContent=v.many;w.querySelector('[data-s="-1"]').disabled=v.many<2;w.querySelector('[data-s="1"]').disabled=v.many>19;}};
+  w.querySelectorAll('[data-k]').forEach(i=>{i.value=v[i.dataset.k];i.oninput=()=>{v[i.dataset.k]=i.value;draw();};});
+  w.onclick=async e=>{const p=e.target.closest('[data-p]'),s=e.target.closest('[data-s]');
+    if(p){const i=+p.dataset.p;ph[i]=!ph[i];p.setAttribute('aria-pressed',ph[i]);draw();}
+    if(s){v.many=Math.min(20,Math.max(1,v.many+ +s.dataset.s));draw();}
+    if(e.target.closest('.copy')){try{await navigator.clipboard.writeText(out.textContent);btn.textContent='Copied';}
+      catch{const g=document.createRange();g.selectNodeContents(out);const x=getSelection();x.removeAllRanges();x.addRange(g);btn.textContent='Select the text above and copy it';}
+      setTimeout(()=>btn.textContent='Copy the note',btn.textContent==='Copied'?2000:6000);}};
+  draw();return w;
+}
+const W={wSeason,wShip,wPhotos,wCold,wPot,wCost,wSize,wNote};
+
 /* ---------- conversation ---------- */
-const log=$('log'),scroll=$('scroll');
-const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
-const STOP=new Set('the and for with you your what when how can does did its have has was are this that from into out get got put should will before'.split(' '));
-const words=s=>norm(s).split(/[^a-z]+/).filter(w=>w.length>2&&!STOP.has(w));
-const match=s=>Q.find(q=>norm(q.q)===s)||Q.find(q=>q.m.every(r=>r.test(s)));
-function near(s){const ws=words(s).map(w=>w.replace(/(ing|ed|es|s)$/,''));return Q.map(q=>[ws.filter(w=>norm(q.q+' '+q.a).includes(w)).length,q]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);}
-function chips(qs){return el(`<div class="chips" role="group" aria-label="Ask next">${qs.map(q=>`<button type="button" data-q="${q.id}">${q.q}</button>`).join('')}</div>`);}
-function reply(q,text,typed){
-  const it=el('<div class="it"></div>'),add=h=>it.append(el(h)),o={};let note='',main=q.a;
-  if(q.id==='leaves'){const t=findDate(text);if(t!=null){const d=Math.round((t-D0)/DAY);o.d=Math.min(LAST,Math.max(0,d));
-    main=`<p><b>${long(t)}:</b> ${answer(D0+o.d*DAY)[0]}. Move the date to see how that changes.</p>`;
-    if(o.d!==d)note=`<p>The slider runs from March 22 to June 21. ${long(t)} gets the same answer as ${long(D0+o.d*DAY)}.</p>`;}}
-  const took=typed&&norm(text)!==norm(q.q)?`<p class="took">Closest checked question: "${q.q}"</p>`:'';
-  const tag=q.k==='x'?'<span class="tag x">The pages disagree</span>':q.k==='p'?'<span class="tag p">Goes to a person</span>':'';
-  const plain=!q.w&&!q.two&&!q.after;
-  add(`<div class="bub">${took}${tag}${main}${note}${plain&&q.s?src(q.s):''}</div>`);
-  if(q.w){const w=q.w(o);if(!q.after)w.querySelector('.in').append(el(src(q.s)));it.append(w);}
-  if(q.two)add(`<div class="two">${q.two.map(([b,k])=>`<div><b>${b}</b>${link(k)}</div>`).join('')}</div>`);
-  if(q.after)add(`<div class="bub">${q.after}${q.s?src(q.s):''}</div>`);
-  it.append(chips(q.n.map(by)));return it;
+const log=$('log'),scroll=$('scroll'),asked=[];let prev='';
+const listed=Q.filter(q=>q.k!=='h');
+function chips(qs,extra=''){return el(`<div class="chips" role="group" aria-label="Ask next">${qs.map(q=>`<button type="button" data-q="${q.id}">${q.q}</button>`).join('')}${extra}</div>`);}
+function today(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));return Date.UTC(p.year,p.month-1,p.day);}
+// What the date card starts on, and the words above it.
+function leafStart(text){
+  const {asked:t,delivered,monthOnly}=readDates(text),place=t=>Math.min(LAST,Math.max(0,Math.round((t-D0)/DAY)));let d,main;
+  if(t!=null){d=place(t);const mo=new Date(t).getUTCMonth(),name=monthOnly?new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long'}).format(t):long(t);
+    if(monthOnly&&(mo===4||mo===5))main=`<p>Pick your exact day in ${name}, because the answer changes during the month.</p>`;
+    else if(mo>9)main=`<p><b>${name}:</b> Bare branches are normal this late in the year. For a tree planted last spring, the claim date was June 15.</p>`;
+    else main=`<p><b>${name}:</b> ${answer(D0+d*DAY)[0]}. Move the date to see how that changes.</p>`;
+    if(mo<=9&&D0+d*DAY!==t)main+=`<p>The slider runs from March 22 to June 21. ${name} gets the same answer as ${long(D0+d*DAY)}.</p>`;
+  }else{const n=today(),now=n>=D0&&n<=D0+LAST*DAY;d=now?(n-D0)/DAY:59;main=`<p>That depends on the date. I've set it to ${now?'today, ':''}${long(D0+d*DAY)}, so move it to your day.</p>`;}
+  if(delivered>M.plant)main+='<p>It came after April 1, so the rule is to plant it promptly. The June 15 claim date stays the same.</p>';
+  if(/persimmon/.test(fix(text)))main+='<p><b>Persimmons wake up late.</b> After the first soaking, don\'t water again until the buds start to open. The shop says too much water is the main reason bare root persimmons fail.</p>';
+  return {d,main};
 }
-function unknown(s){
-  const n=near(s),it=el('<div class="it"></div>');
-  it.append(el(`<div class="bub"><p>I don't have a checked answer for that, so I won't guess. This sample only knows 14 questions.</p><p>A live assistant would pass it to the help desk, which is open Monday to Friday. ${n.length?'These are the closest ones I have.':'You could try one of these.'}</p></div>`));
-  it.append(chips(n.length?n:[by('leaves'),by('ship'),by('soak')]));return it;
+function part(it,q,text,typed,second){
+  const add=h=>it.append(el(h)),o={typed,prev};let main=q.a.replace('{OPEN}',openLine()),s=q.s,took=typed&&q.k!=='h'&&norm(text)!==norm(q.q)?`Answering "${q.q}"`:'';
+  if(q.id==='leaves'){const l=leafStart(text);main=l.main;o.d=l.d;}
+  if(q.id==='partner'){const p=typed&&partnerAnswer(text);if(p){main=p.a;s=[p.src,...s];took='';}}
+  if(second)took=`You also asked "${q.q}"`;
+  const tag=q.k==='x'?'<span class="tag x">The shop\'s pages differ</span>':q.k==='p'?'<span class="tag p">Goes to a person</span>':'';
+  const boxes=q.two||q.cards,last=q.after?'after':boxes?'bub':q.w?'w':'bub',from=s?src(s):'';
+  add(`<div class="bub">${took?`<p class="took">${took}</p>`:''}${tag}${main}${last==='bub'?from:''}</div>`);
+  if(q.w){const [n,arg]=q.w.split(':'),w=W[n](arg,text,o);if(last==='w'&&from)w.querySelector('.in').append(el(from));it.append(w);}
+  if(boxes)add(`<div class="two${q.cards?' plain':''}${boxes.length>2?' n3':''}">${boxes.map(([b,k])=>`<div><b>${b}</b>${q.cards?`<p>${k}</p>`:link(k)}</div>`).join('')}</div>`);
+  if(q.after)add(`<div class="bub">${q.after}${from}</div>`);
 }
-function say(text,q,typed){
-  log.querySelectorAll('.chips').forEach(c=>c.remove());
-  const me=el('<div class="me"></div>');me.textContent=text;me.prepend(el('<span class="sr">You asked: </span>'));
-  const it=q?reply(q,norm(text),typed):unknown(norm(text));log.append(me,it);return me;
+function reply(ids,text,typed,next){
+  const it=el('<div class="it"></div>'),qs=ids.map(by);qs.forEach((q,i)=>part(it,q,text,typed,i>0));
+  const n=qs.length>1?[...new Set([0,1,2].flatMap(i=>qs.map(q=>q.n[i])))]:qs[0].n;
+  it.append(chips((next||n).filter(i=>i&&!ids.includes(i)).slice(0,3).map(by)));return it;
 }
+function unsure(ids,text){
+  const it=el('<div class="it"><div class="bub"><p>I\'m not sure which one you mean.</p></div></div>'),c=chips(ids.map(by),'<button type="button" class="none">None of these</button>');
+  c.querySelector('.none').onclick=()=>{show('None of these',noAnswer(text));scroll.focus({preventScroll:true});};it.append(c);return it;
+}
+function noAnswer(text){
+  const t=text.length>120?text.slice(0,117).trimEnd()+'...':text,i=asked.findIndex(x=>norm(x)===norm(t));if(i>=0)asked.splice(i,1);
+  asked.unshift(t);asked.length=Math.min(10,asked.length);$('shop').textContent=`For the shop (${asked.length})`;
+  const it=el(`<div class="it"><div class="bub"><p>I don't have an answer for that from the shop's pages, so I won't guess.</p><p>In a live chat it would go to a person, and onto the shop's list of answers to write.</p><button type="button" class="seelist">See that list</button></div></div>`);
+  it.querySelector('.seelist').onclick=openShop;it.append(chips(['leaves','when','person'].map(by)));return it;
+}
+function put(text,it){log.querySelectorAll('.chips').forEach(c=>c.remove());const me=el('<div class="me"></div>');me.textContent=text;me.prepend(el('<span class="sr">You asked: </span>'));log.append(me,it);return me;}
+// Put the question at the top so the whole reply can be read below it.
+function show(text,it){const me=put(text,it);scroll.scrollTo({top:me.offsetTop-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
 function send(text,typed){
-  const s=norm(text);if(!s)return;
-  const me=say(text.trim(),match(s),typed);
-  // Put the question at the top so the whole reply can be read below it.
-  scroll.scrollTo({top:me.offsetTop-10,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  text=text.trim();if(!norm(text))return;
+  const ids=ask(text),n=ids.length?[]:near(text);
+  show(text,ids.length?reply(ids,text,typed):n.length?unsure(n,text):noAnswer(text));
+  if(!ids.length||by(ids[0]).k!=='h'&&!ids.includes('person'))prev=text;
 }
 $('form').onsubmit=e=>{e.preventDefault();const i=$('ask');send(i.value,true);i.value='';if(matchMedia('(pointer:coarse)').matches)i.blur();};
-log.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){send(by(b.dataset.q).q);scroll.focus({preventScroll:true});}});
-$('list').innerHTML=[['ok','One clear answer'],['x',"The shop's pages disagree"],['p','Goes to a person']].map(([k,l])=>`<h3>${l}</h3>`+Q.filter(q=>q.k===k).sort((a,b)=>(b.id==='leaves')-(a.id==='leaves')).map(q=>`<button type="button" data-q="${q.id}">${q.q}</button>`).join('')).join('');
-$('all').onclick=()=>$('sheet').showModal();$('shut').onclick=()=>$('sheet').close();
-$('sheet').onclick=e=>{const b=e.target.closest('[data-q]');if(e.target===$('sheet'))$('sheet').close();if(b){$('sheet').close();send(by(b.dataset.q).q);scroll.focus({preventScroll:true});}};
-log.append(el(`<div class="it"><div class="bub"><p>Ask me about bare root trees. I have 14 checked answers.</p></div></div>`));
-say("It's May 20 and my bare root tree has no leaves. What should I do?",by('leaves'));
+const jump=id=>{send(by(id).q);scroll.focus({preventScroll:true});};
+log.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)jump(b.dataset.q);});
+
+/* ---------- the two dialogs ---------- */
+$('st').textContent=`All ${listed.length} questions`;
+$('list').innerHTML=TOPICS.map(([k,l])=>`<h3>${l}</h3>`+listed.filter(q=>q.t===k).map(q=>`<button type="button" data-q="${q.id}">${q.q}${q.k==='x'?' <span class="tag x">Pages differ</span>':q.k==='p'?' <span class="tag p">Goes to a person</span>':''}</button>`).join('')).join('');
+function openShop(){
+  $('shopbody').innerHTML=`<p>${SHOP.lead}</p>`+SHOP.parts.map(([h,a])=>`<h3>${h}</h3>`+a.map(([b,t,id])=>`<div class="note1"><p><b>${b}</b> ${t}</p><button type="button" data-q="${id}" aria-label="Show me: ${b.replace(/\.$/,'')}">Show me</button></div>`).join('')).join('')
+    +`<h3>${SHOP.asked}</h3>${asked.length?'<ul class="asked"></ul>':`<p>${SHOP.none}</p>`}<p class="end">${SHOP.end} <a href="${SHOP.link[1]}" target="_blank" rel="noopener noreferrer">${SHOP.link[0]}</a></p>`;
+  asked.forEach(t=>{const li=document.createElement('li');li.textContent=`"${t}"`;$('shopbody').querySelector('.asked').append(li);});
+  $('shopbox').showModal();$('shopbox').scrollTop=0;
+}
+$('all').onclick=()=>{$('sheet').showModal();$('sheet').scrollTop=0;};$('shop').onclick=openShop;
+for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{const b=e.target.closest('[data-q]');if(e.target===d||e.target.closest('.shut')||b)d.close();if(b)jump(b.dataset.q);};
+log.append(el(`<div class="it"><div class="bub"><p>Ask about a bare root tree in your own words. My answers come from the shop's own pages.</p></div></div>`));
+{const t="It's May 20 and my bare root tree has no leaves. What should I do?";put(t,reply(['leaves'],t,false,['cost','size','claim']));}
 </script>
 </body>
 </html>

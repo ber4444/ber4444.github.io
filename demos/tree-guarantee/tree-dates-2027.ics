@@ -1,0 +1,74 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tree demo sample//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tree-dates-2027-1@tree-demo.sample
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:Last day to plant your bare root trees
+DESCRIPTION:In the ground by today to keep the leaf-out guarantee. Ground 
+ still frozen? Contact the shop before today. Help desk: (888) 784-1722\, 
+ helpdesk@groworganic.com. From an independent sample\, so check the shop'
+ s page: https://www.groworganic.com/pages/bareroot-tree-terms
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to plant your bare root trees
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tree-dates-2027-2@tree-demo.sample
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:No leaves yet? Contact the shop
+DESCRIPTION:If a bare root tree has no new leaves or shoots\, scratch the 
+ bark\, take a close-up\, and contact the help desk. Help desk: (888) 784-
+ 1722\, helpdesk@groworganic.com. From an independent sample\, so check th
+ e shop's page: https://www.groworganic.com/pages/bareroot-tree-terms
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:No leaves yet? Contact the shop
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tree-dates-2027-3@tree-demo.sample
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Last day to ask about a tree with no leaves
+DESCRIPTION:The shop asks to hear from you by today\, so there is time to 
+ gather the photos. Help desk: (888) 784-1722\, helpdesk@groworganic.com. 
+ From an independent sample\, so check the shop's page: https://www.growor
+ ganic.com/pages/bareroot-tree-terms
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Last day to ask about a tree with no leaves
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tree-dates-2027-4@tree-demo.sample
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Tree claims close today
+DESCRIPTION:Order number\, tree name\, how many\, scratch test photo first
+ \, then the whole tree in the ground. Help desk: (888) 784-1722\, helpdes
+ k@groworganic.com. From an independent sample\, so check the shop's page:
+  https://www.groworganic.com/pages/bareroot-tree-terms
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tree claims close today
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
