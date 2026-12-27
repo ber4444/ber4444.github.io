@@ -44,7 +44,7 @@ header{background:var(--card);border-bottom:1px solid var(--line)}
 header .col{padding-block:12px}
 h1{font-size:21px;line-height:1.25;font-weight:600}
 header p{color:var(--soft);font-size:15px;line-height:1.35}
-.scroll{flex:1;min-height:0;overflow-y:auto;position:relative}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-gutter:stable both-edges;position:relative}
 .log{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-block:18px 22px;align-content:start}
 .me{justify-self:end;max-width:86%;background:var(--leaf);color:var(--onleaf);border-radius:18px 18px 4px 18px;padding:10px 15px;overflow-wrap:anywhere;margin-top:8px}
 .it{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start}
@@ -254,13 +254,14 @@ const match=s=>Q.find(q=>norm(q.q)===s)||Q.find(q=>q.m.every(r=>r.test(s)));
 function near(s){const ws=words(s).map(w=>w.replace(/(ing|ed|es|s)$/,''));return Q.map(q=>[ws.filter(w=>norm(q.q+' '+q.a).includes(w)).length,q]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);}
 function chips(qs){return el(`<div class="chips" role="group" aria-label="Ask next">${qs.map(q=>`<button type="button" data-q="${q.id}">${q.q}</button>`).join('')}</div>`);}
 function reply(q,text,typed){
-  const it=el('<div class="it"></div>'),add=h=>it.append(el(h)),o={};let note='';
+  const it=el('<div class="it"></div>'),add=h=>it.append(el(h)),o={};let note='',main=q.a;
   if(q.id==='leaves'){const t=findDate(text);if(t!=null){const d=Math.round((t-D0)/DAY);o.d=Math.min(LAST,Math.max(0,d));
+    main=`<p><b>${long(t)}:</b> ${answer(D0+o.d*DAY)[0]}. Move the date to see how that changes.</p>`;
     if(o.d!==d)note=`<p>The slider runs from March 22 to June 21. ${long(t)} gets the same answer as ${long(D0+o.d*DAY)}.</p>`;}}
   const took=typed&&norm(text)!==norm(q.q)?`<p class="took">Closest checked question: "${q.q}"</p>`:'';
   const tag=q.k==='x'?'<span class="tag x">The pages disagree</span>':q.k==='p'?'<span class="tag p">Goes to a person</span>':'';
   const plain=!q.w&&!q.two&&!q.after;
-  add(`<div class="bub">${took}${tag}${q.a}${note}${plain&&q.s?src(q.s):''}</div>`);
+  add(`<div class="bub">${took}${tag}${main}${note}${plain&&q.s?src(q.s):''}</div>`);
   if(q.w){const w=q.w(o);if(!q.after)w.querySelector('.in').append(el(src(q.s)));it.append(w);}
   if(q.two)add(`<div class="two">${q.two.map(([b,k])=>`<div><b>${b}</b>${link(k)}</div>`).join('')}</div>`);
   if(q.after)add(`<div class="bub">${q.after}${q.s?src(q.s):''}</div>`);
