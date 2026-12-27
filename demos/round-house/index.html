@@ -278,10 +278,10 @@ const ROOF_COLORS={White:'#f1f1ec','Light grey':'#b9bdbd','Dark grey':'#565b5e',
 const WALL_COLORS={White:'#f0efe9',Grey:'#9a9fa0',Tan:'#c8b28c',Brown:'#6f5038',Green:'#6f9070','Forest green':'#2f5140',Burgundy:'#6e2632'};
 const SIZES={
  16:{area:183,across:'15 ft 3 in',sections:10,windows:2,base:25750,metal:11200,sheath:2675,soffit:625,rafter:3250,duro:950,cedar:4225,mapleWall:750,mapleCeil:550,disk:2600,tint:350},
- 20:{area:291,across:'19 ft 3 in',sections:12,windows:2,base:36200,metal:11975,sheath:2975,soffit:null,rafter:null,duro:null,cedar:5300,mapleWall:750,mapleCeil:550,disk:null,tint:null},
- 24:{area:425,across:'23 ft 3 in',sections:14,windows:2,base:42900,metal:13350,sheath:3475,soffit:null,rafter:null,duro:null,cedar:6450,mapleWall:850,mapleCeil:700,disk:null,tint:null},
- 32:{area:767,across:'31 ft 3 in',sections:20,windows:3,base:67500,metal:16125,sheath:5050,soffit:null,rafter:null,duro:null,cedar:8550,mapleWall:1250,mapleCeil:1250,disk:null,tint:null}};
-const EACH={White:2950,Black:3200,frenchUp:1100,door:2950,french:4050,crank:200,fan:200,screen:null};
+ 20:{area:291,across:'19 ft 3 in',sections:12,windows:2,base:36200,metal:11975,sheath:2975,soffit:700,rafter:3900,duro:1100,cedar:5300,mapleWall:750,mapleCeil:550,disk:3000,tint:375},
+ 24:{area:425,across:'23 ft 3 in',sections:14,windows:2,base:42900,metal:13350,sheath:3475,soffit:825,rafter:5050,duro:1400,cedar:6450,mapleWall:850,mapleCeil:700,disk:3700,tint:525},
+ 32:{area:767,across:'31 ft 3 in',sections:20,windows:3,base:67500,metal:16125,sheath:5050,soffit:975,rafter:6150,duro:2100,cedar:8550,mapleWall:1250,mapleCeil:1250,disk:4150,tint:650}};
+const EACH={White:2950,Black:3200,frenchUp:1100,door:2950,french:4050,crank:200,fan:125,screen:85};
 const WISH={size:24,height:8,permit:false,roof:'membrane',roofColor:'Dark grey',wall:'cedar',wallColor:'Forest green',duroColor:'White',finish:'White',open:'f-w--w-w-w----',interior:'maple',ceiling:'maple',crank:false,fan:true,screen:false,disk:null,soffit:false,tint:false,rafter:false};
 const count=(o,c)=>[...o].filter(x=>x===c).length;
 
