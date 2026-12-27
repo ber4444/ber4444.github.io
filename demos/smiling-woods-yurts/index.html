@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Round house builder</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#eef2ee,#141a17);
+  --panel:light-dark(#ffffff,#1c2420);
+  --ink:light-dark(#1c2621,#e8eee9);
+  --soft:light-dark(#53615a,#a3b1a9);
+  --line:light-dark(#d3dcd5,#34413a);
+  --edge:light-dark(#8a9a90,#66776d);
+  --pick:light-dark(#24573f,#8fcfae);
+  --pickbg:light-dark(#e3efe8,#22382d);
+  --onpick:light-dark(#ffffff,#10201a);
+  --glass:light-dark(#3d8fc4,#7cc4ee);
+  --door:light-dark(#8a3a1f,#e59a72);
+  --wall:light-dark(#a9b5ad,#5d6e64);
+  --view:clamp(270px,40vh,460px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding:calc(var(--view) + 88px) 0 16px}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1{font-size:22px;line-height:1.25;margin:0;font-weight:600}
+h2{font-size:18px;margin:0;font-weight:600}
+h3{font-size:16px;margin:0 0 6px;font-weight:600}
+fieldset h3{font-size:15px;font-weight:500}
+p{margin:0}
+ul,ol{margin:0;padding-left:20px}
+li+li{margin-top:6px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.top{padding:12px 16px 10px}
+.top p{color:var(--soft)}
+.stage{position:sticky;top:0;z-index:2;background:var(--bg)}
+.view{position:relative;height:var(--view);background:#8e9c86;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline-offset:-4px}
+#still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .5s,visibility .5s}
+#still[hidden]{display:block!important;opacity:0;visibility:hidden}
+.look{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;pointer-events:none}
+.look button{pointer-events:auto;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.94);color:#1c2621;font-weight:600;font-size:15px;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.look button[aria-pressed=true]{background:#24573f;color:#fff}
+.look button:focus-visible{outline-color:#1c2621;box-shadow:0 0 0 2px #fff}
+#sceneBtn::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(-2px) rotate(135deg)}
+#sceneBtn[aria-expanded=true]::after{transform:translateY(2px) rotate(-45deg)}
+.scene{position:absolute;left:12px;right:12px;bottom:64px;z-index:1;max-width:348px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.95);color:#1c2621;box-shadow:0 2px 10px rgba(0,0,0,.28);display:grid;gap:6px;max-height:calc(100% - 76px);overflow-y:auto}
+.scene .r{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.scene .r>span{font-size:14px;color:#53615a}
+.pill{display:flex;background:#e4ebe6;border-radius:10px;padding:3px}
+.pill label{position:relative;flex:1 1 auto}
+.pill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pill span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.pill input:checked+span{background:#24573f;color:#fff}
+.pill input:focus-visible+span{outline:3px solid #24573f;outline-offset:1px}
+.toggle{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
+.toggle input{appearance:none;-webkit-appearance:none;width:46px;height:28px;margin:0;border-radius:14px;background:#b8c4bc;position:relative;cursor:pointer;transition:background .15s}
+.toggle input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.toggle input:checked{background:#24573f}.toggle input:checked::after{transform:translateX(18px)}
+.toggle input:focus-visible{outline:3px solid #24573f;outline-offset:2px}
+.scene p{font-size:14px;line-height:1.4;color:#3d4a43}
+.scene p button{display:block;min-height:44px;padding:0;border:0;background:none;color:#24573f;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.msg,.cap{position:absolute;left:12px;top:12px;max-width:min(420px,calc(100% - 24px));padding:5px 14px;border-radius:16px;background:rgba(255,255,255,.94);color:#1c2621;font-size:14px;line-height:1.45;pointer-events:none}
+.cap:empty,.msg:empty{display:none}
+.note{position:absolute;left:12px;right:12px;top:12px;z-index:1;max-width:420px;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 14px;border-radius:12px;background:#1c2621;color:#f2f6f3;font-size:14px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.note span{flex:1;padding:4px 0}
+.note button{min-height:44px;min-width:56px;padding:0 10px;border:0;border-radius:9px;background:none;color:#a5e0c1;font-weight:600;cursor:pointer}
+.note button:focus-visible{outline-color:#a5e0c1;outline-offset:-3px}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;padding:7px 16px;background:var(--panel);border-bottom:1px solid var(--line);line-height:1.3}
+.total small{display:block;color:var(--soft);font-size:14px}
+.total div:last-child{text-align:right;flex:none}
+.total b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}
+.form{padding:4px 16px 32px}
+fieldset{border:0;margin:0;padding:18px 0;border-bottom:1px solid var(--line);min-width:0}
+legend{padding:0;font-weight:600;float:left;width:100%;margin-bottom:10px}
+legend+*{clear:both}
+fieldset:has(>legend+.check,>#skyChecks)>legend{margin-bottom:0}
+.check+.hint{margin-top:0;padding-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:52px;height:100%;padding:5px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);line-height:1.3}
+.opt small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.opt input:checked+span{border-color:var(--pick);background:var(--pickbg)}
+.opt input:disabled{cursor:default}
+.opt input:disabled+span{border-style:dashed;background:none;color:var(--soft)}
+.opt input:focus-visible+span,.sw input:focus-visible+span{outline:3px solid var(--pick);outline-offset:2px}
+.sizes{display:grid;grid-template-columns:repeat(2,1fr)}
+.two{display:grid;grid-template-columns:repeat(2,1fr)}
+.three{display:grid;grid-template-columns:repeat(3,1fr)}
+.sub{margin-top:14px}
+.sw{position:relative;width:44px;height:44px}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;border:1.5px solid var(--edge);background:var(--c);background-clip:content-box;padding:4px}
+.sw input:checked+span{border:3px solid var(--pick);padding:3px}
+.colors{gap:7px}
+.name{color:var(--soft);margin-top:4px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{flex:none;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);font-size:22px;line-height:1;cursor:pointer}
+.step button:disabled{opacity:.4;cursor:default}
+.step output{min-width:36px;text-align:center;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.step p{color:var(--soft);font-size:15px;line-height:1.35;margin-left:8px}
+.check{display:grid;grid-template-columns:22px 1fr auto;column-gap:12px;align-items:start;min-height:44px;padding:10px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--pick)}
+.check em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.check small{grid-column:2/4;color:var(--soft);font-size:15px;line-height:1.4}
+.check small:empty{display:none}
+.check:has(input:disabled){cursor:default}
+.check:has(input:disabled) span{color:var(--soft)}
+.hint{color:var(--soft);font-size:15px;line-height:1.45;margin-top:8px}
+.hint:empty{display:none}
+details{border-top:1px solid var(--line)}
+fieldset details{border:0;margin-top:4px}
+summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+ul.in{padding-left:20px}
+.in tr:last-child td{border:0}
+.in{padding-bottom:14px;color:var(--soft);font-size:15px}
+#plan{display:block;width:100%;max-width:340px;margin:12px auto 0;touch-action:manipulation;overflow:visible}
+#plan [data-i]{cursor:pointer;outline:none}
+.plan .tap{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+@media (hover:hover){.plan [data-i]:hover .tap{fill:var(--pickbg)}}
+.plan .edge{fill:none;stroke:none;stroke-width:3}
+.plan .on .tap{fill:var(--pickbg)}
+.plan .on .edge{stroke:var(--pick)}
+.plan [data-i]:focus-visible .edge{stroke:var(--pick);stroke-width:5}
+.plan .wall{stroke:var(--wall);stroke-width:7}
+.plan .glass{stroke:var(--glass);stroke-width:12}
+.plan .leaf{stroke:var(--door);stroke-width:4.5;stroke-linecap:round}
+.plan .none{fill:none}
+.plan text{fill:var(--ink);text-anchor:middle;font-size:17px;font-weight:600}
+.plan text.s{fill:var(--soft);font-size:14px;font-weight:400}
+.pickbox{margin-top:10px}
+.chooser{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.chooser button{min-height:52px;padding:5px 12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);line-height:1.3;cursor:pointer}
+.chooser small{display:block;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.chooser [aria-pressed=true]{border-color:var(--pick);background:var(--pickbg)}
+.chooser button:disabled{border-style:dashed;background:none;color:var(--soft);cursor:default}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.4}
+td:last-child{text-align:right;padding-left:14px;font-variant-numeric:tabular-nums}
+#lines td:last-child{white-space:nowrap}
+tr.sumrow td{font-weight:600;border-bottom:0}
+.sumrow small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.sum{padding:20px 0 0}
+.sum h3{margin-top:14px}
+.acts{display:grid;gap:8px;margin:14px 0 16px}
+.acts button{min-height:48px;padding:0 12px;border:1.5px solid var(--pick);border-radius:10px;background:none;color:var(--pick);font-weight:600;cursor:pointer}
+.acts button:first-child{background:var(--pick);color:var(--onpick)}
+#linkbox{width:100%;min-height:44px;padding:0 10px;border:1.5px solid var(--edge);border-radius:10px;background:var(--panel)}
+.foot{color:var(--soft);font-size:15px;line-height:1.45;display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.foot a{color:var(--pick);display:inline-block;padding:10px 0}
+#sheet{display:none}
+@media (max-width:374px){.total small,.sumrow small{font-size:13px}.total{gap:8px}.look{gap:6px}.look button{padding:0 11px}.opt span{padding:5px 9px}}
+@media (min-width:860px),(orientation:landscape) and (min-width:640px) and (max-height:500px){
+  html{scroll-padding:16px 0}
+  body{display:grid;grid-template-columns:minmax(0,1fr) min(400px,48vw);grid-template-rows:auto 1fr;height:100vh;height:100dvh;overflow:hidden}
+  .top{grid-column:2;grid-row:1;padding:18px 24px 12px;border-bottom:1px solid var(--line)}
+  .stage{grid-column:1;grid-row:1/3;position:relative;display:flex;flex-direction:column;min-height:0}
+  .view{flex:1;height:auto;min-height:0}
+  .total{padding:10px 24px;border-bottom:0;border-top:1px solid var(--line)}
+  .form{grid-column:2;grid-row:2;overflow-y:auto;padding:0 24px 32px;scroll-padding:16px 0}
+}
+@media (min-width:1100px){.scene{position:static;max-width:none;max-height:none;padding:16px 0;margin:0;border-radius:0;box-shadow:none;background:none;color:inherit;border-bottom:1px solid var(--line)}#sceneBtn{display:none}}
+@media (min-width:860px){.acts{grid-template-columns:1fr 1fr}.acts button:first-child{grid-column:1/3}}
+@media (max-height:500px){.top p{display:none}.top{padding-top:10px;padding-bottom:8px}}
+@media (prefers-reduced-motion:reduce){#still{transition:none}}
+@page{size:letter;margin:.5in}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff;color:#000}
+  body{display:block;height:auto;overflow:visible;font-size:9.5pt;line-height:1.35}
+  body>:not(#sheet){display:none!important}
+  #sheet{display:block}
+  #sheet h1{font-size:17pt}
+  #sheet h2{font-size:11pt;margin:11pt 0 3pt}
+  #sheet .meta{color:#444}
+  #sheet .url{color:#444;font-size:8pt;overflow-wrap:anywhere}
+  #sheet .pics{display:flex;gap:14pt;align-items:center;justify-content:center;margin-top:8pt}
+  #sheet .pics img{height:2.15in;max-width:4.7in;object-fit:cover;border-radius:4pt}
+  #sheet .pics svg{height:2.3in;width:2.3in;flex:none}
+  #sheet td{padding:2.2pt 0;border-color:#ccc}
+  #sheet .sumrow td{font-size:12pt;border:0;padding-top:4pt}
+  #sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 24pt}
+  #sheet li+li{margin-top:2pt}
+  #sheet ul{padding-left:12pt}
+  #sheet section{break-inside:avoid}
+  #sheet.tight{font-size:8.5pt;line-height:1.25}
+  #sheet.tight .pics img,#sheet.tight .pics svg{height:1.7in}
+  #sheet.tight .pics svg{width:1.7in}
+  #sheet.tight h2{margin-top:7pt}
+  #sheet.tight td{padding:1.2pt 0}
+}
+@media (min-width:1100px),(max-width:859px) and (min-height:560px){.scene .r>span,#styleHint{color:var(--soft)!important}#styleHint button{color:light-dark(#24573f,#9fd3b6)!important}.scene .toggle{color:var(--ink)}.pill{color:#1c2621}}
+@media (max-width:859px) and (min-height:560px){.scene{position:static;max-width:none;max-height:none;border-radius:0;box-shadow:none;background:var(--bg);color:inherit;border-bottom:1px solid var(--line,#d5ddd8)}.scene .r>span,#styleHint{color:var(--soft)!important}#styleHint button{color:light-dark(#24573f,#9fd3b6)!important}.pill{color:#1c2621}}
+@media(max-width:340px){.look button{padding-left:9px;padding-right:9px}}
+.foot .addon{color:var(--ink);font-size:15px;line-height:1.45}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Round house builder</h1>
+  <p id="how">A sample by Gabor Berenyi, with Smiling Woods Yurts' kit prices. Drag to turn it, pinch or scroll to zoom.</p>
+</header>
+<section class="stage" aria-label="3D view and price">
+  <div class="view" id="view">
+    <canvas id="house" tabindex="0" role="img" aria-label="3D round house. Use the arrow keys to turn it."></canvas>
+    <img id="still" src="still.jpg" alt="A round house of flat wall panels, with cedar siding, a galvanized roof and a row of large windows">
+    <p class="cap" id="cap"></p>
+    <p class="msg" id="msg">Loading the 3D view</p>
+    <div class="note" id="note" role="status" hidden></div>
+    <div class="look">
+      <button type="button" id="inside" aria-pressed="false">Step inside</button>
+      <button type="button" id="above" aria-pressed="false">Roof off</button>
+      <button type="button" id="sceneBtn" aria-expanded="false" aria-controls="scene">Fall, day</button>
+    </div>
+    <div class="scene" id="scene" role="group" aria-label="Season, light and inside" hidden>
+      <div class="r" role="radiogroup" aria-label="Season"><span>Season</span><div class="pill" id="pSeason"></div></div>
+      <div class="r" role="radiogroup" aria-label="Light"><span>Light</span><div class="pill" id="pLight"></div></div>
+      <div class="r" role="radiogroup" aria-label="Inside"><span>Inside</span><div class="pill" id="pStyle"></div></div>
+      <label class="toggle">Disco lights<input type="checkbox" id="disco" role="switch"></label>
+      <p id="styleHint" hidden></p>
+    </div>
+  </div>
+  <div class="total">
+    <div><span id="what"></span><small>Kit only, before shipping and tax</small></div>
+    <div aria-live="polite"><b id="total"></b><small id="missing"></small></div>
+  </div>
+</section>
+<form class="form" id="form" onsubmit="return false">
+  <fieldset><legend>Size</legend><div class="row sizes" id="sizes"></div></fieldset>
+  <fieldset><legend>Wall height</legend><div class="row two" id="heights"></div></fieldset>
+  <fieldset><legend>Roof</legend>
+    <div class="row two" id="roofs"></div>
+    <div class="sub" id="roofColorBox"><div class="row colors" id="roofColors"></div><p class="name" id="roofName"></p></div>
+  </fieldset>
+  <fieldset><legend>Ceiling</legend><div class="row two" id="ceilings"></div></fieldset>
+  <fieldset><legend>Windows and doors</legend>
+    <h3>Front door</h3><div class="row two" id="doors"></div>
+    <h3 class="sub">Windows</h3>
+    <div class="step"><button type="button" id="less" aria-label="One window fewer">−</button><output id="count"></output><button type="button" id="more" aria-label="One window more">+</button><p id="winHint"></p></div>
+    <div class="row two sub" id="glasses"></div>
+    <h3 class="sub">Where they go</h3>
+    <p class="hint" style="margin:0" id="planHint">Tap a wall panel, then pick what goes there. Each panel is 4 ft wide, as in the kit.</p>
+    <svg id="plan" class="plan" viewBox="-164 -164 328 328" role="group" aria-label="The wall panels seen from above, front door at the bottom. Arrow keys move around them."></svg>
+    <div class="pickbox" id="pickbox" hidden><h3 id="pickTitle"></h3><div class="chooser" id="chooser"></div></div>
+  </fieldset>
+  <fieldset><legend>Permit and energy</legend><div id="extraChecks"></div></fieldset>
+  <section class="sum" aria-labelledby="sumh">
+    <h2 id="sumh">Your round house</h2>
+    <table><tbody id="lines"></tbody></table>
+    <div class="acts">
+      <button type="button" id="copyLink">Copy link to this house</button>
+      <button type="button" id="print">Print build sheet</button>
+      <button type="button" id="copyText">Copy as text</button>
+      <input id="linkbox" readonly hidden aria-label="Link to this house">
+    </div>
+    <h3>Not in this price</h3>
+    <ul class="in" id="notIn"></ul>
+    <p class="hint" id="whole"></p>
+    <details><summary>How you pay and when it ships</summary><div class="in"><ol id="pay"></ol></div></details>
+    <details><summary>Where the openings go</summary><div class="in"><p id="whereText"></p><table><tbody id="where"></tbody></table></div></details>
+    <details><summary>Ask the maker</summary><div class="in"><ul id="ask"></ul></div></details>
+  </section>
+  <details><summary>The rules this page follows</summary><div class="in"><ol>
+    <li>The size sets the number of wall panels and the price of every extra.</li>
+    <li>The kit comes without windows. Each one adds $300 for the opening and $700 for the window.</li>
+    <li>You can leave the windows out and buy your own. Then you pay only for the openings.</li>
+    <li>French doors need a wider opening, which is $1,000. The list has no price for doors, so they show as "Ask the maker".</li>
+    <li>One window or door goes in one panel. That one is my own rule, to keep the drawing simple.</li>
+    </ol></div></details>
+  <div class="foot">
+    <p class="addon"><b>Optional add-on for the maker.</b> I can also let your customers see their round house at real size on their own land, through the phone camera.</p>
+    <p>Prices are from Smiling Woods Yurts' public price flyer, and the rest is from their kit, process and question pages, read December 27, 2026. The flyer calls all prices estimates that can change, and this isn't a quote.</p>
+    <p>My own guesses: wood and roof colors, roof slope, skylight, window and door sizes. The hill, deck, white paint, furniture, kitchen, loft, stair and disco lights are only ideas, and none of them is in the price.</p>
+    <p>An independent sample by Gabor Berenyi, not the company's own page. The 3D is drawn with <a href="filament-license.txt">Filament</a>.</p>
+    <p><a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>
+  </div>
+</form>
+<article id="sheet"></article>
+
+<script>
+// Choices, prices, rules and the form. No 3D in here, so the page works as a price list without it.
+const ROOF_COLORS={'Dark grey':'#565b5e','Light grey':'#b9bdbd',White:'#f1f1ec','Forest green':'#2f5140','Barn red':'#7d2f27'};
+const PRICES='December 27, 2026';
+const SIZES={                             // from the maker's flyer; paint, pine, ... are the add-on prices for that size
+ 20:{name:'Birch Twenty',dia:20.5,area:320,sections:16,base:37250,paint:4420,pine:1700,eng:6000,foam:4200,tall:{8:0,10:2770,12:5460,14:7840},design:2800},
+ 25:{name:'Maple Twenty Five',dia:25.5,area:510,sections:20,base:46250,paint:3100,pine:1200.5,eng:5000,foam:3500,tall:{8:0,10:3460,12:6880,14:9770},design:3800},
+ 30:{name:'Cedar Thirty',dia:30.5,area:730,sections:24,base:57400,paint:6550,pine:2339,eng:7000,foam:5500,tall:{8:0,10:4160,12:7720,14:11690},design:4800},
+ 35:{name:'Ponderosa Thirty Five',dia:34.5,area:930,sections:27,base:68500,paint:8150,pine:3163.43,eng:8000,foam:6500,tall:{8:0,10:4680,12:9550,14:13430},design:6200},
+ 41:{name:'Sequoia Forty One',dia:41,area:1300,sections:32,base:89570,paint:11570,pine:4266,eng:9000,foam:8000,tall:{8:0,10:5540,12:11100,14:16030},design:7800}};
+const EACH={opening:300,window:700,french:1000};
+const WISH={size:30,height:8,roof:'galvanized',roofColor:'Dark grey',ceiling:'birch',glass:'kit',open:'d-ww---w--www--w---ww---',eng:false,foam:false,design:false};
+const count=(o,c)=>[...o].filter(x=>x===c).length;
+
+const cents=n=>Math.round(n*100)/100;
+function resolve(w){const z=SIZES[w.size];return{s:{...w,dia:z.dia,area:z.area},lock:{},notes:[]};}   // nothing on this maker's list rules out anything else
+function lines(s){                        // [label, price or null, word shown for 0]
+  const z=SIZES[s.size],out=[];
+  const add=(label,price,word='Included')=>out.push([label,price,word]);
+  add(`${z.name}, ${z.dia} ft, ${z.area.toLocaleString('en-US')} sq ft`,z.base);
+  add(`${z.sections} wall panels, 4 ft wide, with cedar siding`,0);
+  if(s.height>8)add(`${s.height} ft walls in place of 8 ft`,z.tall[s.height]);
+  if(s.roof==='painted')add(`Painted metal roof, ${s.roofColor.toLowerCase()}`,z.paint);else add('Galvanized metal roof',0);
+  if(s.ceiling==='pine')add('Pine tongue and groove ceiling',z.pine);else add('Birch laminate ceiling',0);
+  add('Triple pane skylight',0);
+  const w=count(s.open,'w'),d=count(s.open.slice(1),'d'),f=count(s.open,'f'),p=(n,a)=>`${n} ${a}${n>1?'s':''}`;
+  if(w){add(`${p(w,'window opening')} at $${EACH.opening}`,w*EACH.opening);if(s.glass==='kit')add(`${p(w,'window')} at $${EACH.window}`,w*EACH.window);}
+  if(s.open[0]==='d')add('Front door, 36 in',null);
+  if(d)add(p(d,'more door'),null);
+  if(f){add(f>1?`${f} French door openings at $1,000`:'French door opening',f*EACH.french);add(f>1?`${f} pairs of French doors`:'French doors',null);}
+  if(s.eng)add('Stamped engineering drawings',z.eng);if(s.foam)add('Exterior foam insulation',z.foam);if(s.design)add('Design services',z.design);
+  return out;
+}
+const fits=()=>true;                      // every opening has a panel of its own
+function remap(open,size){const n=SIZES[size].sections,out=Array(n).fill('-');out[0]=open[0];let lost=0;
+  const items=[...open].map((c,i)=>[c,i/open.length]).slice(1).filter(e=>e[0]!=='-').sort((a,b)=>'fdw'.indexOf(a[0])-'fdw'.indexOf(b[0]));
+  for(const [c,f] of items){const spot=[...Array(n).keys()].slice(1).filter(i=>out[i]==='-').sort((a,b)=>Math.abs(a-f*n)-Math.abs(b-f*n)).find(i=>{out[i]=c;if(fits(out.join(''),size))return true;out[i]='-';return false;});if(spot===undefined)lost++;}
+  return{open:out.join(''),lost};}
+const VIEW={season:['se',['fall','winter']],light:['li',['day','sunset','dusk']],style:['in',['simple','empty','white']],disco:['di',[false,true]]};   // what you look at, never in the price
+const LETTER={size:'s',height:'h',roof:'r',roofColor:'rc',ceiling:'c',glass:'g',open:'o',eng:'e',foam:'x',design:'d'};
+const OK={size:[20,25,30,35,41],height:[8,10,12,14],roof:['galvanized','painted'],roofColor:['Dark grey','Light grey','White','Forest green','Barn red'],ceiling:['birch','pine'],glass:['kit','own']};
+function toHash(w){const q=new URLSearchParams();for(const k in VIEW)if(shown[k]!==VIEW[k][1][0])q.set(VIEW[k][0],shown[k]===true?1:shown[k]);for(const k in LETTER)if(w[k]!==WISH[k])q.set(LETTER[k],w[k]===true?1:w[k]===false?0:w[k]);return q.toString();}
+function viewHash(h){const q=new URLSearchParams(h.replace(/^#/,''));for(const k in VIEW){const v=q.get(VIEW[k][0]);shown[k]=k==='disco'?v==='1':VIEW[k][1].includes(v)?v:VIEW[k][1][0];}}
+function fromHash(h){const q=new URLSearchParams(h.replace(/^#/,'')),w={...WISH};
+  for(const k in LETTER){const v=q.get(LETTER[k]);if(v===null)continue;
+    if(OK[k]){const m=OK[k].find(o=>String(o)===v);if(m!==undefined)w[k]=m;}else if(k==='open'){if(/^[df][-wdf]+$/.test(v))w.open=v;}else if(v==='1'||v==='0')w[k]=v==='1';}
+  if(w.open.length!==SIZES[w.size].sections)w.open=remap(w.open,w.size).open;
+  if(!allowed(w.open))w.open=remap(WISH.open,w.size).open;
+  return w;}
+
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0}),ASK='Ask the maker';
+const plus=n=>n===null?ASK:n?'+'+money(n):'Included';
+const total=s=>cents(lines(s).reduce((a,l)=>a+(l[1]??0),0));
+const missing=s=>lines(s).filter(l=>l[1]===null).map(l=>l[0]);
+const parts=n=>n?`+ ${n} part${n>1?'s':''} to price`:'';
+const allowed=o=>count(o.slice(1),'d')<=3&&count(o.slice(1),'f')<=3;
+const resize=(open,size)=>remap(open,size);   // move openings to another size
+const put=(o,i,c)=>o.slice(0,i)+c+o.slice(i+1);
+
+// ---- state ----
+let wish,home,shown={season:'fall',light:'day',style:'simple',disco:false},state,lock={},notes=[],undo=null,added=[],sel=-1,noteTimer,hashTimer;
+const listeners=[];
+function settle(){const r=resolve(wish);state={...r.s,...shown};lock=r.lock;notes=r.notes;}
+function load(w){wish=w;home={open:w.open,size:w.size};added=[];sel=-1;settle();}
+function set(patch){
+  const was={wish,home,added},old=notes,extra=[],w={...wish};let touched=false,look=false;
+  for(const k in patch){if(patch[k]===undefined)continue;if(k in shown){if(VIEW[k][1].includes(patch[k])&&shown[k]!==patch[k]){shown={...shown,[k]:patch[k]};look=true;}}else if(k in WISH&&patch[k]!==w[k]){w[k]=patch[k];touched=true;}}
+  if(touched){
+    if(!SIZES[w.size])w.size=wish.size;
+    if(patch.open&&w.open.length===SIZES[w.size].sections&&w.open!==wish.open)home={open:w.open,size:w.size};
+    else if(w.size!==wish.size||w.open.length!==SIZES[w.size].sections){ // always start from the last layout made by hand
+      if(w.open[0]!==home.open[0])home={...home,open:w.open[0]+home.open.slice(1)};
+      const r=w.size===home.size?{open:home.open,lost:0}:resize(home.open,w.size);w.open=r.open;added=[];sel=-1;
+      if(r.lost){const only=count(r.open.slice(1),'d')===count(home.open.slice(1),'d')&&count(r.open.slice(1),'f')===count(home.open.slice(1),'f');
+        extra.push(`${r.lost} ${only?'window':'opening'}${r.lost>1?'s':''} taken out, this wall has ${SIZES[w.size].sections} panels`);}
+    }
+    wish=w;
+  }
+  settle();
+  if(touched){const fresh=notes.filter(n=>!old.includes(n)).concat(extra);undo=fresh.length?was:null;note(fresh);save();}else if(look)save();
+  paint();listeners.forEach(f=>f(state));
+}
+function note(list){
+  clearTimeout(noteTimer);const n=$('note');n.hidden=!list.length;n.textContent='';if(!list.length)return;
+  const t=document.createElement('span'),b=document.createElement('button');
+  t.textContent='Also changed: '+list.join(', ')+'.';b.type='button';b.textContent='Undo';
+  b.onclick=()=>{const u=undo;note([]);if(!u)return;undo=null;({wish,home,added}=u);if(sel>=SIZES[wish.size].sections)sel=-1;settle();save();paint();listeners.forEach(f=>f(state));};
+  n.append(t,b);noteTimer=setTimeout(()=>{n.hidden=true;undo=null;},8000);
+}
+const link=()=>{const h=toHash(wish),u=location.href.split('#')[0];return h?u+'#'+h:u;};
+function save(){clearTimeout(hashTimer);$('linkbox').hidden=true;hashTimer=setTimeout(()=>{try{history.replaceState(null,'',link());}catch{}},200);}
+
+// ---- controls ----
+function radios(box,name,items,sw){
+  $(box).innerHTML=items.map(([v,label,c])=>sw
+    ?`<label class="sw" style="--c:${c}" title="${label}"><input type="radio" name="${name}" value="${v}" aria-label="${label}"><span></span></label>`
+    :`<label class="opt"><input type="radio" name="${name}" value="${v}"><span>${label}<small></small></span></label>`).join('');
+  $(box).addEventListener('change',e=>{const v=e.target.value;name==='door'?setAt(0,v):set({[name]:name==='size'||name==='height'?+v:v});});
+}
+const size1=s=>Object.keys(SIZES).map(k=>[k,SIZES[k].name]);
+radios('sizes','size',size1());
+radios('heights','height',[8,10,12,14].map(h=>[h,h+' ft']));
+radios('roofs','roof',[['galvanized','Galvanized metal'],['painted','Painted metal']]);
+radios('glasses','glass',[['kit','Windows from the maker'],['own','I buy my own windows']]);
+radios('doors','door',[['d','One 36 in door'],['f','French doors']]);
+radios('ceilings','ceiling',[['birch','Birch laminate'],['pine','Pine tongue and groove']]);
+radios('roofColors','roofColor',Object.entries(ROOF_COLORS).map(([k,c])=>[k,k,c]),1);
+const CHECKS={
+  eng:['extraChecks','Stamped engineering drawings','The kit includes an engineering check of the walls and roof. Building departments often ask for stamped drawings.'],
+  foam:['extraChecks','Exterior foam insulation','Some states need it to meet their energy code.'],
+  design:['extraChecks','Design services','Help with the rooms, windows and doors.']};
+for(const k in CHECKS){const[box,label]=CHECKS[k];
+  $(box).insertAdjacentHTML('beforeend',`<label class="check"><input type="checkbox" id="${k}"><span>${label}</span><em></em><small></small></label>`);}
+for(const k in CHECKS)$(k).onchange=e=>set({[k]:e.target.checked});
+
+// ---- the view: season, light, inside style ----
+const pills=(box,name,items)=>{$(box).innerHTML=items.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join('');$(box).onchange=e=>set({[name]:e.target.value});};
+pills('pSeason','season',[['fall','Fall'],['winter','Winter']]);pills('pLight','light',[['day','Day'],['sunset','Sunset'],['dusk','Evening']]);pills('pStyle','style',[['empty','Empty'],['simple','Simple'],['white','Full']]);
+$('disco').onchange=e=>set(e.target.checked&&state.light==='day'?{disco:true,light:'dusk'}:{disco:e.target.checked});   // they hardly show by day, so the evening comes with them
+const openScene=v=>{$('scene').hidden=!v;$('sceneBtn').setAttribute('aria-expanded',v);};
+const narrow=matchMedia('(max-width:859px) and (min-height:560px)'),wide=matchMedia('(min-width:1100px)'),seat=()=>{if(wide.matches){$('form').prepend($('scene'));openScene(true);}else narrow.matches?$('view').after($('scene')):$('view').append($('scene'));};seat();narrow.addEventListener('change',seat);wide.addEventListener('change',()=>{if(!wide.matches)openScene(false);seat();});   // beside the picture on a computer, under it on a phone, so the house stays in sight
+$('sceneBtn').onclick=()=>openScene($('scene').hidden);
+$('scene').onkeydown=e=>{if(e.key==='Escape'){openScene(false);$('sceneBtn').focus();}};
+const LOFT_OPEN='d---w--w----wwwwwww-----';                   // 30 ft with a row of windows across from the loft
+function showLoft(){const was={wish,home,added};set({size:30,open:LOFT_OPEN});undo=was;note(['x']);document.querySelector('#note span').textContent='Now the Cedar Thirty, with nine windows.';}
+function paintView(s){
+  for(const k of ['season','light','style'])document.querySelectorAll(`input[name=${k}]`).forEach(i=>i.checked=i.value===s[k]);$('disco').checked=s.disco;
+  $('sceneBtn').textContent=`${{fall:'Fall',winter:'Winter'}[s.season]}, ${{day:'day',sunset:'sunset',dusk:'evening'}[s.light]}`;
+  const h=$('styleHint');h.hidden=s.style!=='white';if(s.style!=='white')return;
+  h.textContent=s.size>=30?'The paint, kitchen, furniture, loft and stair are ideas. None is in the price.':'The paint, kitchen and furniture are ideas, not in the price. I drew my loft and stair only for the 30 ft house and up.';
+  if(s.size<30){const b=document.createElement('button');b.type='button';b.textContent='Show the 30 ft house with a loft';b.onclick=showLoft;h.append(b);}
+}
+
+// ---- round plan ----
+const NAME={'-':'Wall',w:'Window',d:'Door',f:'French doors'};
+const WIDE={w:3,d:3,f:3.3};
+function setAt(i,c){if(state.open[i]===c)return;added=added.filter(x=>x!==i);if(c==='w')added.push(i);set({open:put(wish.open,i,c)});}
+const sectionName=(i,n,c)=>`Panel ${i+1} of ${n}, ${i?'':'front, '}${NAME[c].toLowerCase()}`;
+const pt=(r,a)=>`${(r*Math.sin(a)).toFixed(2)} ${(r*Math.cos(a)).toFixed(2)}`;
+const arc=(r,a,b)=>`M${pt(r,a)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 0 ${pt(r,b)}`;
+function planArt(s,live){                 // ring seen from above; angle 0 is the front door, at the bottom
+  const n=s.open.length,step=2*Math.PI/n,OUT=156,INN=112,M=132;let g='';
+  [...s.open].forEach((c,i)=>{const t=i*step,a=t-step/2,b=t+step/2;
+    let art=`<path class="none wall" d="${arc(M,a,b)}"/>`;
+    if(c!=='-'){const h=WIDE[c]/s.dia;
+      art=`<path class="none wall" d="${arc(M,a,Math.max(a,t-h))}${arc(M,Math.min(b,t+h),b)}"/>`;
+      if(c==='w')art+=`<path class="none glass" d="${arc(M,t-h,t+h)}"/>`;
+      else{const px=M*2/s.dia,leaf=(from,dir,len)=>{const x=M*Math.sin(from),y=M*Math.cos(from),d=from+dir*(Math.PI/2-.42);return`M${x.toFixed(2)} ${y.toFixed(2)}l${(len*px*Math.sin(d)).toFixed(2)} ${(len*px*Math.cos(d)).toFixed(2)}`;};
+        art+=`<path class="none leaf" d="${c==='d'?leaf(t-h,1,3):leaf(t-h,1,2.3)+leaf(t+h,-1,2.3)}"/>`;}}
+    g+=`<g data-i="${i}"${live?` role="button" tabindex="${i===Math.max(0,sel)?0:-1}" aria-pressed="${i===sel}" aria-label="${sectionName(i,n,c)}"${i===sel?' class="on"':''}`:''}><path class="tap" d="${arc(OUT,a,b)}L${pt(INN,b)}A${INN} ${INN} 0 0 1 ${pt(INN,a)}Z"/>${art}${live?`<path class="edge" d="${arc(OUT-3,a+.022,b-.022)}L${pt(INN+3,b-.03)}A${INN+3} ${INN+3} 0 0 1 ${pt(INN+3,a+.03)}Z"/>`:""}</g>`;});
+  const w=count(s.open,'w'),d=count(s.open,'d')+count(s.open,'f');
+  return g+`<text y="-6">${w} window${w===1?'':'s'}</text><text y="17">${d} door${d===1?'':'s'}</text><text class="s" y="${INN-12}">Front</text>`;
+}
+function choose(i,focus){
+  sel=i;paintPlan();window.houseView?.look?.(i,state.open.length);
+  if(focus)$('plan').querySelector(`[data-i="${i}"]`).focus({preventScroll:true});
+  $('pickbox').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+$('plan').onclick=e=>{const g=e.target.closest('[data-i]');if(g)choose(+g.dataset.i,true);};
+$('plan').onkeydown=e=>{const g=e.target.closest('[data-i]');if(!g)return;const n=state.open.length,i=+g.dataset.i;
+  const to={ArrowRight:i+1,ArrowUp:i+1,ArrowLeft:i-1,ArrowDown:i-1,Home:0,End:n-1}[e.key];
+  if(to!==undefined){e.preventDefault();const next=(to+n)%n;$('plan').querySelectorAll('[data-i]').forEach(x=>x.tabIndex=+x.dataset.i===next?0:-1);$('plan').querySelector(`[data-i="${next}"]`).focus({preventScroll:true});}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i,true);}};
+$('chooser').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)setAt(sel,b.dataset.c);};
+function paintPlan(){
+  const s=state,n=s.open.length,had=document.activeElement?.closest?.('#plan [data-i]')?.dataset.i,box=document.activeElement?.closest?.('#chooser button')?.dataset.c;
+  $('plan').innerHTML=planArt(s,true);
+  if(had!==undefined)$('plan').querySelector(`[data-i="${Math.min(+had,n-1)}"]`)?.focus({preventScroll:true});
+  $('pickbox').hidden=sel<0;if(sel<0)return;
+  $('pickTitle').textContent=`Panel ${sel+1} of ${n}${sel?'':', the front'}`;
+  const price=c=>total({...s,open:put(s.open,sel,c)}),base=price(sel?'-':'d');
+  $('chooser').innerHTML=(sel?['-','w','d','f']:['d','f']).map(c=>{const o=put(s.open,sel,c),ok=c===s.open[sel]||allowed(o),d=price(c)-base;
+    const word=!ok?'Three more at most on this page':{'-':'No opening',w:'+'+money(d),d:ASK,f:'+'+money(EACH.french)+', doors to price'}[c];
+    return`<button type="button" data-c="${c}" aria-pressed="${c===s.open[sel]}"${ok?'':' disabled'}>${NAME[c]}<small>${word}</small></button>`;}).join('');
+  if(box)$('chooser').querySelector(`[data-c="${box}"]`)?.focus({preventScroll:true});
+}
+function widest(s){                       // the free section farthest from its neighbours
+  const n=s.open.length,used=[...s.open].flatMap((c,i)=>c==='-'?[]:[i]);let best=-1,far=0;
+  [...s.open].forEach((c,i)=>{if(c!=='-'||!allowed(put(s.open,i,'w')))return;
+    const d=Math.min(...used.map(u=>Math.min(Math.abs(u-i),n-Math.abs(u-i))));if(d>far){far=d;best=i;}});
+  return best;}
+$('more').onclick=()=>{const i=widest(state);if(i<0)return;setAt(i,'w');window.houseView?.look?.(i,state.open.length);};
+$('less').onclick=()=>{const i=added.at(-1)??state.open.lastIndexOf('w');if(i>0)setAt(i,'-');};
+
+// ---- build sheet ----
+const NOT_IN=['Contracting and labor. The maker ships the kit but does not put it up.','The foundation and floor.','Utilities and trades: wiring, plumbing and heat.','Interior finishing.','Shipping from Washington State, and tax.','Permit fees and financing.'];
+const PAY=['An $18,000 deposit when you sign. Of that, $10,000 is not refundable, and $8,000 goes toward design and engineering.','Half the price about 120 days before they start building your house.','The other half 30 days before they start, plus what you added on the way.','The kit can ship as soon as two weeks after the design is done, if their schedule allows.'];
+const WHERE='Measured along the outside wall from the middle of the front door, going right as you face it. Each panel is 4 ft wide.';
+function openings(s){const no={},n=s.open.length;
+  const kinds={w:'Window',d:'Door',f:'French doors'};
+  return[...s.open].flatMap((c,i)=>{if(!i||c==='-')return[];no[c]=(no[c]||0)+1;return[[`${kinds[c]} ${no[c]}`,`Panel ${i+1}, ${i*4} ft`]];});}
+function questions(s){
+  const q=[],m=missing(s);
+  if(m.length)q.push(`What do these cost for the ${SIZES[s.size].name}: ${m.map(x=>x[0].toLowerCase()+x.slice(1)).join(', ').replace('french','French')}?`);
+  if(count(s.open,'w')){q.push("Are windows extra? The price flyer lists them as add-ons, and the pricing page lists them as included.");if(s.glass==='kit')q.push('Which windows come at $700 each: vinyl, composite or aluminum-clad wood?');q.push('Can windows go in panels side by side, as drawn here?');}
+  q.push('What does shipping to my ZIP code cost?','What snow and wind load does this house carry, and what does my county ask for?');
+  if(s.roof==='painted')q.push('Which roof colors can I choose from?');
+  if(!s.eng)q.push('Does my county need stamped drawings?');
+  q.push("I'm in California: what changes for the fire code, and what does that cost?");
+  return q;}
+const today=()=>new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const rows=a=>a.map(([x,y])=>`<tr><td>${x.replace(/ (sq|ft)\b/g,'\u00a0$1')}</td><td>${y}</td></tr>`).join('');
+const priceRows=s=>rows(lines(s).map(([a,p,w])=>[a,p===null?ASK:p?money(p):w]))+`<tr class="sumrow"><td>Total<small>Kit only, before shipping and tax</small></td><td>${money(total(s))}<small>${parts(missing(s).length)}</small></td></tr>`;
+function sheet(){
+  const s=state,at=openings(s);const tight=lines(s).length+at.length>16,ask=`<section><h2>Ask the maker</h2><ul>${li(questions(s))}</ul></section>`;$('sheet').className=tight?'tight':'';let pic='';try{pic=window.houseView?.picture?.(1200)||'';}catch{}
+  if(!/^data:image\//.test(pic))pic='';
+  $('sheet').innerHTML=`<h1>Round house build sheet</h1><p class="meta">${today()}. Sample, not a quote. Prices read ${PRICES}.</p>
+  <p class="url"></p>
+  <div class="pics">${pic?'<img alt="">':''}<svg class="plan" viewBox="-164 -164 328 328">${planArt(s,false)}</svg></div>
+  <h2>The house</h2><table><tbody>${priceRows(s)}</tbody></table>
+  <div class="cols"><section><h2>Where the openings go</h2><p>${WHERE}</p><table><tbody>${rows(at)||'<tr><td>No openings besides the front door</td><td></td></tr>'}</tbody></table></section>
+  <div><section><h2>Not in this price</h2><ul>${li(NOT_IN)}</ul></section>${tight?ask:''}</div></div>${tight?'':ask}`;
+  $('sheet').querySelector('.url').textContent=link();
+  const img=$('sheet').querySelector('img');if(img)img.src=pic;return img;
+}
+let ready=false;
+addEventListener('beforeprint',()=>{if(!ready)sheet();});
+addEventListener('afterprint',()=>{ready=false;});
+$('print').onclick=async()=>{const img=sheet();try{await img?.decode();}catch{img.remove();}ready=true;window.print();ready=false;};
+const asText=s=>{const m=missing(s),dash=a=>a.map(x=>'- '+x).join('\n');
+  return['Round house build sheet',`${today()}. Sample, not a quote.`,link(),'',...lines(s).map(([a,p,w])=>`${a}: ${p===null?ASK:p?money(p):w}`),
+  `Total, kit only, before shipping and tax: ${money(total(s))}${m.length?' '+parts(m.length):''}`,'','Where the openings go. '+WHERE,...openings(s).map(([a,b])=>`${a}: ${b}`),'','Not in this price',dash(NOT_IN),'',$('whole').textContent,'','Ask the maker',dash(questions(s))].join('\n');};
+async function copy(btn,text,done,fallback){const was=btn.dataset.t??=btn.textContent;
+  try{await navigator.clipboard.writeText(text);btn.textContent=done;}catch{fallback();}
+  clearTimeout(btn.t);btn.t=setTimeout(()=>btn.textContent=was,2000);}
+$('copyLink').onclick=()=>copy($('copyLink'),link(),'Link copied',()=>{const b=$('linkbox');b.hidden=false;b.value=link();b.focus();b.select();$('copyLink').textContent='Copy it from the box below';});
+$('copyText').onclick=()=>copy($('copyText'),asText(state),'Copied',()=>{$('copyText').textContent='Copying is blocked here';});
+
+// ---- drawing the form ----
+function paint(){
+  const s=state,z=SIZES[s.size],front=s.open[0];
+  const pick={size:s.size,height:s.height,roof:s.roof,ceiling:s.ceiling,glass:s.glass,roofColor:s.roofColor,door:front};
+  for(const k in pick)document.querySelectorAll(`input[name=${k}]`).forEach(i=>i.checked=i.value===String(pick[k]));
+  const small=(box,fn)=>document.querySelectorAll(`#${box} .opt`).forEach(o=>o.querySelector('small').textContent=fn(o.querySelector('input').value));
+  small('sizes',v=>`${SIZES[v].dia} ft, ${money(SIZES[v].base)}`);
+  small('heights',v=>plus(z.tall[v]));
+  small('roofs',v=>v==='painted'?plus(z.paint):'Included');
+  small('ceilings',v=>v==='pine'?plus(z.pine):'Included');
+  small('glasses',v=>v==='kit'?'$700 each':'Pay for the openings');
+  small('doors',v=>v==='f'?'$1,000 opening, doors to price':ASK);
+  paintView(s);
+  const cost={eng:z.eng,foam:z.foam,design:z.design};
+  for(const k in CHECKS){const i=$(k),row=i.parentNode;i.checked=s[k];row.querySelector('em').textContent=money(cost[k]);row.querySelector('small').textContent=CHECKS[k][2]||'';}
+  $('roofColorBox').hidden=s.roof!=='painted';$('roofName').textContent=s.roofColor+'. The colors are my examples.';
+  $('glasses').hidden=!count(s.open,'w');
+  const w=count(s.open,'w'),full=widest(s)<0;
+  $('count').textContent=w;$('less').disabled=!w;$('more').disabled=full;
+  $('winHint').textContent=full?'No free panel left for one more.':'The kit comes without windows. Each opening is $300.';
+  $('whole').textContent=`The maker says the kit is about a third of the whole project. By that rule, this house would come to roughly $${(Math.round(total(s)*3/10000)*10000).toLocaleString('en-US')} in all.`;
+  $('what').textContent=z.name;$('total').textContent=money(total(s));$('missing').textContent=parts(missing(s).length);
+  $('lines').innerHTML=priceRows(s);$('ask').innerHTML=li(questions(s));$('where').innerHTML=rows(openings(s));
+  paintPlan();
+}
+$('notIn').innerHTML=li(NOT_IN);$('pay').innerHTML=li(PAY);$('whereText').textContent=WHERE;
+$('still').onerror=()=>{$('still').hidden=true;};
+
+// ---- the 3D code plugs in here ----
+let failed;                               // house.js sets window.houseFailed when it can't draw
+Object.defineProperty(window,'houseFailed',{configurable:true,get:()=>failed,set(v){failed=v;if(!v)return;
+  $('still').hidden=false;$('msg').hidden=false;$('msg').textContent='This is a still picture. The choices and prices still work.';
+  document.querySelector('.look').hidden=true;$('scene').hidden=true;$('how').textContent='Pick the parts and see what the kit costs.';}});
+viewHash(location.hash);load(fromHash(location.hash));paint();
+addEventListener('hashchange',()=>{note([]);viewHash(location.hash);load(fromHash(location.hash));paint();listeners.forEach(f=>f(state));});
+window.houseState=()=>state;window.onHouseChange=f=>{listeners.push(f);f(state);};window.setHouse=set;
+dispatchEvent(new Event('house-state'));
+</script>
+
+<script src="filament.js"></script>
+<script src="light.js"></script>
+<script src="house.js" onerror="window.houseFailed='house.js did not load'"></script>
+</body>
+</html>
