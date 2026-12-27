@@ -540,7 +540,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const tall=()=>{$('main').style.setProperty('--sheet',S.tall||mapState==='off'?'88%':'46%');$('map').style.setProperty('--sheet','46%');};
 const load=(t,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(t),o);e.onload=ok;e.onerror=no;document.head.append(e);});
-function noMap(){if(mapState==='on')return;mapState='off';$('map').innerHTML='<p class="nomap">The map didn\'t load. Every place is in the list below.</p>';S.tall=true;tall();if(S.tab==='pickups')draw();}
+function noMap(){if(mapState==='on')return;mapState='off';$('map').innerHTML='<p class="nomap">The map didn\'t load. Every place is in the list below. '+(location.search.includes('why')?window.__w:'')+'</p>';S.tall=true;tall();if(S.tab==='pickups')draw();}
 async function showMap(){
   tall();
   if(mapState){if(mapState==='on'){map.resize();paintPins();}return;}
@@ -552,7 +552,7 @@ async function showMap(){
     map=new maplibregl.Map({container:'mapbox',style:'https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron'),center:[-121.15,39.23],zoom:10,minZoom:6.500,maxZoom:14,maxBounds:[[-122.6,38.1],[-118.4,40.4]],dragRotate:false,pitchWithRotate:false,attributionControl:false});
     map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-left');
     map.on('style.load',()=>{clearTimeout(wait);mapState='on';areas();});
-    map.on('error',e=>{console.warn('Map:',e.error?.message);if(mapState!=='on'){clearTimeout(wait);noMap();}});
+    map.on('error',e=>{window.__w=(window.__w||'')+' | '+(e.error?.message);console.warn('Map:',e.error?.message);if(mapState!=='on'){clearTimeout(wait);noMap();}});
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle('https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron'),{diff:false}));
     const you=document.createElement('div');you.className='you';you.setAttribute('role','img');you.setAttribute('aria-label','You, at the pretend location');new maplibregl.Marker({element:you}).setLngLat([GATE[1],GATE[0]]).addTo(map);
     const seen=new Map;PLACES.forEach(p=>{const k=p.lat+','+p.lon;seen.has(k)?seen.get(k).push(p):seen.set(k,[p]);});
@@ -560,7 +560,7 @@ async function showMap(){
       const go=()=>act.pick(ps[0].name);e.onclick=x=>{x.stopPropagation();go();};e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();go();}};
       return{ps,e,m:new maplibregl.Marker({element:e}).setLngLat([ps[0].lon,ps[0].lat]).addTo(map)};});
     paintPins();focusMap(true);
-  }catch(e){console.warn('Map:',e?.message??e?.type);clearTimeout(wait);noMap();}
+  }catch(e){window.__w=(window.__w||'')+' | threw '+(e?.message??e?.type)+' '+(e?.target?.src??'')+(e?.stack??'').slice(0,300);console.warn('Map:',e?.message??e?.type);clearTimeout(wait);noMap();}
 }
 // A soft circle about half a mile wide each way: the farm publishes areas, not addresses.
 function areas(){
