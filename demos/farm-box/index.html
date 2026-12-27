@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar h1{font-size:22px;font-weight:600;line-height:1.2}
 .back{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;border-radius:50%}
 main{flex:1;overflow-y:auto;padding:4px 16px 24px;display:grid;gap:14px;align-content:start;grid-auto-rows:max-content}
-nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
 nav button{display:grid;justify-items:center;gap:2px;min-height:52px;font-size:13px;color:var(--soft)}
 nav svg{display:block;width:56px;height:30px;padding:3px 0;border-radius:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current]{color:var(--ink);font-weight:600}
@@ -121,7 +121,50 @@ select{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5
 .push{position:absolute;left:10px;right:10px;top:10px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.28);display:grid;gap:2px;width:auto}
 .push[hidden]{display:none}
 .push small{color:var(--soft);font-size:14px}
-.next>.rail img{aspect-ratio:auto;height:clamp(150px,28vh,267px);height:clamp(150px,28dvh,267px)}
+.next .shot{display:block;width:100%;position:relative}
+.next .shot img{display:block;width:100%;height:clamp(110px,19vh,170px);object-fit:cover;background:var(--line)}
+.next .shot span{position:absolute;right:10px;bottom:10px;padding:5px 12px;border-radius:14px;background:rgba(0,0,0,.72);color:#fff;font-size:14px;font-weight:600}
+.wk{padding:12px 0;border-top:1px solid var(--line)}
+.wk .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wk .acts{margin-top:8px}
+.wk .top .plain{padding:0 14px;font-size:15px}
+#gal img{aspect-ratio:1;height:auto;cursor:zoom-in}
+#gal .big1{display:block;width:100%}
+.gal{padding:0;overflow:hidden}.gal>.rail{margin:0;border-radius:0}.gal>.rail img{aspect-ratio:1}
+.strip2{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:thin}
+.strip2 button{flex:none;width:60px;height:60px;border-radius:12px;overflow:hidden;border:3px solid transparent}
+.strip2 img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.strip2 [aria-current=true]{border-color:var(--beet)}
+.gal .soft{padding:0 16px 14px;font-size:15px}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#map{position:absolute;inset:0;background:var(--line);isolation:isolate}
+#map[hidden]{display:none}
+main.sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;height:var(--sheet,46%);flex:none;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -4px 22px rgba(0,0,0,.25);padding:0 16px 20px;gap:12px;overscroll-behavior:contain}
+.grab{position:sticky;top:0;z-index:2;height:44px;margin:0 -16px -12px;width:calc(100% + 32px);background:var(--bg);display:grid;place-items:center;touch-action:none;cursor:grab;border-radius:22px 22px 0 0}
+.grab::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--soft);opacity:.55}
+.grab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.now h2{font-size:22px;line-height:1.2}
+.pl{display:flex;width:100%;align-items:center;gap:12px;min-height:60px;padding:10px 0;border-top:1px solid var(--line)}
+.pl>span:first-child{flex:1}.pl b{display:block}.pl .far{font-weight:600;white-space:nowrap}
+.pin{width:44px;height:44px;display:grid;place-items:center;position:relative;cursor:pointer}
+.pin i{width:20px;height:20px;border-radius:50%;background:var(--card);border:5px solid var(--beet);box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.pin.thu i{border-color:var(--soft)}
+.pin.sel i{width:30px;height:30px;border-width:9px}
+.pin.mine i{background:var(--beet)}
+.pin b{position:absolute;top:40px;white-space:nowrap;font-size:14px;padding:3px 10px;border-radius:12px;background:var(--beet);color:var(--onbeet);display:none}
+.pin.sel b{display:block}.pin.sel{z-index:3}
+.you{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.25),0 1px 5px rgba(0,0,0,.45);z-index:2}
+.gps{position:absolute;left:10px;top:10px;right:64px;z-index:1;justify-self:start;font-size:14px;line-height:1.3;padding:6px 12px;border-radius:14px;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.3);width:fit-content}
+.me2{position:absolute;right:10px;top:10px;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.3);display:grid;place-items:center;color:var(--beet)}
+.nomap{position:absolute;left:24px;right:24px;top:70px;text-align:center}
+#map .maplibregl-ctrl-bottom-left,#map .maplibregl-ctrl-bottom-right{bottom:var(--sheet,46%)}
+#map .maplibregl-ctrl-attrib{font-size:12px;color:#222}#map .maplibregl-ctrl-attrib a{color:#222}
+#viewer{border:0;padding:0;background:#0b0d0b;color:#fff;width:min(100vw,92vh,860px);max-width:100vw;max-height:100dvh;border-radius:18px;overflow:auto}
+#viewer::backdrop{background:rgb(0 0 0/.8)}
+#viewer img{display:block;background:none;width:100%;height:auto;max-height:78dvh;object-fit:contain}
+#viewer .vt{padding:12px 16px 16px;display:grid;gap:4px}
+#viewer .shut{position:absolute;right:10px;top:10px;height:44px;padding:0 16px;border-radius:22px;background:rgba(0,0,0,.72);font-weight:600}
+@media (max-width:759px){#viewer{width:100vw;height:100dvh;border-radius:0}#viewer[open]{display:flex;flex-direction:column;justify-content:center}}
 .bar h1{flex:1}
 .bell{width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;border-radius:50%;flex:none}
 .strip{flex:none;font-size:14px;line-height:20px;text-align:center;padding:5px 8px;background:var(--carrotbg)}
@@ -169,8 +212,8 @@ p,li{text-wrap:pretty}
   <ol>
     <li id="step1"></li>
     <li>Tap <b>Send a friend</b> for a ready message with the place and hours.</li>
-    <li>Open <b>What's inside</b> for the farm's December 16 list and where to keep each thing.</li>
-    <li>Tap <b>Other places</b> to see every pickup place, nearest first.</li>
+    <li>Open <b>My boxes</b> for photos, the farm's December 16 list and where to keep each thing.</li>
+    <li>Open <b>Next pickup</b> for the map, and tap any place on it.</li>
   </ol>
   <p class="fake"><b>GPS is fake in this demo.</b> It always says you're at the Lake Wildwood North Gate. Your real location is never asked for.</p>
   <div id="momentsWide"></div>
@@ -181,9 +224,10 @@ p,li{text-wrap:pretty}
   <div class="clock" id="clock" hidden></div>
   <button type="button" class="push" id="push" data-act="hidePush" hidden aria-live="polite"></button>
   <header class="bar" id="bar"></header>
-  <main id="main"></main>
+  <div class="stage"><div id="map" hidden></div><main id="main"></main></div>
   <nav aria-label="Sections" id="nav"></nav>
 </div>
+<dialog id="viewer" aria-label="Photo"></dialog>
 <script>
 /* ---- The farm's published rules. All dates are Pacific, kept as UTC so arithmetic is safe. ---- */
 const DAY=864e5,HOUR=36e5;
@@ -200,16 +244,15 @@ const PLACES=[
   ['Tahoe City, New Moon Natural Foods',39.17,-120.145,13,19,1],['Kings Beach',39.24,-120.03,15,20,1],['Incline Village',39.25,-119.95,15,19,1],['South Lake Tahoe',38.94,-119.98,11,20,1],['Meyers',38.85,-120.02,15,20,1],['Zephyr Cove',39.00,-119.95,14.5,19,1],
   ['North Reno',39.65,-119.87,16,19,1],['Midtown Reno',39.52,-119.81,15,19,1],['South Reno',39.44,-119.74,15.5,19,1],['Carson City',39.16,-119.77,15,18,1]
 ].map(([name,lat,lon,open,close,thu])=>({name,lat,lon,open,close,thu:!!thu}));
-// The demo never asks the browser where you are. The first entry stands in for the phone's GPS.
-const FROM={gate:['Lake Wildwood North Gate',39.238,-121.218],nc:['Nevada City',39.26,-121.015],gv:['Grass Valley',39.22,-121.06],pv:['Penn Valley',39.20,-121.19],auburn:['Auburn',38.90,-121.08],truckee:['Truckee',39.33,-120.18],reno:['Reno',39.53,-119.81]};
+// The demo never asks the browser where you are. GATE, the Lake Wildwood North Gate, stands in for the phone's GPS.
+const GATE=[39.238,-121.218];
 const miles=(a,b,c,d)=>Math.hypot((a-c)*69.05,(b-d)*69.17*Math.cos((a+c)/2*Math.PI/180));
-const away=p=>{const [,a,b]=FROM[S.from]??FROM.gate;return miles(a,b,p.lat,p.lon);};
+const away=p=>miles(...GATE,p.lat,p.lon);
 const about=p=>{const m=Math.round(away(p));return m<1?'under a mile':`about ${m} mile${m===1?'':'s'}`;};
-const fromWhere=()=>S.from==='gate'?'you':'the middle of '+FROM[S.from][0];
 const clock=h=>{const m=Math.round(h%1*60),x=Math.floor(h);return `${(x+11)%12+1}${m?':'+String(m).padStart(2,'0'):''}`;};
 const half=h=>h<12?'AM':'PM';
 const hours=p=>`${clock(p.open)}${half(p.open)!==half(p.close)?' '+half(p.open):''} to ${clock(p.close)} ${half(p.close)}`;
-const ABOUT=`<p>Prices, deadlines and pickup hours are from Mountain Bounty Farm's public pages, read December 26, 2026. The box list, bread and winter break are from its December 16 newsletter. Pickup weekdays follow the farm's 2026 posts. Its 2027 dates aren't posted yet.</p><p>The member is made up. Distances are straight lines to each area, not to the door.</p><p>Members use CSAware today. This sample isn't connected to it or to the farm.</p><p>The photos belong to the farm and show past boxes. An independent sample by Gabor Berenyi, not the farm's own app.</p><p><a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>`;
+const ABOUT=`<p>Prices, deadlines and pickup hours are from Mountain Bounty Farm's public pages, read December 26, 2026. The box list, bread and winter break are from its December 16 newsletter. Pickup weekdays follow the farm's 2026 posts. Its 2027 dates aren't posted yet.</p><p>The member is made up. Distances are straight lines to each area, not to the door. The map is from OpenFreeMap, with OpenStreetMap data.</p><p>Members use CSAware today. This sample isn't connected to it or to the farm.</p><p>The photos belong to the farm and show past boxes. An independent sample by Gabor Berenyi, not the farm's own app.</p><p><a href="https://ber4444.github.io/local/" target="_blank" rel="noopener">See what else Gabor builds</a></p>`;
 function realNow(){
   if(globalThis.sampleNow)return Date.parse(globalThis.sampleNow+'Z');
   const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);
@@ -241,7 +284,7 @@ const money=n=>'$'+n.toFixed(2);
 
 /* ---- State ----
    holds: boxes not coming that week. late: 'friend' or 'donate' for a week. moved: boxes from one week added to another (that first week is in holds too). */
-let S={tab:'home',sub:null,holds:{},late:{},moved:{},add:{},size:'Regular',sizeFrom:null,oldSize:'Regular',view:null,rem:{list:true,size:true,hold:true,week:true},trip:null,month:null,spot:'Penn Valley',oldSpot:null,spotFrom:null,from:'gate',all:false,open:{},msg:null,clock:null,moment:'now'};
+let S={tab:'home',sub:null,holds:{},late:{},moved:{},add:{},size:'Regular',sizeFrom:null,oldSize:'Regular',rem:{list:true,size:true,hold:true,week:true},trip:null,month:null,spot:'Penn Valley',oldSpot:null,spotFrom:null,pick:null,weeks:4,photo:0,open:{},msg:null,clock:null,moment:'now'};
 const low=x=>x.charAt(0).toLowerCase()+x.slice(1),cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const place=n=>PLACES.find(p=>p.name===n)??PLACES[0];
 const spot=()=>place(S.spot);
@@ -282,18 +325,26 @@ const planFor=(t,rows)=>{const p=raw(key(t));return !p||p.startsWith('two:')&&!t
 
 /* ---- Screens ---- */
 // Photos from the farm's own fruit, vegetable and bread share pages, one entry per past box. Contents are read off each photo.
-const BOXES={
-  veg:[{src:'veg-december',cap:'A box from December 2020',m:[11],items:['Rhubarb chard','Broccoli','Yellow onions','Red lettuce','Celery','Carrots','Cauliflower','Arugula','Dill','Butternut squash']},
-    {src:'veg-january',cap:'A past January box',m:[0,1,2,3],items:['Fennel','Savoy cabbage','Brussels sprouts','Kabocha squash','Salad turnips','Kale','Green lettuce','Bok choy','Carrots','Green onions']},
-    {src:'veg-summer',cap:'A past summer box',m:[4,5,6,7,8,9,10],items:['Tomatoes','Sweet corn','Green beans','Red peppers','Fennel','Green onions','Dill','Watermelon','Collard greens']}],
-  fruit:[{src:'fruit-winter',cap:'A past winter fruit box',m:[10,11,0,1,2],items:['Mandarins','Apples','Kiwifruit']},
-    {src:'fruit-spring',cap:'A past fruit box with berries',m:[3,4],items:['Mandarins','Apples','Avocados','Strawberries','Blueberries']},
-    {src:'fruit-summer',cap:'A past summer fruit box',m:[5,6,7],items:['Peaches','Nectarines','Plums','An avocado']},
-    {src:'fruit-fall',cap:'A past fall fruit box',m:[8,9],items:['Pears','Asian pears','Plums','Grapes','An avocado']}],
-  bread:[{src:'bread-sourdough',cap:'A sourdough loaf, cut',items:['One loaf from Deer Creek Bakehouse, a different one each week']},{src:'bread-loaves',cap:'Loaves on the rack',items:[]}]};
-const boxFor=(id,t)=>BOXES[id].find(b=>!b.m||b.m.includes(new Date(t).getUTCMonth()));
-const rail=(id,name,pics)=>`<div class="rail"><ul id="${id}" tabindex="0" aria-label="${name}">${pics.map(p=>`<li><img src="img/${p.src}.jpg" alt="${p.alt}" width="960" height="840"><span>${p.cap}</span></li>`).join('')}</ul>${pics.length>1?`<button type="button" class="arr" id="${id}p" data-act="slide" data-v="${id}|-1" aria-label="Previous photo">‹</button><button type="button" class="arr r" id="${id}n" data-act="slide" data-v="${id}|1" aria-label="Next photo">›</button>`:''}</div>`;
-const pastRail=(id,name)=>rail('g'+id,`Photos of past ${name}`,[...BOXES[id]].sort((a,b)=>/winter fruit/.test(a.cap)-/winter fruit/.test(b.cap)).map(b=>({src:b.src,cap:b.cap,alt:b.cap+(b.items.length&&id!=='bread'?': '+list(b.items).toLowerCase():'')})));
+// The farm's own photos: twelve from the monthly examples on its vegetable page, the rest from its vegetable, fruit and bread pages.
+const PHOTOS=[
+  ['veg-january','January vegetable box','Fennel, savoy cabbage, Brussels sprouts, kabocha squash, salad turnips, kale, green lettuce, bok choy, carrots and green onions'],
+  ['veg-february','February vegetable box','Arugula, red spring onions, shallots, dino kale, butternut squash, red leaf lettuce, broccoli, rainbow chard, carrots and herbs'],
+  ['veg-march','March vegetable box','Carrots, a leek, green garlic, mustard greens, parsley, red potatoes, green lettuce, radishes and rainbow chard'],
+  ['veg-april','April vegetable box','Asparagus, cilantro, snap peas, spring onions, broccoli, two kinds of radish, spinach, beets, kale and lettuce'],
+  ['veg-may','May vegetable box','Sweet potatoes, rainbow chard, snap peas, little lettuces, broccoli, salad greens, carrots, asparagus and red spring onions'],
+  ['veg-june','June vegetable box','Dark lettuce, dill, cucumbers, garlic, carrots, spinach, yellow squash, cauliflower, kale, basil and romaine'],
+  ['veg-july','July vegetable box','Broccoli, zucchini, shishito peppers, a pointed cabbage, cucumbers, lettuce, carrots, scallions, green beans and sweet corn'],
+  ['veg-august','August vegetable box','Potatoes, watermelon, cucumbers, basil, tomatoes, carrots, cherry tomatoes, green peppers, hot peppers and sweet onions'],
+  ['veg-september','September vegetable box','Melon, garlic, chard, cucumbers, tomatoes, sweet peppers, yellow peppers, basil, sweet corn and leeks'],
+  ['veg-october','October vegetable box','Cauliflower, chard, spinach, bok choy, carrots, cilantro, butter lettuce, scallions, sweet potatoes, broccoli and red onions'],
+  ['veg-november','November vegetable box','Kale, onions, sage, butternut squash, potatoes, green lettuce, spinach, broccoli, carrots and a leek'],
+  ['veg-december','December vegetable box','Rhubarb chard, broccoli, yellow onions, red lettuce, celery, carrots, cauliflower, arugula, dill and butternut squash'],
+  ['veg-packed','Packed summer vegetable box','Tomatoes, sweet corn, green beans, red peppers, fennel, green onions, dill, watermelon and collard greens'],
+  ['fruit-winter','Winter fruit box','Mandarins, apples and kiwifruit'],['fruit-spring','Fruit box with berries','Mandarins, apples, avocados, strawberries and blueberries'],
+  ['fruit-summer','Summer fruit box','Peaches, nectarines, plums and an avocado'],['fruit-fall','Fall fruit box','Pears, Asian pears, plums, grapes and an avocado'],
+  ['bread-sourdough','Sourdough, cut','A country loaf'],['bread-loaves','Loaves on the rack','Several round loaves']];
+// The gallery starts with the month of the next pickup.
+const gallery=t=>{const m=new Date(t).getUTCMonth();return[...PHOTOS.slice(m,12),...PHOTOS.slice(0,m),...PHOTOS.slice(12)];};
 // The farm's December 16, 2026 list, and where its storage page says to keep each thing.
 const KEEP={bag:'Fridge, in a plastic bag',greens:'Wash cold, wrap in a damp cloth, bag, then fridge',dark:'Cool, dark spot, not the fridge',garage:'Unheated garage or utility room, away from frost',none:'Everything else'};
 const LAST={Regular:[['Carrots','bag'],['Purple daikon radish','bag'],['Brussels sprouts','bag'],['Celery or broccoli','bag'],['Lettuce','greens'],['Dino kale','greens'],['Pea shoots','greens'],['Red kabocha squash','dark'],['Onion','none']],
@@ -312,7 +363,6 @@ const YEARAGO={
 '2026-02-25':'beets, cabbage, spring onions, spinach, broccoli, dino kale, cilantro, shallots, and frisée or sweet potatoes',
 '2026-03-04':'onions, winter squash, romaine, sweet potatoes, broccoli raab, parsley, fennel, kale and carrots',
 '2026-03-11':'leeks, broccoli, dino kale, arugula, potatoes or sweet potatoes, radishes, spring onions, and carrots or daikon'};
-const FAKE='<p class="soft">Demo GPS: Lake Wildwood North Gate, not your real location.</p>';
 const WORDS='<p class="soft">On the farm\'s website, a box is called a share, and skipping one is called a hold.</p>';
 const btn=(cls,id,act,text,v='',extra='')=>`<button type="button" class="${cls}" id="${id}" data-act="${act}" data-v="${v}" ${extra}>${text}</button>`;
 const fold=(id,title,body)=>`<details id="${id}" ${S.open[id]?'open':''}><summary>${title}</summary>${body}</details>`;
@@ -325,19 +375,17 @@ function missed(){
 }
 function home(){
   const {next,n,before}=nextUp(),k=key(n),p=spotOn(n),friend=S.late[k]==='friend',today=midnight(now())===n;
-  const got=SHARES.filter(s=>!heldOn(n).includes(s)),show=got.length?got:SHARES,size=sizeOn(n);
-  const cut=(t,name,f)=>{const u=now()<f(t)?t:next.find(x=>now()<f(x));
+    const cut=(t,name,f)=>{const u=now()<f(t)?t:next.find(x=>now()<f(x));
     return `<div class="card ${f(u)-now()<DAY*2?'open':''}"><span class="soft">${name}</span><b>${wday(f(u))}, ${fmt(f(u),{hour:'numeric'})}</b><span class="soft">${left(f(u)-now())}, <span class="nb">for ${day(u)}</span></span></div>`;};
   const did=t=>`${day(t)} ${S.moved[key(t)]?'moved':S.late[key(t)]==='donate'?'donated':'skipped'}`;
   const past=before.length>4?[...before.slice(0,3).map(did),`${before.length-3} more weeks`]:before.map(did);
-  return `${missed()}<section class="card next">${rail('hero','What a box looks like',show.map(s=>{const b=boxFor(s.id,n);return{src:b.src,cap:`<b>${s.name}</b> ${b.cap}`,alt:`${b.cap}${s.id==='bread'?'':': '+list(b.items).toLowerCase()}`};}))}<div><span class="soft">${gone(n)?'You skipped this one':today?'Pickup is today':'Your next pickup'}</span><h2>${long(n)}</h2><p><b>${p.name}</b>, ${hours(p)}</p>${S.from==='gate'?`<p>${cap(about(p))} from you</p>`:''}${isBreak(now())?'<p>Winter break through January 3.</p>':''}<p class="soft">${cap(what(n))}</p>${past.length?`<p class="soft">Before that: ${list(past)}.</p>`:''}${friend?`<p><b>A friend is picking it up</b></p><div class="acts">${btn('plain','mine','mine',"Never mind, I'll go",k)}</div>`:''}</div></section>
+  const pic=PHOTOS[new Date(n).getUTCMonth()];
+  return `${missed()}<section class="card next"><button type="button" class="shot" id="peek" data-act="tab" data-v="shares"><img src="img/${pic[0]}.jpg" alt="${pic[1]}, a past one" width="720" height="720"><span>A past ${pic[1].split(' ')[0]} box, see more</span></button><div><span class="soft">${gone(n)?'You skipped this one':today?'Pickup is today':'Your next pickup'}</span><h2>${long(n)}</h2><p><b>${p.name}</b>, ${hours(p)}</p><p>${cap(about(p))} from you</p>${laterSpot()}${isBreak(now())?'<p>Winter break through January 3.</p>':''}<p class="soft">${cap(what(n))}</p>${past.length?`<p class="soft">Before that: ${list(past)}.</p>`:''}${friend?`<p><b>A friend is picking it up</b></p><div class="acts">${btn('plain','mine','mine',"Never mind, I'll go",k)}</div>`:''}</div></section>
   ${canHold(n)?btn('go','away','trip',"I'm going away"):''}${gone(n)?'':btn(canHold(n)?'go alt':'go','friend','friend',friend?'Message for your friend':'Send a friend',k)}
   ${today&&!friend&&!gone(n)?`<section class="card" id="steps"><h2>At the pickup place</h2>${steps(n)}</section>`:''}
-  <section class="card"><h2>Where to pick up</h2><p>${p.name}, ${about(p)} from ${fromWhere()}</p>${S.from==='gate'?FAKE:''}${laterSpot()}<div class="acts">${btn('plain','other','places','Other places')}</div></section>
+  ${weeks(n)}
   <h2 class="sec">Last chance to change</h2>
   <div class="dead">${cut(next[0],'Box size',sizeCut)}${cut(next[0],'Skip a week',holdCut)}</div>
-  ${canHold(n)?'':`<div class="acts">${btn('plain','away','trip','Skip a later week')}</div>`}
-  <section class="card"><h2>The December 16 box</h2><p>${PEEK[size]}</p><div class="acts">${btn('plain','peek','tab',"See what's inside",'inside')}</div></section>
   <section class="card phoneonly">${moments('m')}</section>
   <div class="about">${ABOUT}</div>`;
 }
@@ -387,34 +435,32 @@ function doneScreen(d){
   const kept=d.open.filter(w=>w.p!=='skip').length;
   return `<section class="card done"><p class="big">${all?`Done. ${many(skipped,'pickup')} skipped${except}.`:`Done. ${n===1?day(at(d.weeks[0].k))+' is':cap(sorted(n))+' are'} sorted.`}</p>${all?`<p>${list(d.weeks.map(w=>day(at(w.k))))}.</p>`:d.weeks.map(w=>`<p>${line(w)}</p>`).join('')}${skipped?"<p>You don't pay for a week you skip. If you already paid, that covers your next pickup instead. It isn't paid back in cash.</p>":''}</section>
     ${friend?btn('go','tell','friend','Message for your friend',friend.k):''}
-    ${btn(friend?'go alt':'go','see','tab','See my pickups','pickups')}
+    ${btn(friend?'go alt':'go','see','tab','See my pickups','home')}
     ${btn('plain wide','undo','undo','Undo')}
     ${d.open.length?`<section class="card warn"><h2>Note for the farm</h2><p>${kept?`${d.open.length===1?'The week that could be skipped stays':`${kept} of the ${d.open.length} weeks that could be skipped stay${kept===1?'s':''}`} sold: ${money(d.kept)} at your listed prices.`:'Before each skip, the member could pick two boxes another week, a friend, or a donation, as your FAQ asks.'}</p></section>`:''}`;
 }
-function pickupList(){
-  const {n}=nextUp(),p=spotOn(n);
-  return `<section class="card"><h2>${p.name}</h2><p>${hours(p)}, ${about(p)} from ${fromWhere()}</p>${S.from==='gate'?FAKE:''}${laterSpot()}<div class="acts">${btn('plain','other','places','Other places')}</div><div class="gap">${fold('there','What to do there',steps(n))}</div></section><p class="soft">Wednesdays in winter and spring, Tuesdays in summer and fall. No boxes from December 17 to January 3.</p>`+upcoming(8).map(t=>{
+// Each week on Home, to skip or undo. The box in the top card is left out once it can't be changed.
+function weeks(n){
+  const all=upcoming(30).filter(t=>t!==n||canHold(t)||heldOn(t).length||extraOn(t)),shown=all.slice(0,S.weeks),p=spotOn(n);
+  return `<section class="card" id="coming"><h2>Your next weeks</h2>${shown.map(t=>{
     const h=heldOn(t),k=key(t),open=canHold(t),m=S.moved[k],x=extraOn(t),who=S.late[k];
     const pill=m?h.length===3?`Moved to ${day(at(m.to))}`:`${h.length} of 3 moved`:h.length===3?'Skipped':h.length?`${h.length} of 3 skipped`:who==='friend'?'Friend picks up':who?'Donated':x?x[1].ids.length===3?'Two of each':'Extra boxes':'Coming';
-    const line=h.length===3?cap(list(things(t).map(s=>word(s,1,t)))):h.length?`Coming: ${what(t)}`:cap(what(t));
-    const back=h.length?open&&(!m||canHold(at(m.to)))&&btn('plain','p'+k,'back2','Get these back',k):who?btn('plain','p'+k,'mine',"Never mind, I'll go",k):x?open&&canHold(at(x[0]))&&btn('plain','p'+k,'back2',`Move them back to ${day(at(x[0]))}`,x[0]):btn('plain','p'+k,'cant',"Can't make this one",k);
+    const line=h.length&&h.length<3?`Coming: ${what(t)}`:x?cap(what(t)):'';
+    const back=h.length?open&&(!m||canHold(at(m.to)))&&btn('plain','p'+k,'back2','Get these back',k):who?btn('plain','p'+k,'mine',"Never mind, I'll go",k):x?open&&canHold(at(x[0]))&&btn('plain','p'+k,'back2',`Move them back to ${day(at(x[0]))}`,x[0]):btn('plain','p'+k,'cant',"Can't make it",k,`aria-label="Can't make it on ${short(t)}"`);
     const tell=who==='friend'?btn('plain','f'+k,'friend','Message for your friend',k):'';
-    return `<section class="card" id="c${k}"><div class="line" style="padding:0;min-height:0"><div><h2>${fmt(t,{weekday:'short',month:'long',day:'numeric'})}</h2></div><span class="pill ${h.length||who==='donate'?'held':'on'}">${pill}</span></div>
-    <p class="soft">${line}</p>${spotOn(t)===p?'':`<p>${spotOn(t).name}, ${hours(spotOn(t))}</p>`}
-    <p class="soft">${open?`Change it until ${short(holdCut(t))} at 5 PM`:'Too late to skip this one'}</p>
-    ${tell||back?`<div class="acts">${tell}${back||''}</div>`:''}</section>`;}).join('');
+    return `<div class="wk" id="c${k}">${pill==='Coming'?`<div class="top"><div><b>${short(t)}</b>${spotOn(t)===p?'':`<p>${spotOn(t).name}, ${hours(spotOn(t))}</p>`}<p class="soft">${open?`Skip by ${day(holdCut(t))}, 5 PM`:'Too late to skip'}</p></div>${back}</div></div>`
+      :`<div class="top"><b>${short(t)}</b><span class="pill ${h.length||who==='donate'?'held':'on'}">${pill}</span></div>${line?`<p>${line}</p>`:''}${spotOn(t)===p?'':`<p>${spotOn(t).name}, ${hours(spotOn(t))}</p>`}<p class="soft">${open?`Change it until ${short(holdCut(t))} at 5 PM`:'Too late to skip this one'}</p>${tell||back?`<div class="acts">${tell}${back||''}</div>`:''}</div>`}`;}).join('')}
+    <div class="acts">${all.length>shown.length&&S.weeks<16?btn('plain','more4','weeks','Show more weeks'):''}${canHold(n)?'':btn('plain','away','trip','Going away for longer')}</div></section>`;
 }
-function inside(){
-  const {n}=nextUp(),v=S.view??sizeOn(n),ago=YEARAGO[key(n-364*DAY)];
-  const chips=a=>Object.keys(KEEP).map(g=>[g,a.filter(x=>x[1]===g)]).filter(([,x])=>x.length).map(([g,x])=>`<p class="keep">${KEEP[g]}</p><ul class="veg">${x.map(([i])=>`<li>${i}</li>`).join('')}</ul>`).join('');
-  return `<p>The farm's list for December 16, the last box of 2026.</p><p class="soft">The farm usually posts each new list on Friday afternoon.</p>
-  <div class="two" style="margin-top:0">${Object.keys(SIZES).map(z=>btn('size','v'+z,'view',`<b>${z}</b><small>${LAST[z].length} things</small>`,z,`aria-pressed="${v===z}"`)).join('')}</div>
-  <section class="card" id="vegbox"><h2>Vegetable box</h2>${chips(LAST[v])}</section>
-  <section class="card" id="fruitbox"><h2>Fruit box</h2>${chips(LAST.fruit)}</section>
-  <section class="card"><h2>Bread</h2><p>Country sourdough from Deer Creek Bakehouse. The loaf changes every week.</p></section>
-  <section class="card"><h2>Cook it</h2><p class="gap"><b>Roasted Kabocha Squash with Molè Negro and Sesame</b></p><p class="soft">${v==='Small'?"You'd need a kabocha squash.":'Uses your kabocha squash and onion.'}</p><p class="gap"><b>Warm Cauliflower, Carrot &amp; Kale Salad</b></p><p class="soft">Uses your carrots and kale. You'd need a cauliflower.</p><p class="gap soft">By chef Alexeis of Rasa Kitchen.</p><a class="link" href="https://mountainbountyfarm.com/rasa-kitchen-recipes" target="_blank" rel="noopener">See both on the farm's website</a></section>
-  ${ago?`<section class="card" id="ago"><h2>What might come next</h2><p>The same week last year, the Regular box had ${ago}.</p></section>`:''}
-  <p class="soft">Where to keep things is from the farm's storage page.</p>`;
+/* ---- Next pickup: the map, with this sheet over it ---- */
+const picked=()=>place(S.pick??spotOn(nextUp().n).name);
+function sheet(){
+  const {n}=nextUp(),mine=spotOn(n),p=picked(),own=p===mine,same=PLACES.filter(q=>q.lat===p.lat&&q.lon===p.lon&&q!==p),near=PLACES.filter(q=>q!==p).sort((a,b)=>away(a)-away(b)),set=S.spot===p.name;
+  return `<button type="button" class="grab" id="grab" aria-expanded="${!!S.tall}"><span>${S.tall?'Show more of the map':'Show more of the list'}</span></button>
+  <section class="now"><span class="soft">${own?'Your next pickup':p.thu?'Another place, on Thursdays':'Another place'}</span><h2>${own?long(n):p.name}</h2><p>${own?`<b>${p.name}</b>, `:''}${hours(p)}</p><p>${cap(about(p))} from you, in a straight line</p>${laterSpot()}<p class="soft">The map shows the area. The farm sends you the address.</p>
+  ${own?`${S.spot!==p.name?`<div class="acts">${btn('plain','take','spot','Stay with '+p.name,p.name)}</div>`:''}<div class="gap">${fold('there','What to do there',steps(n))}</div>`:`<div class="acts">${p.thu?'<p class="soft">Truckee, Tahoe and Reno have their own Thursday boxes, so this sample doesn\'t switch to them.</p>':set?'':btn('go','take','spot','Pick up here from now on',p.name)}</div>`}
+  ${same.length?`<p class="soft gap">Also in this area: ${list(same.map(q=>q.name.replace(/^.*, /,'')))}.</p>`:''}</section>
+  <section><h2 class="sec">Other places, nearest first</h2>${near.map(q=>`<button type="button" class="pl" id="go${q.name.replace(/\W/g,'')}" data-act="pick" data-v="${q.name}"><span><b>${q.name}</b><span class="soft">${q===mine?'Your place, ':q.thu?'Thursdays, ':''}${hours(q)}</span></span><span class="far">${about(q)}</span></button>`).join('')}</section>`;
 }
 const BUSINESS=['Auburn BriarPatch','Nevada City College of Ayurveda'],TOWNS=['Penn Valley','Alta Sierra','Lake of the Pines'];
 function message(t){
@@ -435,29 +481,26 @@ function friendScreen(){
   <p class="soft">The address isn't in the message, because many places are private homes.</p>
   <section class="card"><h2>If they join</h2><p>They get $10 off. You get a free box. That's the farm's own offer.</p></section>`;
 }
-function places(){
-  const own=spot(),near=PLACES.filter(p=>p!==own).sort((a,b)=>away(a)-away(b)),shown=S.all?near:near.slice(0,6);
-  const row=(p,mine)=>`<div class="place"><div><b>${p.name}</b><span class="soft">${p.thu?'Thursdays, ':''}${hours(p)}</span>${mine||p.thu?'':`<br><button type="button" class="plain" style="margin-top:8px" id="go${p.name.replace(/\W/g,'')}" data-act="spot" data-v="${p.name}">Pick up here</button>`}</div><span class="far">${about(p)}</span></div>`;
-  return `<section class="card"><h2>Your pickup place</h2>${row(own,true)}${laterSpot()}<p>Change it by Saturday at 5 PM for the next pickup.</p><p class="soft gap">The farm sends you the exact address. Many places are private homes.</p></section>
-  <section class="card"><label for="from"><b>Distance from</b></label><select id="from" data-act="from">${Object.entries(FROM).map(([k,[n]])=>`<option value="${k}"${S.from===k?' selected':''}>${k==='gate'?'You (demo GPS)':n}</option>`).join('')}</select>${S.from==='gate'?'<p class="soft" style="margin-top:8px">GPS is fake in this demo. It always says Lake Wildwood North Gate, and your real location is never asked for.</p>':''}</section>
-  <section class="card"><h2>${S.all?'All places':'Nearest places'}</h2>${shown.map(p=>row(p)).join('')}${S.all?'':`<button type="button" class="go alt" style="margin-top:8px" id="all" data-act="all">Show all ${PLACES.length} places</button>`}</section>
-  <p class="soft">Distances are straight lines, so roads take longer. Truckee, Tahoe and Reno get boxes on Thursdays, and this sample doesn't switch to them.</p>`;
-}
-function shares(){
-  const next=upcoming(6),t=next[0],from=next.find(t=>now()<sizeCut(t)),miss=t!==from,add=next.find(canHold);
-  const part=s=>`${s.id==='veg'?'vegetables':s.id==='fruit'?'fruit':low(s.name)} ${money(cost(s,t))}`;
-  const later=upcoming(30).find(x=>total(x)!==total(t));
-  return `<section class="card" id="week"><h2>Your week: ${money(total(t))}</h2><p>${cap(things(t).map(part).join(', '))}</p>${later?`<p class="soft">From ${short(later)}: ${money(total(later))}</p>`:''}</section>
-  <section class="card"><h2>Vegetable box</h2><p class="soft">Price per box in Western Nevada County</p><div class="two">${Object.entries(SIZES).map(([n,z])=>btn('size','z'+n,'size',`<b>${n}</b>${money(z.cost)}<br><small>feeds ${z.feeds}, ${LAST[n].length} things on Dec 16</small>`,n,`aria-pressed="${S.size===n}"`)).join('')}</div>
-  <p style="margin-top:12px">${S.sizeFrom&&at(S.sizeFrom)>now()?`<b>${S.size} starts ${long(at(S.sizeFrom))}.</b> `:''}${miss?`A change now starts ${short(from)}, because ${wday(sizeCut(t))}'s 11 PM deadline for ${short(t)} has passed.`:`Change it by ${wday(sizeCut(from))} at 11 PM and it starts ${short(from)}.`}</p><p class="soft gap">Boxes you've already paid for change to the new size. Anything left over comes off your next renewal.</p>${pastRail('veg','vegetable boxes')}</section>
-  <section class="card"><h2>Fruit box</h2><p>$34.00 a box, about 7 pounds of fruit</p>${pastRail('fruit','fruit boxes')}</section><section class="card"><h2>Bread</h2><p>$13.50 a loaf, a different one each week</p>${pastRail('bread','bread')}</section>
-  <section class="card" id="adds"><h2>Add to your week</h2>${ADDS.map(s=>{const a=S.add[s.id],on=a&&!a.to;return `<div class="week"><b>${s.name}, ${money(s.cost)} ${s.per}</b><p class="soft">${s.note}</p>${on?`<p>${at(a.from)>now()?`Coming from ${short(at(a.from))}`:'Comes every week'}</p>`:a&&addOn(s.id,t)?`<p>Last one ${short(t)}</p>`:''}<div class="acts">${btn('plain','a'+s.id,'add',on?'Take it off':`Add from ${short(add)}`,s.id)}</div></div>`;}).join('')}</section>${WORDS}`;
+function boxes(){
+  const next=upcoming(6),t=next[0],{n}=nextUp(),from=next.find(t=>now()<sizeCut(t)),miss=t!==from,add=next.find(canHold),v=sizeOn(n),ago=YEARAGO[key(n-364*DAY)],pics=gallery(n);
+  const part=s=>`${s.id==='veg'?'vegetables':s.id==='fruit'?'fruit':low(s.name)} ${money(cost(s,t))}`,later=upcoming(30).find(x=>total(x)!==total(t));
+  const chips=a=>Object.keys(KEEP).map(g=>[g,a.filter(x=>x[1]===g)]).filter(([,x])=>x.length).map(([g,x])=>`<p class="keep">${KEEP[g]}</p><ul class="veg">${x.map(([i])=>`<li>${i}</li>`).join('')}</ul>`).join('');
+  return `<section class="card gal" id="gallery"><div class="rail"><ul id="gal" tabindex="0" aria-label="Photos of past boxes">${pics.map(([f,c,items],i)=>`<li><button type="button" class="big1" data-act="photo" data-v="${i}" aria-label="See it full size: ${c}"><img src="img/${f}.jpg" alt="${c}, a past one: ${low(items)}" width="720" height="720" ${i?'loading="lazy"':''}></button><span><b>${c}</b>A past box, ${i+1} of ${pics.length}</span></li>`).join('')}</ul><button type="button" class="arr" id="galp" data-act="slide" data-v="gal|-1" aria-label="Previous photo">‹</button><button type="button" class="arr r" id="galn" data-act="slide" data-v="gal|1" aria-label="Next photo">›</button></div>
+  <div class="strip2" id="thumbs" role="group" aria-label="Choose a photo">${pics.map(([f,c],i)=>`<button type="button" data-act="jump" data-v="${i}" aria-label="${c}" ${i===S.photo?'aria-current="true"':''}><img src="img/t/${f}.jpg" alt="" width="60" height="60" loading="lazy"></button>`).join('')}</div>
+  <p class="soft">The farm's own photos of past boxes. What you get changes every week.</p></section>
+  <section class="card" id="list"><h2>What was in the December 16 box</h2><p class="soft">The farm's last list of 2026, and where to keep each thing. A new one usually comes on Friday afternoon.</p>
+  <h3>${v} vegetable box</h3><div id="vegbox">${chips(LAST[v])}</div>
+  <div class="gap">${fold('fruitbox','Fruit box',chips(LAST.fruit))}${fold('breadbox','Bread','<p>Country sourdough from Deer Creek Bakehouse. The loaf changes every week.</p>')}${fold('cook','Cook it',`<p><b>Roasted Kabocha Squash with Molè Negro and Sesame</b></p><p class="soft">${v==='Small'?"You'd need a kabocha squash.":'Uses your kabocha squash and onion.'}</p><p class="gap"><b>Warm Cauliflower, Carrot &amp; Kale Salad</b></p><p class="soft">Uses your carrots and kale. You'd need a cauliflower.</p><p class="gap soft">By chef Alexeis of Rasa Kitchen.</p><a class="link" href="https://mountainbountyfarm.com/rasa-kitchen-recipes" target="_blank" rel="noopener">See both on the farm's website</a>`)}${ago?fold('ago','What might come next',`<p>The same week last year, the Regular box had ${ago}.</p>`):''}</div></section>
+  <section class="card" id="week"><h2>Your week: ${money(total(t))}</h2><p>${cap(things(t).map(part).join(', '))}</p>${later?`<p class="soft">From ${short(later)}: ${money(total(later))}</p>`:''}
+  <h3>Vegetable box size</h3><div class="two">${Object.entries(SIZES).map(([n,z])=>btn('size','z'+n,'size',`<b>${n}</b>${money(z.cost)}<br><small>feeds ${z.feeds}, ${LAST[n].length} things on Dec 16</small>`,n,`aria-pressed="${S.size===n}"`)).join('')}</div>
+  <p class="gap">${S.sizeFrom&&at(S.sizeFrom)>now()?`<b>${S.size} starts ${long(at(S.sizeFrom))}.</b> `:''}${miss?`A change now starts ${short(from)}, because ${wday(sizeCut(t))}'s 11 PM deadline for ${short(t)} has passed.`:`Change it by ${wday(sizeCut(from))} at 11 PM and it starts ${short(from)}.`}</p>
+  <div class="gap">${fold('paid',"If you've already paid","<p>Boxes you've already paid for change to the new size. Anything left over comes off your next renewal.</p>")}${fold('adds','Add mushrooms or coffee',ADDS.map(s=>{const a=S.add[s.id],on=a&&!a.to;return `<div class="week"><b>${s.name}, ${money(s.cost)} ${s.per}</b><p class="soft">${s.note}</p>${on?`<p>${at(a.from)>now()?`Coming from ${short(at(a.from))}`:'Comes every week'}</p>`:a&&addOn(s.id,t)?`<p>Last one ${short(t)}</p>`:''}<div class="acts">${btn('plain','a'+s.id,'add',on?'Take it off':`Add from ${short(add)}`,s.id)}</div></div>`;}).join(''))}</div></section>${WORDS}`;
 }
 const PUSH={
-  list:()=>["This week's box list is out",PEEK[sizeOn(upcoming(1)[0])]+'.','inside'],
+  list:()=>["This week's box list is out",PEEK[sizeOn(upcoming(1)[0])]+'.','shares'],
   size:()=>['Box size closes tonight at 11 PM',`Your next box is a ${sizeOn(upcoming(1)[0])}. Tap to change it.`,'shares'],
   hold:()=>[`Away on ${wday(upcoming(6).find(canHold))}? Decide by 5 PM`,'Skip it, get two another week, or send a friend.','trip'],
-  week:()=>{const u=upcoming(30),i=u.findIndex((t,j)=>j&&wday(t)!==wday(u[j-1]));return[`Pickup moves to ${wday(u[i])} next week`,'Same place, same hours.','pickups'];}};
+  week:()=>{const u=upcoming(30),i=u.findIndex((t,j)=>j&&wday(t)!==wday(u[j-1]));return[`Pickup moves to ${wday(u[i])} next week`,'Same place, same hours.','home'];}};
 function reminders(){
   const r=(k,t,s)=>`<label class="tog"><span>${t}<small>${s}</small></span><input type="checkbox" role="switch" id="r${k}" data-act="rem" data-v="${k}" ${S.rem[k]?'checked':''}></label>`;
   return `<section class="card">${r('list','When a new box list is out','Usually Friday afternoon')}${r('size','Before box size closes','Friday at 6 PM, five hours ahead')}${r('hold',"Before it's too late to skip",'Saturday at 10 AM, seven hours ahead')}${r('week','When pickup moves to another weekday','The week before')}</section>
@@ -465,8 +508,8 @@ function reminders(){
   <h2 class="sec">See one</h2><div class="acts" style="margin-top:0">${[['list','New list'],['size','Box size'],['hold','Last day to skip'],['week','New weekday']].map(([k,l])=>btn('plain','v'+k,'push',l,k)).join('')}</div>
   <p class="soft">Reminders stay quiet for weeks you skip.</p>`;
 }
-const TABS={home:['Home','<path d="M4 11l8-7 8 7v9H4z"/>',home,'Your farm box'],pickups:['Pickups','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>',pickupList,'Pickups'],inside:["What's inside",'<path d="M4 20c0-10 5-15 16-15 0 10-5 14-12 14M4 20c2-5 5-8 9-10"/>',inside,"What's inside"],shares:['My boxes','<path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6"/>',shares,'My boxes']};
-const SUBS={places:['Where to pick up',places],friend:['Send a friend',friendScreen],reminders:['Reminders',reminders]};
+const TABS={home:['Home','<path d="M4 11l8-7 8 7v9H4z"/>',home,'Your farm box'],pickups:['Next pickup','<path d="M12 21c-4-5-7-8-7-12a7 7 0 0114 0c0 4-3 7-7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z"/>',sheet,'Next pickup'],shares:['My boxes','<path d="M3 9h18l-2 11H5zM8 9l3-6M16 9l-3-6"/>',boxes,'My boxes']};
+const SUBS={friend:['Send a friend',friendScreen],reminders:['Reminders',reminders]};
 const $=id=>document.getElementById(id);
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const icon=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -477,23 +520,90 @@ function draw(top){
   $('clock').hidden=!S.clock;$('clock').innerHTML=S.clock?`<span>Demo time: ${short(S.clock)}, ${fmt(S.clock,{hour:'numeric',...(S.clock%HOUR?{minute:'2-digit'}:{})})}</span>${btn('','unclock','moment','Back to now','now')}`:'';
   $('momentsWide').innerHTML=moments('w');
   // After Saturday at 5 PM the coming box can't be skipped, so step 1 points at later weeks.
-  $('step1').innerHTML=canHold(nextUp().n)?"Tap <b>I'm going away</b>, pick your dates, and choose what happens each week.":"It's too late to skip this box. Scroll down to <b>Skip a later week</b> for the ones after it.";
-  const slid=$('hero')?.scrollLeft;m.innerHTML=sub?sub[1]():T?trip():TABS[S.tab][2]();
+  $('step1').innerHTML=canHold(nextUp().n)?"Tap <b>I'm going away</b>, pick your dates, and choose what happens each week.":"It's too late to skip this box. Scroll down to <b>Your next weeks</b> to skip a later one.";
+  const slid=$('gal')?.scrollLeft,th=$('thumbs')?.scrollLeft,mapOn=!sub&&!T&&S.tab==='pickups';m.classList.toggle('sheet',mapOn);m.innerHTML=sub?sub[1]():T?trip():TABS[S.tab][2]();
+  $('map').hidden=!mapOn;if(mapOn)showMap();
   $('nav').innerHTML=Object.entries(TABS).map(([k,[l,p]])=>`<button type="button" id="t${k}" data-act="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}</button>`).join('');
-  m.scrollTop=top?0:y;if(!top&&slid&&$('hero'))$('hero').scrollLeft=slid;if(f&&f!=='push')$(f)?.focus({preventScroll:true});
+  m.scrollTop=top?0:y;if(!top&&slid&&$('gal')){$('gal').scrollLeft=slid;$('thumbs').scrollLeft=th;}if(f&&f!=='push')$(f)?.focus({preventScroll:true});
 }
 // One step of browser history stands for "an inner screen is open", so the phone's Back button closes it.
 let leaving=false; // true until the browser has finished our own step back
 const enter=()=>{if(!leaving&&!history.state?.in)history.pushState({in:1},'');};
 const shut=()=>{S.trip=null;S.sub=null;S.msg=null;};
 const leave=()=>{shut();if(!leaving&&history.state?.in){leaving=true;history.back();}};
-addEventListener('popstate',()=>{const inner=S.trip||S.sub;if(leaving){leaving=false;if(inner)enter();}else if(inner){shut();draw(true);}});
+addEventListener('popstate',()=>{if($('viewer').open){$('viewer').close();return;}const inner=S.trip||S.sub;if(leaving){leaving=false;if(inner)enter();}else if(inner){shut();draw(true);}});
 function newTrip(a,z,one){const t=new Date(a?at(a):now());S.sub=null;S.open.some=false;S.trip={a,z,one,plan:{},skip:{}};S.month=key(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),1));enter();draw(true);}
 const toChoices=()=>{const m=$('main'),c=$('choices');if(c)m.scrollTo({top:m.scrollTop+c.getBoundingClientRect().top-m.getBoundingClientRect().top-4,behavior:smooth()});};
+/* ---- The map. Loaded only when this tab opens. Tiles: OpenFreeMap (free for public pages, no key). ---- */
+let map,mapState='',pins=[];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const tall=()=>{$('main').style.setProperty('--sheet',S.tall?'88%':'46%');$('map').style.setProperty('--sheet','46%');};
+const load=(t,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(t),o);e.onload=ok;e.onerror=no;document.head.append(e);});
+function noMap(){if(mapState==='on')return;mapState='off';$('map').innerHTML='<p class="nomap">The map didn\'t load. Every place is in the list below.</p>';S.tall=true;tall();if(S.tab==='pickups')draw();}
+async function showMap(){
+  tall();
+  if(mapState){if(mapState==='on'){map.resize();paintPins();}return;}
+  mapState='loading';const box=$('map');
+  box.innerHTML=`<div id="mapbox" style="position:absolute;inset:0"></div><p class="gps">Demo GPS: Lake Wildwood North Gate, not your real location</p><button type="button" class="me2" id="recenter" data-act="recenter" aria-label="Back to my pickup place">${icon('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>')}</button>`;
+  const wait=setTimeout(noMap,12000);
+  try{
+    await Promise.all([load('link',{rel:'stylesheet',href:'map/maplibre-gl.css'}),load('script',{src:'map/maplibre-gl.js'})]);
+    map=new maplibregl.Map({container:'mapbox',style:'https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron'),center:[-121.15,39.23],zoom:10,minZoom:6.500,maxZoom:14,maxBounds:[[-122.6,38.1],[-118.4,40.4]],dragRotate:false,pitchWithRotate:false,attributionControl:false});
+    map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-left');
+    map.on('style.load',areas);
+    map.once('load',()=>{clearTimeout(wait);mapState='on';});
+    map.on('error',e=>{if(mapState!=='on'&&/style|Failed to fetch|WebGL/i.test(e.error?.message??'')){clearTimeout(wait);noMap();}});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle('https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron')));
+    const you=document.createElement('div');you.className='you';you.setAttribute('role','img');you.setAttribute('aria-label','You, at the pretend location');new maplibregl.Marker({element:you}).setLngLat([GATE[1],GATE[0]]).addTo(map);
+    const seen=new Map;PLACES.forEach(p=>{const k=p.lat+','+p.lon;seen.has(k)?seen.get(k).push(p):seen.set(k,[p]);});
+    pins=[...seen.values()].map(ps=>{const e=document.createElement('div');e.className='pin'+(ps[0].thu?' thu':'');e.innerHTML='<i></i><b></b>';e.tabIndex=0;e.setAttribute('role','button');
+      const go=()=>act.pick(ps[0].name);e.onclick=x=>{x.stopPropagation();go();};e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();go();}};
+      return{ps,e,m:new maplibregl.Marker({element:e}).setLngLat([ps[0].lon,ps[0].lat]).addTo(map)};});
+    paintPins();focusMap(true);
+  }catch{clearTimeout(wait);noMap();}
+}
+// A soft circle about half a mile wide each way: the farm publishes areas, not addresses.
+function areas(){
+  const ring=p=>Array.from({length:33},(_,i)=>{const a=i/32*2*Math.PI;return[p.lon+Math.cos(a)*.6/69.17/Math.cos(p.lat*Math.PI/180),p.lat+Math.sin(a)*.6/69.05];});
+  const col=dark()?'#f29bbd':'#8a2450';
+  map.addSource('areas',{type:'geojson',data:{type:'FeatureCollection',features:PLACES.map(p=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[ring(p)]}}))}});
+  map.addLayer({id:'areas',type:'fill',source:'areas',paint:{'fill-color':col,'fill-opacity':.13}});
+  map.addSource('line',{type:'geojson',data:lineTo()});
+  map.addLayer({id:'line',type:'line',source:'line',paint:{'line-color':col,'line-width':3,'line-dasharray':[1.500,1.500]}});
+}
+const lineTo=()=>{const p=picked();return{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[GATE[1],GATE[0]],[p.lon,p.lat]]}};};
+function paintPins(){
+  const p=picked(),mine=spotOn(nextUp().n);
+  for(const {ps,e} of pins){const on=ps.includes(p);e.classList.toggle('sel',on);e.classList.toggle('mine',ps.includes(mine));e.setAttribute('aria-label',list(ps.map(q=>q.name)));e.querySelector('b').textContent=on?p.name:'';}
+  map?.getSource('line')?.setData(lineTo());
+}
+// Your own place: show the nearest few around it. Any other place: show you and that place.
+function focusMap(first){
+  if(!map)return;const p=picked(),h=$('map').clientHeight,own=p===spotOn(nextUp().n);paintPins();
+  const pts=[GATE,[p.lat,p.lon],...(own?PLACES.filter(q=>away(q)<14).map(q=>[q.lat,q.lon]):[])],la=pts.map(x=>x[0]),lo=pts.map(x=>x[1]);
+  map.fitBounds([[Math.min(...lo),Math.min(...la)],[Math.max(...lo),Math.max(...la)]],{padding:{top:84,left:own?44:92,right:own?44:92,bottom:h*.46+58},maxZoom:12,animate:!first&&smooth()==='smooth',duration:900});
+}
+// Drag the handle, or tap it.
+let drag=null;
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#grab')){drag={y:e.clientY,h:$('main').offsetHeight,moved:false};e.target.closest('#grab').setPointerCapture(e.pointerId);}});
+document.addEventListener('pointermove',e=>{if(!drag)return;const d=drag.y-e.clientY;if(Math.abs(d)>4)drag.moved=true;if(drag.moved)$('main').style.setProperty('--sheet',Math.min($('map').clientHeight*.88,Math.max(140,drag.h+d))+'px');});
+const drop=()=>{if(!drag)return;if(drag.moved){S.tall=$('main').offsetHeight>$('map').clientHeight*(drag.h>$('map').clientHeight*.7?.78:.56);tall();$('grab').setAttribute('aria-expanded',S.tall);}drag=drag.moved?{skip:true}:null;if(drag)setTimeout(()=>drag=null);};
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+document.addEventListener('click',e=>{if(e.target.closest('#grab')&&!drag?.skip){S.tall=!S.tall;tall();draw();}});
 let timer,copyTimer;
 const act={
   slide(v){const [id,d]=v.split('|'),u=$(id),i=Math.round(u.scrollLeft/u.clientWidth)+ +d,c=u.children.length;u.scrollTo({left:((i+c)%c)*u.clientWidth,behavior:smooth()});},
-  places(){S.sub='places';S.all=false;enter();draw(true);},
+  jump(i){$('gal').scrollTo({left:i*$('gal').clientWidth,behavior:smooth()});},
+  photo(i){
+    const pics=gallery(nextUp().n),[f,c,items]=pics[i],v=$('viewer'),n=pics.length;
+    v.innerHTML=`<div class="rail"><img src="img/${f}.jpg" alt="${c}, a past one" width="720" height="720"><button type="button" class="arr" data-act="photo" data-v="${(+i+n-1)%n}" aria-label="Previous photo">‹</button><button type="button" class="arr r" data-act="photo" data-v="${(+i+1)%n}" aria-label="Next photo">›</button></div><div class="vt"><b>${c}</b><p>${items}.</p><p>A past box, not the December 16 list. Photo: Mountain Bounty Farm.</p></div><button type="button" class="shut" id="vshut" data-act="shutPhoto">Close</button>`;
+    if(!v.open){v.showModal();history.pushState({in:1},'');}act.jump(i);
+  },
+  shutPhoto(){$('viewer').close();if(history.state?.in)history.back();},
+  pick(v){S.pick=v||null;S.tall=false;tall();draw(true);focusMap();},
+  weeks(){S.weeks+=4;draw();},
+  recenter(){act.pick('');},
   reminders(){S.sub='reminders';enter();draw(true);},
   friend(k){S.trip=null;S.sub='friend';S.msg={k,text:message(at(k))};enter();draw(true);},
   week(k){S.msg={k,text:message(at(k))};draw();},
@@ -504,10 +614,8 @@ const act={
     if(navigator.clipboard?.writeText)navigator.clipboard.writeText(S.msg.text).then(good,bad);else bad();
   },
   mine(k){delete S.late[k];draw();},
-  spot(v){const f=upcoming(6).find(canHold),cur=spotOn(upcoming(1)[0]).name;S.spot=v;S.oldSpot=cur;S.spotFrom=cur===v?null:key(f);leave();draw(true);},
-  from(v){S.from=v;draw();},
-  all(){S.all=true;draw();},
-  tab(v){S.tab=v;leave();draw(true);},
+  spot(v){const f=upcoming(6).find(canHold),cur=spotOn(upcoming(1)[0]).name;S.spot=v;S.oldSpot=cur;S.spotFrom=cur===v?null:key(f);S.pick=null;leave();draw(true);focusMap();},
+  tab(v){S.tab=v;S.pick=null;if(v==='shares')S.photo=0;leave();draw(true);},
   trip(){newTrip(null,null);},
   cant(k){newTrip(k,k,true);},
   more(){S.trip.one=false;draw(true);},
@@ -531,8 +639,7 @@ const act={
   },
   undo(){[S.holds,S.late,S.moved]=JSON.parse(S.trip.done.before);delete S.trip.done;draw(true);toChoices();},
   back2(k){delete S.holds[k];delete S.moved[k];draw();},
-  view(v){S.view=v;draw();},
-  size(v){if(v===S.size)return;const f=upcoming(6).find(t=>now()<sizeCut(t)),cur=sizeOn(upcoming(1)[0]);S.size=v;S.oldSize=cur;S.sizeFrom=cur===v?null:key(f);S.view=null;draw();},
+  size(v){if(v===S.size)return;const f=upcoming(6).find(t=>now()<sizeCut(t)),cur=sizeOn(upcoming(1)[0]);S.size=v;S.oldSize=cur;S.sizeFrom=cur===v?null:key(f);draw();},
   add(id){const f=key(upcoming(6).find(canHold)),a=S.add[id];if(!a)S.add[id]={from:f};else if(a.to)delete a.to;else if(a.from>=f)delete S.add[id];else a.to=f;draw();},
   rem(v){S.rem[v]=!S.rem[v];draw();},
   moment(v){
@@ -546,6 +653,11 @@ const act={
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b&&!b.disabled)act[b.dataset.act](b.dataset.v);});
 document.addEventListener('change',e=>{const i=e.target.closest('input[data-act],select[data-act]');if(i)i.tagName==='SELECT'?act[i.dataset.act](i.value,i.dataset.v):act[i.dataset.act](i.dataset.v);});
+document.addEventListener('scroll',e=>{ // keep the small pictures in step with the big one
+  if(e.target.id!=='gal'||!e.target.clientWidth)return;const i=Math.round(e.target.scrollLeft/e.target.clientWidth);if(i===S.photo)return;S.photo=i;
+  const b=$('thumbs').children;[...b].forEach((x,j)=>j===i?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));$('thumbs').scrollTo({left:b[i].offsetLeft-$('thumbs').clientWidth/2+30,behavior:smooth()});},true);
+$('viewer').addEventListener('cancel',e=>{e.preventDefault();act.shutPhoto();});
+$('viewer').addEventListener('click',e=>{if(e.target===$('viewer'))act.shutPhoto();});
 document.addEventListener('input',e=>{if(e.target.id==='msg')S.msg.text=e.target.value;});
 $('aboutWide').innerHTML=ABOUT;draw(true);
 setInterval(()=>{if(!S.trip&&!S.sub&&S.tab==='home')draw();},60000);
