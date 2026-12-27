@@ -156,9 +156,9 @@ main.sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;height:var(--shee
 .you{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.25),0 1px 5px rgba(0,0,0,.45);z-index:2}
 .gps{position:absolute;left:10px;top:10px;right:64px;z-index:1;justify-self:start;font-size:14px;line-height:1.3;padding:6px 12px;border-radius:14px;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.3);width:fit-content}
 .me2{position:absolute;right:10px;top:10px;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 1px 6px rgba(0,0,0,.3);display:grid;place-items:center;color:var(--beet)}
-.nomap{position:absolute;left:24px;right:24px;top:70px;text-align:center}
+.nomap{margin:0;padding:14px 20px;text-align:center}
 #map .maplibregl-ctrl-bottom-left,#map .maplibregl-ctrl-bottom-right{bottom:var(--sheet,46%)}
-#map .maplibregl-ctrl-attrib{font-size:12px;color:#222}#map .maplibregl-ctrl-attrib a{color:#222}
+@media (prefers-color-scheme:dark){#map canvas{filter:brightness(1.9)}}#map .maplibregl-ctrl-attrib{font-size:12px;color:#222}#map .maplibregl-ctrl-attrib a{color:#222}
 #viewer{border:0;padding:0;background:#0b0d0b;color:#fff;width:min(100vw,92vh,860px);max-width:100vw;max-height:100dvh;border-radius:18px;overflow:auto}
 #viewer::backdrop{background:rgb(0 0 0/.8)}
 #viewer img{display:block;background:none;width:100%;height:auto;max-height:78dvh;object-fit:contain}
@@ -538,7 +538,7 @@ const toChoices=()=>{const m=$('main'),c=$('choices');if(c)m.scrollTo({top:m.scr
 let map,mapState='',pins=[];
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v);
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
-const tall=()=>{$('main').style.setProperty('--sheet',S.tall?'88%':'46%');$('map').style.setProperty('--sheet','46%');};
+const tall=()=>{$('main').style.setProperty('--sheet',S.tall||mapState==='off'?'88%':'46%');$('map').style.setProperty('--sheet','46%');};
 const load=(t,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(t),o);e.onload=ok;e.onerror=no;document.head.append(e);});
 function noMap(){if(mapState==='on')return;mapState='off';$('map').innerHTML='<p class="nomap">The map didn\'t load. Every place is in the list below.</p>';S.tall=true;tall();if(S.tab==='pickups')draw();}
 async function showMap(){
@@ -551,17 +551,16 @@ async function showMap(){
     await Promise.all([load('link',{rel:'stylesheet',href:'map/maplibre-gl.css'}),load('script',{src:'map/maplibre-gl.js'})]);
     map=new maplibregl.Map({container:'mapbox',style:'https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron'),center:[-121.15,39.23],zoom:10,minZoom:6.500,maxZoom:14,maxBounds:[[-122.6,38.1],[-118.4,40.4]],dragRotate:false,pitchWithRotate:false,attributionControl:false});
     map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.AttributionControl({compact:false}),'bottom-left');
-    map.on('style.load',areas);
-    map.once('load',()=>{clearTimeout(wait);mapState='on';});
-    map.on('error',e=>{if(mapState!=='on'&&/style|Failed to fetch|WebGL/i.test(e.error?.message??'')){clearTimeout(wait);noMap();}});
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle('https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron')));
+    map.on('style.load',()=>{clearTimeout(wait);mapState='on';areas();});
+    map.on('error',e=>{console.warn('Map:',e.error?.message);if(mapState!=='on'){clearTimeout(wait);noMap();}});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>map.setStyle('https://tiles.openfreemap.org/styles/'+(dark()?'dark':'positron'),{diff:false}));
     const you=document.createElement('div');you.className='you';you.setAttribute('role','img');you.setAttribute('aria-label','You, at the pretend location');new maplibregl.Marker({element:you}).setLngLat([GATE[1],GATE[0]]).addTo(map);
     const seen=new Map;PLACES.forEach(p=>{const k=p.lat+','+p.lon;seen.has(k)?seen.get(k).push(p):seen.set(k,[p]);});
     pins=[...seen.values()].map(ps=>{const e=document.createElement('div');e.className='pin'+(ps[0].thu?' thu':'');e.innerHTML='<i></i><b></b>';e.tabIndex=0;e.setAttribute('role','button');
       const go=()=>act.pick(ps[0].name);e.onclick=x=>{x.stopPropagation();go();};e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();go();}};
       return{ps,e,m:new maplibregl.Marker({element:e}).setLngLat([ps[0].lon,ps[0].lat]).addTo(map)};});
     paintPins();focusMap(true);
-  }catch{clearTimeout(wait);noMap();}
+  }catch(e){console.warn('Map:',e?.message??e?.type);clearTimeout(wait);noMap();}
 }
 // A soft circle about half a mile wide each way: the farm publishes areas, not addresses.
 function areas(){
